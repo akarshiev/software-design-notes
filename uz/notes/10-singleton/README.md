@@ -1,0 +1,33 @@
+# 10. Singleton
+
+[Bosh sahifa](../../README.md) | [Oldingi](../09-dip/README.md) | [Keyingi](../11-factory-method/README.md)
+
+## Bullet notes
+
+- Bitta instansiyaga kirishni boshqaradi.
+- Global mutable state testlarni bog'lab qo'yadi.
+- Java enum oddiy singleton uchun qulay; bu distributed singleton emas.
+
+## Java orqali bog'lash
+
+```java
+enum Config { INSTANCE; public String mode() { return "demo"; } }
+```
+
+[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+
+## Task: Konfiguratsiya
+
+- **Vazifa:** Bir jarayonda bitta o'zgarmas konfiguratsiya manbasini loyihalang.
+- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
+- **Qabul mezonlari:** Ikki murojaat bitta instansiyani beradi; konfiguratsiya tashqaridan o'zgarmaydi.
+- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
+- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+
+## O'zini tekshirish
+
+- Bu yechim qaysi o'zgarishni arzonlashtiradi?
+- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
+- Xato holatida invariant saqlanadimi?
+
+Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
