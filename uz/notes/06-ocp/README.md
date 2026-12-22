@@ -1,33 +1,30 @@
-# 06. OCP
+# 06. Yangi qoidani kengaytma sifatida qo'shish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../05-srp/README.md) | [Keyingi](../07-lsp/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/06-ocp/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Open/Closed: tanlangan o'zgarish yo'nalishida kengaytirish oson bo'lsin.
-- Har bir if xato emas; takroriy tur bo'yicha tanlov signal bo'lishi mumkin.
-- Abstractionni real o'zgarish asosida tanlang.
+Har yangi chegirma uchun to'lov kodini ochib, yana bitta shart yozsak, talaba uchun kiritilgan o'zgarish boshqa mijozning hisobini buzishi mumkin. O'zgaradigan ishni, ya'ni chegirmani hisoblashni, alohida qoidaga bering. Bunday ajratish yangi qoidalar haqiqatan qo'shiladigan joyda foydali.
 
-## Java orqali bog'lash
+![100 -> Pricing -> 90. Talaba chegirmasini qo'llash. Natijani qaytarish](../../../images/06-ocp-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 interface Pricing { int total(int minorUnits); }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Pricing.total` summani pulning eng kichik birligida olib, to'lanadigan miqdorni qaytaradi.
+2. `n -> n - n / 10` qoidasi 100 ni 10 ga bo'lib, chiqqan 10 ni ayiradi.
+3. Natija 90.
+4. Boshqa chegirmani ham shu interfeysga mos yozish mumkin, `Checkout.pay` ning chaqirish tartibi o'sha-o'sha.
 
-## Task: Chegirma
+## Mustaqil mashq
 
-- **Vazifa:** Oddiy, talaba va hamkor chegirmalarini alohida siyosatlar bilan hisoblang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** 100 birlikdan talaba 10 foiz chegirma oladi; yangi siyosat mavjud hisoblagichni tahrirlashni talab qilmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+100 birliklik buyurtma uchun oddiy mijozga 100, talabaga 90, hamkorga 85 chiqaring. Keyin 5 foizli aksiya qoidasini alohida qo'shib, 95 oling. Eski hisoblagich kodini tahrirlamasdan yangi qoidani qanday ulaganingizni ko'rsating.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: Mastering the SOLID Principles; solid-smells mashqlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

@@ -1,14 +1,16 @@
-# 09. DIP
+# 09. Biznes qoidalarini texnik vositadan ajratish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../08-isp/README.md) | [Keyingi](../10-singleton/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/09-dip/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Yuqori darajali siyosat past darajali detalga bevosita bog'lanmasin.
-- Ikkalasi kontraktga tayansin.
-- Dependency injection obyektni tashqaridan uzatish usuli; DIP bilan aynan bir tushuncha emas.
+Ro'yxatdan o'tish kodi email xizmatiga o'zi ulansa, hatto noto'g'ri ismni sinash uchun ham xizmatni sozlash kerak bo'lib qolishi mumkin. Ro'yxat qoidasi yuboruvchidan qaysi amalni kutishini belgilasin. Haqiqiy va sinovdagi yuboruvchi bir xil kelishuvga amal qilsin.
 
-## Java orqali bog'lash
+![Checkout -> ReceiptStore -> Saved list. Kelishuvga tayanadi. Sinovda ro'yxatga yozadi](../../../images/09-dip-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class Checkout {
@@ -26,20 +28,16 @@ static final class Checkout {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Checkout` tuzilayotganda unga `ReceiptStore` uzatiladi.
+2. Ishlaydigan misolda `saved::add` qiymatni ro'yxatga yozib, saqlash kelishuvini bajaradi.
+3. Talaba chegirmasi bilan `pay(100)` chaqirilsa, ro'yxatga 90 tushadi.
+4. Hamkorni tashqaridan berish dependency injection deyiladi.
+5. Biznes qoidaning fayl turiga emas, saqlash kelishuviga tayanishi dependency inversion deyiladi.
 
-## Task: Xabar
+## Mustaqil mashq
 
-- **Vazifa:** Ro'yxatdan o'tish xizmatidan email provayderini ajrating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Fake yuboruvchi bilan tarmoqsiz tekshiriladi; provayder almashtirilganda biznes qoidasi saqlanadi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Sinovdagi yuboruvchi murojaatlarni yozib boradigan ro'yxatdan o'tish xizmatini yozing. Yangi, to'g'ri ariza bitta xabar yozsin. Noto'g'ri yoki takroriy ariza xabar yozmasin. Xizmat qoidalariga tegmasdan yuboruvchini konsolga chiqaradigan turga almashtiring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: Mastering the SOLID Principles; solid-smells mashqlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

@@ -1,36 +1,34 @@
-# 14. Composite
+# 14. Bitta element va guruh bilan bir xil ishlash
 
-[Bosh sahifa](../../README.md) | [Oldingi](../13-facade/README.md) | [Keyingi](../15-proxy/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/14-composite/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Leaf va composite umumiy kontraktga ega.
-- Daraxt ustida rekursiv amal bajariladi.
-- Siklga ruxsat berish rekursiyani buzadi.
+Faylning hajmi bor. Papkaning hajmi esa ichidagi fayl va papkalar hajmiga bog'liq. Fayl ham, papka ham «hajming qancha?» degan savolga javob bersa, dastur faqat eng yuqoridagi papkadan so'rashi kifoya.
 
-## Java orqali bog'lash
+![Folder (30) -> Leaf (10), Folder (20). Bevosita element. Ichki papka](../../../images/14-composite-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 record Folder(List<Node> children) implements Node {
     Folder { children = List.copyOf(children); }
-    public int size() { return children.stream().mapToInt(Node::size).sum(); }
+    public int size() { return children.stream().mapToInt(Node::size).reduce(0, Math::addExact); }
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Folder` yaratilganda bolalar ro'yxatidan nusxa oladi.
+2. `size()` har bir `Node` dan hajmini so'raydi.
+3. Fayl o'z qiymatini beradi, ichki papka esa o'z tarkibiga yana shu savolni beradi.
+4. 10 va 20 bayt qo'shilsa 30 bo'ladi.
+5. Yig'indi `int` chegarasiga sig'masa, `Math.addExact` xato chiqaradi.
 
-## Task: Papkalar
+## Mustaqil mashq
 
-- **Vazifa:** Fayl va ichma-ich papkalarning umumiy hajmini hisoblang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** 10 va 20 baytli fayllar jami 30; bo'sh papka 0; sikl rad etiladi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Bo'sh papka hamda ichki papkada 10 va 20 baytlik fayllari bor daraxt tuzing. Hajmlar 0 va 30 chiqsin. Papkalar tahrirlansa, yuqoridagi papkani o'z avlodiga qo'shishni rad eting. O'zgarmas daraxt tuzsangiz, aylana qanday oldi olinishini yozing.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

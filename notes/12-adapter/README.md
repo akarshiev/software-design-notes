@@ -1,35 +1,32 @@
 # 12. Adapter
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/12-adapter/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/12-adapter/README.md)
 
-## Notes
+## Problem and design
 
-- Translate an existing interface into the client's expected contract.
-- Preserve error semantics and convert units explicitly.
+A dashboard displays Celsius, but an old sensor reports Fahrenheit. Passing its number straight to the dashboard would display freezing water as 32 degrees Celsius. Place the conversion at the boundary so the dashboard can keep asking for Celsius.
+
+![Celsius.read() -> SensorAdapter -> LegacySensor. Call target interface. Read Fahrenheit](../../images/12-adapter-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 record SensorAdapter(LegacySensor sensor) implements Celsius {
     public double read() { return (sensor.fahrenheit() - 32) * 5 / 9; }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. The client calls `read()` through `Celsius`.
+2. `SensorAdapter` reads the old Fahrenheit value, subtracts 32, and multiplies by 5/9.
+3. With 212, the result is 100.
+4. For a sensor that can fail, design the adapter to report the failure according to the new contract.
 
 ## Practice task
 
-Adapt a Fahrenheit sensor to Celsius. Verify 32 F -> 0 C and 212 F -> 100 C; preserve sensor failures.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Adapt a Fahrenheit reader. Check 32 F -> 0 C, 212 F -> 100 C, and -40 F -> -40 C. Simulate unavailable input and surface an explicit error.
 
 [Sources](../../SOURCES.md)

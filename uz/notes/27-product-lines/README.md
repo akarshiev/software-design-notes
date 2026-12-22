@@ -1,35 +1,30 @@
-# 27. Product lines va arxitektura qarorlari
+# 27. Bir oiladagi mahsulotlar va arxitektura qarorlari
 
-[Bosh sahifa](../../README.md) | [Oldingi](../26-quality/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/27-product-lines/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Product line umumiy yadro va rejalangan variatsiyalarni ajratadi.
-- Reference architecture mahsulotlar oilasiga yo'l-yo'riq beradi.
-- Tashkilotdagi jamoa chegaralari modul aloqalariga ta'sir qiladi.
-- ADR kontekst, tanlov, alternativalar va oqibatlarni saqlaydi.
+Maktab va universitetda kursga yozilish bir xil bo'lishi mumkin, lekin semestr va stipendiya faqat universitetga kerak. Dasturdan ikki nusxa olib rivojlantirsak, bitta xatoni ikki joyda tuzatishga to'g'ri keladi. Mahsulot oilasida umumiy qism va variantga xos imkoniyatlar ajratiladi. ADR esa qaror nima uchun tanlanganini, boshqa variantlarni va oqibatini yozib qoldiradi.
 
-## Java orqali bog'lash
+![Shared enrollment -> School, University. Umumiy imkoniyatlar. Semestr qo'shiladi](../../../images/27-product-lines-uz.png)
+
+## Java misoli
+
+Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.
 
 ```java
 record Features(boolean scholarships, boolean semesters) {}
-// Ruxsat etilgan kombinatsiyalar domen qoidasi bilan tekshiriladi.
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Features` stipendiya va semestr yoqilganini saqlaydi.
+2. `new Features(false, false)` maktabni, `new Features(true, true)` universitetni ifodalashi mumkin.
+3. Stipendiya uchun semestr shart bo'lsa, konfiguratsiyani qabul qilish paytida shu shartni tekshiring.
+4. Bu qisqa yozuv hozircha faqat ikkita belgini saqlaydi.
 
-## Task: Ta'lim mahsulotlari
+## Mustaqil mashq
 
-- **Vazifa:** Maktab va universitet variantlari uchun umumiy yadro va feature jadvali tuzing.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Ikki umumiy va ikki o'zgaruvchan imkoniyat bor; noqonuniy kombinatsiya va bitta ADR yozilgan.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Maktab va universitet uchun ikki umumiy va ikki farqli imkoniyatni jadvalga yozing. Ikkala to'g'ri variant qabul qilinsin. Semestrsiz stipendiya varianti rad etilsin. Umumiy dastur va ikkita alohida dastur tanlovini bitta ADRda taqqoslang.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: SA course-notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

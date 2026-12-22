@@ -1,14 +1,16 @@
 # 19. State
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/19-state/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/19-state/README.md)
 
-## Notes
+## Problem and design
 
-- Behavior depends on the current state.
-- Guards constrain transitions.
-- Small state machines can use an enum; larger ones may delegate to state objects.
+An order can be paid when it is new, but charging an already paid order can cause a duplicate payment. Write down which events each state accepts and what state follows. A small state machine can store these rules in an enum. When behavior grows across many operations, separate state objects can hold it.
+
+![NEW -> PAID. pay()](../../images/19-state-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 enum OrderState {
@@ -17,24 +19,19 @@ enum OrderState {
         if (this != NEW) throw new IllegalStateException();
         return PAID;
     }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. Call `OrderState.NEW.pay()`.
+2. The check accepts `NEW` and returns `PAID`.
+3. Save that returned value as the current state.
+4. Calling `pay()` on `PAID` throws before any change.
+5. The snippet models one transition and performs no financial transaction.
 
 ## Practice task
 
-Model new, paid, shipped, and cancelled orders. Reject cancellation after shipping; repeated payment must not create a second charge.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Model new, paid, shipped, and cancelled orders. Verify new -> paid -> shipped. A second pay on a paid order must not record a second charge. Reject cancellation after shipping and confirm the order stays shipped.
 
 [Sources](../../SOURCES.md)

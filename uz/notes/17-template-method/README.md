@@ -1,14 +1,16 @@
-# 17. Template Method
+# 17. Umumiy ish tartibini asosiy klassda saqlash
 
-[Bosh sahifa](../../README.md) | [Oldingi](../16-decorator/README.md) | [Keyingi](../18-chain/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/17-template-method/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Asosiy algoritm skeletonini base class belgilaydi.
-- Subclass ayrim bosqichlarni amalga oshiradi.
-- Strategy composition orqali algoritmni almashtiradi.
+Importda fayl turi o'zgarsa ham, avval o'qish, keyin tekshirish, so'ng saqlash zarur. Har formatga butun jarayonni ko'chirsak, birida tekshirmasdan saqlab yuborish mumkin. Template Method umumiy tartibni bitta joyda yozadi va o'zgaradigan qadamlarni vorisga topshiradi.
 
-## Java orqali bog'lash
+![export() -> create() -> render(). Hujjatni tanlash. Matn olish](../../../images/17-template-method-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static abstract class Exporter {
@@ -17,20 +19,17 @@ static abstract class Exporter {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. Misolda eksport ko'rsatilgan.
+2. `final export()` tartibni belgilaydi.
+3. Avval vorisning `create()` metodidan hujjat olinadi.
+4. Keyin hujjat matnga aylantiriladi va natija yig'iladi.
+5. Bu mavzuda qadamlarning tartibiga e'tibor bering.
+6. Hujjat yaratishning o'zi Factory Method bo'limida tushuntiriladi.
 
-## Task: Import
+## Mustaqil mashq
 
-- **Vazifa:** O'qish, tekshirish, saqlash bosqichlari bilan ikki format import qiling.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Tekshiruv yiqilsa saqlash bajarilmaydi; bosqichlar tartibi saqlanadi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+CSV va qatorli matn importini yozing. Tartib o'qish, tekshirish va saqlash bo'lsin. To'g'ri faylda uchala qadamni qayd qiling. Xato faylda faqat o'qish va tekshirish bajarilsin, ma'lumot saqlanmasin.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

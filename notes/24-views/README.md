@@ -1,34 +1,31 @@
 # 24. Architecture and the 4+1 views
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/24-views/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/24-views/README.md)
 
-## Notes
+## Problem and design
 
-- Logical views describe domain structure; process views describe runtime concurrency.
-- Development views describe code organization; physical views describe deployment.
-- Scenarios connect the views.
+A developer needs to find the enrollment rule in the code. An operator needs to know where that code runs. A concurrency review asks what happens when two requests reach it together. The logical, process, development, and physical views address these different concerns. The plus one is a set of scenarios that connect them.
+
+![Enrollment -> Logical, Process, Development, Physical. Domain. Runtime. Code. Deployment](../../images/24-views-en.png)
 
 ## Java example
 
-```java
-interface EnrollmentPort { void enroll(String student, String course); }```
+This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+```java
+interface EnrollmentPort { void enroll(String student, String course); }
+```
+
+1. `EnrollmentPort.enroll` marks an application boundary.
+2. Logically it accepts a student and course.
+3. In development, place its implementation in an enrollment module.
+4. At runtime, two requests can call it concurrently.
+5. Physically, its implementation might run in an API process that talks to a database on another host.
 
 ## Practice task
 
-Describe course enrollment through all 4+1 views. Add a deployment diagram and distinguish processes from machines.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Draw a panel for each view for enrollment. Trace one successful request and two requests for the last seat. Label the owning module, concurrent processes or threads, and deployment nodes. Explain where the seat limit is enforced.
 
 [Sources](../../SOURCES.md)

@@ -1,33 +1,36 @@
-# 08. ISP
+# 08. Interfeysni mijozga kerakli amallar bo'yicha ajratish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../07-lsp/README.md) | [Keyingi](../09-dip/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/08-isp/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Interface Segregation mijozni kerak bo'lmagan metodga bog'lamaydi.
-- Interfeyslarni imkoniyat va mijoz ehtiyojiga ko'ra ajrating.
-- Har metod uchun alohida interfeys yaratish shart emas.
+Hujjat chop etadigan dasturga faqat chop etish amali kerak. Qurilma interfeysi skanerlashni ham talab qilsa, oddiy printer qo'llamaydigan amalni yozishga majbur bo'ladi. Turli dastur qismlariga turli amallar kerak bo'lsa, interfeyslarni shu ehtiyojga qarab ajrating.
 
-## Java orqali bog'lash
+![Client -> Movable, Flying. Harakat uchun. Uchish uchun](../../../images/08-isp-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
-interface Movable { String move(); }
+interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. Yo'nalish tuzuvchi qism `Movable` ni so'raydi va `move()` ni chaqiradi.
+2. Parvoz rejalagichi esa `Flying` ni so'raydi.
+3. Velosiped faqat harakatni ta'minlaydi.
+4. Printer misolida ko'p vazifali qurilma chop etish va skanerlash interfeyslarining ikkalasini ham bajarishi mumkin.
 
-## Task: Qurilma
+## Mustaqil mashq
 
-- **Vazifa:** Printer, skaner va ko'p funksiyali qurilmani modellashtiring.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Faqat printerda skanerlash uchun bo'sh yoki xato tashlovchi metod bo'lmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Printer, skaner va ikkala ishni bajaradigan qurilmani modellashtiring. Chop etish oynasi printer va ko'p vazifali qurilma bilan ishlasin. Skanerlash oynasi skaner va ko'p vazifali qurilma bilan ishlasin. Har oyna faqat o'ziga kerakli amalni so'rasin.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: Mastering the SOLID Principles; solid-smells mashqlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

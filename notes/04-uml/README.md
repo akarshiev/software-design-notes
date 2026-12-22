@@ -1,35 +1,32 @@
-# 04. UML and model checking
+# 04. UML and checking a model
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/04-uml/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/04-uml/README.md)
 
-## Notes
+## Problem and design
 
-- Class diagrams show structure.
-- Sequence diagrams show message ordering.
-- State diagrams show states, events, and guards.
-- Model checking explores a model against properties; ordinary tests do not prove all states safe.
+A booking application has several kinds of questions. Which data belongs to a booking? What happens when a user confirms one? Can a cancelled booking be confirmed? A class diagram answers the first question, a sequence diagram shows messages in order, and a state diagram shows permitted changes over a booking's lifetime.
+For a tiny state model, list every reachable state and check each possible action in that state. In a larger model, model checking can automate that exploration. A state name alone does not specify an allowed transition.
+
+![NEW -> CONFIRMED -> CANCELLED. Confirm. Cancel](../../images/04-uml-en.png)
 
 ## Java example
 
-```java
-enum Booking { NEW, CONFIRMED, CANCELLED }```
+This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+```java
+enum Booking { NEW, CONFIRMED, CANCELLED }
+```
+
+1. `Booking` names three states.
+2. An `enum` restricts the field to these names.
+3. A separate transition rule must still decide when each action is valid.
+4. Follow every arrow from `CANCELLED`.
+5. If any path leads back to `CONFIRMED` against the requirements, the model has a problem.
 
 ## Practice task
 
-Draw class, sequence, and state diagrams for booking. Cancelled bookings cannot be confirmed; concurrent requests must not reserve one seat twice.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Draw class, sequence, and state diagrams for holding, confirming, and cancelling one seat. Show a successful confirmation and a rejected confirmation after cancellation. Document which operation must be atomic when two people try to claim the last seat.
 
 [Sources](../../SOURCES.md)

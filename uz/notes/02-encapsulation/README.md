@@ -1,15 +1,16 @@
-# 02. Abstraction va encapsulation
+# 02. Kerakli amallarni ko'rsatish va ichki holatni himoyalash
 
-[Bosh sahifa](../../README.md) | [Oldingi](../01-ood/README.md) | [Keyingi](../03-coupling/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/02-encapsulation/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Abstraction mijozga kerakli amallarni ko'rsatadi.
-- Encapsulation invariantni himoya qiladi; private maydonning o'zi yetarli emas.
-- Decomposition vazifani qismlarga bo'ladi.
-- Generalization faqat haqiqiy almashtirish munosabati bo'lganda foydali.
+Buyurtma oynasi ombordagi qoldiqqa istalgan sonni yozishi mumkin deylik. Bitta xato tufayli qoldiq -3 bo'lib qoladi. Oynaga ikkita amal yetadi: mahsulotni kirim qilish va ombordan chiqarish. Qoldiq har bir amaldan keyin manfiy bo'lmasligi shart. Doimo bajarilishi kerak bo'lgan bunday qoida invariant deyiladi.
 
-## Java orqali bog'lash
+![Caller -> Stock -> Quantity. O'zgarish so'raydi. Tekshiruvdan keyin yangilaydi](../../../images/02-encapsulation-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class Stock {
@@ -26,20 +27,17 @@ static final class Stock {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `private` boshqa klasslarning `quantity` qiymatini bevosita almashtirishiga yo'l qo'ymaydi.
+2. `receive(5)` kirim sonini tekshirib, qoldiqqa qo'shadi.
+3. `ship(2)` dan keyin uchta qoladi.
+4. Endi `ship(4)` ayirishdan oldin to'xtaydi.
+5. `quantity()` qoldiqni ko'rsatadi.
+6. Tashqi kodga kerakli amallarni taqdim etish abstraksiya, ma'lumotni tekshiruvlar ortida saqlash inkapsulyatsiya deyiladi.
 
-## Task: Ombor
+## Mustaqil mashq
 
-- **Vazifa:** Mahsulot qoldig'ini boshqaring; tashqi kod qoldiqni bevosita almashtira olmasin.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Manfiy kirim rad etiladi; yetarli bo'lmagan qoldiqdan chiqim holatni o'zgartirmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Qoldiq hisoblagichini tuzing. Sakkizta mahsulot kirim qiling va uchtasini chiqaring. Natija 5 bo'lsin. Keyin -2 ta kirim va 6 ta chiqimni sinang. Ikkalasi ham rad etilsin, qoldiq 5 bo'lib qolsin.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: OOD Course-Notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

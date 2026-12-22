@@ -1,37 +1,35 @@
 # 14. Composite
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/14-composite/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/14-composite/README.md)
 
-## Notes
+## Problem and design
 
-- Treat leaves and groups through one contract.
-- Recursive operations aggregate child results.
-- Prevent cycles where the model requires a tree.
+A file has a size. A directory has a size derived from its children, some of which may be directories themselves. If files and folders both answer `size`, callers can ask the root directly and let each node calculate its own part.
+
+![Folder (30) -> Leaf (10), Folder (20). Direct child. Nested child](../../images/14-composite-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 record Folder(List<Node> children) implements Node {
     Folder { children = List.copyOf(children); }
-    public int size() { return children.stream().mapToInt(Node::size).sum(); }
-}```
+    public int size() { return children.stream().mapToInt(Node::size).reduce(0, Math::addExact); }
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. `Folder` copies its child list when constructed.
+2. `size()` asks each `Node` for its size.
+3. The leaf returns its stored value.
+4. A nested folder repeats the calculation.
+5. A 10-byte file and a nested directory of 20 bytes total 30.
+6. `Math.addExact` reports a sum that exceeds the integer range.
 
 ## Practice task
 
-Calculate nested folder sizes. Files of 10 and 20 bytes total 30; an empty folder totals zero; reject cycles.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Build a folder tree with an empty directory and nested files of 10 and 20 bytes. Verify totals of 0 and 30. If folders are editable, reject adding an ancestor as a child. If they are immutable, explain how your construction prevents a cycle.
 
 [Sources](../../SOURCES.md)

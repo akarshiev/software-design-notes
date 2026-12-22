@@ -1,14 +1,16 @@
-# 23. MVC
+# 23. Ma'lumot, ko'rinish va boshqaruvni ajratish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../22-strategy/README.md) | [Keyingi](../24-views/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/23-mvc/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Model domen holati va qoidalarini saqlaydi.
-- View ko'rsatadi, Controller kiritishni boshqaradi.
-- Model UI kutubxonasiga bog'lanmasin.
+Vazifalar ro'yxatini veb-sahifada ham, terminalda ham ko'rsatish mumkin. Vazifa nomini tekshirish qoidasi oynaning ichida bo'lsa, boshqa oyna shu qoidani qayta yozadi. Qoidalarni modelga, chiqarishni ko'rinishga, foydalanuvchi amalini qabul qilishni boshqaruvchiga bering.
 
-## Java orqali bog'lash
+![User -> Controller -> View. Kursni ochish. Kursni ko'rinishga uzatish](../../../images/23-mvc-uz.png)
+
+## Java misoli
+
+Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.
 
 ```java
 record Course(String title) {}
@@ -18,20 +20,15 @@ record CourseController(CourseView view) {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. Eskizda `Course` kurs nomini saqlaydi.
+2. Boshqaruvchining `open(course)` metodi kursni ko'rsatish so'rovini qabul qilib, `view.show(course)` ni chaqiradi.
+3. Ko'rinish obyektini almashtirsak, chiqarish shakli o'zgaradi.
+4. Kengroq misolda nomni tekshirish va boshqa qoidalarni model bajaradi.
 
-## Task: Vazifalar
+## Mustaqil mashq
 
-- **Vazifa:** Vazifa qo'shish va tugallash uchun model, view va controllerni ajrating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Model interfeyssiz tekshiriladi; bo'sh nom rad etiladi; ikki view bir modeldan foydalana oladi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Vazifa qo'shadigan va bajarilganini belgilaydigan model yozing. Faqat bo'sh joydan iborat nom rad etilsin. Oynani ochmasdan qo'shish va bajarishni sinang. Keyin bitta bajarilgan vazifani konsolda va boshqa matn ko'rinishida chiqaring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

@@ -1,14 +1,16 @@
-# 15. Proxy
+# 15. Obyektga murojaatni vositachi orqali boshqarish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../14-composite/README.md) | [Keyingi](../16-decorator/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/15-proxy/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Asl obyektga kirishni nazorat qiladi.
-- Lazy loading, ruxsat va cache turli proxy vazifalari.
-- Cache eskirishi uchun aniq siyosat kerak.
+Galereyada yuzlab rasm bor, lekin foydalanuvchi bittasini ochishi mumkin. Hammasini boshida yuklasak, vaqt va xotira sarflanadi. Proxy asl obyekt bilan bir xil amalni taklif qiladi va og'ir ishni birinchi murojaatgacha kechiktiradi.
 
-## Java orqali bog'lash
+![Caller -> LazyText -> Plain. value() ni chaqiradi. Birinchi o'qishda yaratiladi](../../../images/15-proxy-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class LazyText implements Text {
@@ -21,20 +23,16 @@ static final class LazyText implements Text {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `LazyText` ham `Text` interfeysiga mos.
+2. Birinchi `value()` chaqiruvida `real` hali bo'sh, shuning uchun `Plain` yaratiladi va `loads` bittaga oshadi.
+3. Ikkinchi safar mavjud obyekt ishlatiladi.
+4. O'qishdan avval hisob 0, ikki o'qishdan keyin 1.
+5. Misol ketma-ket murojaatlar uchun yozilgan.
 
-## Task: Rasm
+## Mustaqil mashq
 
-- **Vazifa:** Rasmni faqat birinchi ko'rsatishda yuklang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Yaratishda yuklash 0 marta; ikki ko'rsatishda yuklash 1 marta.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Rasmni birinchi ko'rsatishda yuklaydigan galereya elementi yozing. Yaratilganda hisob 0, ikki namoyishdan keyin 1 bo'lsin. Birinchi yuklash muvaffaqiyatsiz bo'lsa, keyingi namoyishda qayta urinish bo'ladimi, yozing va tekshiring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

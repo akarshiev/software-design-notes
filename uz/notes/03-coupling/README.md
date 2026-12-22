@@ -1,16 +1,16 @@
-# 03. Coupling, cohesion va composition
+# 03. Modul vazifalari va modullar orasidagi bog'liqlik
 
-[Bosh sahifa](../../README.md) | [Oldingi](../02-encapsulation/README.md) | [Keyingi](../04-uml/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/03-coupling/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Cohesion bitta modul vazifalarining bog'liqligi.
-- Coupling modullar o'rtasidagi qaramlik.
-- Composition xatti-harakatni hamkor obyektga topshiradi.
-- Inheritance ichki tafsilotlarga bog'lab qo'yishi mumkin.
-- Law of Demeter uzoq obyekt zanjirlarini kamaytiradi.
+Manzil yozilishi o'zgarganda chegirma kodini ham tahrirlashga to'g'ri kelsa, ikki ish bir-biriga ortiqcha bog'langan. Modul ichidagi vazifalar bir maqsadga xizmat qiladimi, deb so'rang. Manzilni yozish qoidasi ko'rsatish qismida, chegirma esa narx hisobida tursin.
 
-## Java orqali bog'lash
+![Checkout -> Pricing, ReceiptStore. Narxni hisoblaydi. Natijani saqlaydi](../../../images/03-coupling-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class Checkout {
@@ -28,20 +28,15 @@ static final class Checkout {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Checkout` narx hisoblaydigan `Pricing` va chekni saqlaydigan `ReceiptStore` ni qabul qiladi.
+2. Avval yakuniy narxni so'raydi, keyin shu qiymatni saqlashga beradi.
+3. 100 birlikdan 10 foiz chegirma ayirilsa, saqlashga 90 boradi.
+4. Ishning bir qismini hamkor obyektga topshirish kompozitsiya deyiladi.
 
-## Task: Yetkazish
+## Mustaqil mashq
 
-- **Vazifa:** Buyurtma hisoblashidan manzil formatlash va yetkazish siyosatini ajrating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Format o'zgarishi narx hisobini o'zgartirmaydi; yangi tarif alohida qo'shiladi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Mahalliy va viloyatga yetkazish narxini hisoblang. 100 birliklik buyurtma mahalliy yetkazishda 105, viloyatga yetkazishda 112 bo'lsin. Manzilni bir qator o'rniga ikki qatorda chiqaring va ikkala narxni qayta tekshiring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: OOD Course-Notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

@@ -1,13 +1,16 @@
-# 13. Facade
+# 13. Bir nechta xizmat uchun bitta kirish amali
 
-[Bosh sahifa](../../README.md) | [Oldingi](../12-adapter/README.md) | [Keyingi](../14-composite/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/13-facade/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Murakkab subsystem uchun sodda kirish nuqtasi.
-- Facade mavjud interfeysni soddalashtiradi, Adapter esa moslashtiradi.
+Eksportdan keyin bajarilgan ishni jurnalga yozish kerak. Har chaqiruvchi ikkala amalni o'zi yozsa, ayrim joyda jurnal unutilishi mumkin. Facade odatdagi ketma-ketlikni bitta amalga yig'adi. Eksportchi va jurnal alohida vazifalarini bajarishda davom etadi.
 
-## Java orqali bog'lash
+![Caller -> ExportFacade -> Exporter, Audit. Bitta amalni chaqirish. Eksport qilish. Uzunlikni yozish](../../../images/13-facade-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 record ExportFacade(Exporter exporter, ReceiptStore audit) {
@@ -15,20 +18,15 @@ record ExportFacade(Exporter exporter, ReceiptStore audit) {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `ExportFacade.run()` eksport natijasini oladi, uzunligini jurnalga yozadi va natijani qaytaradi.
+2. `export:text` uzunligi 11.
+3. Eksport xato bersa, navbatdagi yozuv bajarilmaydi.
+4. Asl dasturda eksport o'tib, jurnal yozilmay qolgan holat uchun ham qoida kerak.
 
-## Task: Safar
+## Mustaqil mashq
 
-- **Vazifa:** Chipta, mehmonxona va bildirishni bitta safar xizmatida muvofiqlashtiring.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Mehmonxona xatosida oldingi bronni kompensatsiya qilish siyosati yozilgan.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Transport va mehmonxona band qiladigan, hammasi o'tgach xabar yuboradigan bitta amal yozing. Muvaffaqiyatda uchala ish ham bajarilsin. Transportdan keyin mehmonxona xato bersa, transportni bekor qiling va muvaffaqiyat xabari yuborilmaganini tekshiring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

@@ -1,34 +1,42 @@
 # 07. Liskov Substitution Principle
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/07-lsp/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/07-lsp/README.md)
 
-## Notes
+## Problem and design
 
-- Subtypes must preserve the parent contract.
-- Do not strengthen preconditions or weaken postconditions.
-- Unsupported inherited operations suggest an invalid hierarchy.
+A route planner accepts anything that can move. If the base type also promises flight, a bicycle cannot fulfill that promise. A subtype must honor the guarantees callers rely on, including the inputs it accepts and what it returns or changes.
+
+![Planner -> Movable -> Bicycle. Calls move(). Implemented by](../../images/07-lsp-en.png)
 
 ## Java example
 
-```java
-interface Movable { String move(); }```
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+```java
+interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
+
+record Bicycle() implements Movable {
+    public String move() {
+        return "ride";
+    }
+}
+```
+
+1. Call `move()` through `Movable`.
+2. A `Bicycle` can implement that operation and return `ride`.
+3. `Flying` adds `fly()` for clients with a stronger requirement.
+4. A movement-only client can use a bicycle or a flying vehicle through the same contract.
 
 ## Practice task
 
-Separate movable and flying vehicles. A bicycle must work through the movement contract without exposing an unsupported flight operation.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Write one route planner that starts movement for a bicycle and a drone. Both calls must succeed through the same movement API. Add a flight-only operation that can use the drone without inventing a flight operation for the bicycle.
 
 [Sources](../../SOURCES.md)

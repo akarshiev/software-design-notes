@@ -1,9 +1,9 @@
 import java.util.*;
 import java.util.function.Consumer;
 
-/** JDK 17+. Har bir ichki tur faqat o'quv misoli. */
+/** JDK 17+. Each nested type is a teaching example. */
 public class DesignExamples {
-    // Encapsulation: invariant faqat domen amallari orqali o'zgaradi.
+    // Encapsulation protects invariants through domain operations.
     static final class Stock {
         private int quantity;
         void receive(int n) {
@@ -16,7 +16,7 @@ public class DesignExamples {
         }
         int quantity() { return quantity; }
     }
-    // SRP, OCP, DIP, Strategy: hisoblash saqlashdan ajratilgan.
+    // SRP, OCP, DIP, Strategy: separate pricing from persistence.
     interface Pricing { int total(int minorUnits); }
     interface ReceiptStore { void save(int total); }
     static final class Checkout {
@@ -32,12 +32,12 @@ public class DesignExamples {
             return total;
         }
     }
-    // ISP/LSP: harakatlanadigan tur uchishni va'da qilmaydi.
+    // ISP/LSP: movement does not imply the ability to fly.
     interface Movable { String move(); }
     interface Flying extends Movable { String fly(); }
     record Bicycle() implements Movable { public String move() { return "ride"; } }
     enum Config { INSTANCE; public String mode() { return "demo"; } }
-    // Factory Method va Template Method.
+    // Factory Method and Template Method.
     interface Document { String render(); }
     static abstract class Exporter {
         abstract Document create();
@@ -55,17 +55,17 @@ public class DesignExamples {
     record Leaf(int size) implements Node {
         Leaf { if (size < 0) throw new IllegalArgumentException(); }
     }
-    // Immutable ro'yxat oddiy misolda daraxt sikllarini hosil qilmaydi.
+    // Immutable child lists model an acyclic tree in this example.
     record Folder(List<Node> children) implements Node {
         Folder { children = List.copyOf(children); }
-        public int size() { return children.stream().mapToInt(Node::size).sum(); }
+        public int size() { return children.stream().mapToInt(Node::size).reduce(0, Math::addExact); }
     }
     interface Text { String value(); }
     record Plain(String value) implements Text {}
     record Bold(Text inner) implements Text {
         public String value() { return "<b>" + inner.value() + "</b>"; }
     }
-    // Proxy: bir oqimli demo; thread-safe cache emas.
+    // Proxy: single-threaded demo, not a thread-safe cache.
     static final class LazyText implements Text {
         private Text real;
         int loads;
@@ -74,7 +74,7 @@ public class DesignExamples {
             return real.value();
         }
     }
-    // Observer: xabar yuborishda snapshot; exception tarqaladi.
+    // Observer: iterate over a snapshot; listener exceptions propagate.
     static final class News {
         final List<Consumer<String>> listeners = new ArrayList<>();
         void subscribe(Consumer<String> listener) { listeners.add(listener); }
@@ -83,22 +83,22 @@ public class DesignExamples {
             for (var listener : List.copyOf(listeners)) listener.accept(text);
         }
     }
-    // Command: har command bitta append va unga mos undo saqlaydi.
+    // Command: undo requires the exact state produced by execute.
     static final class Append {
         final StringBuilder target; final String text;
-        int start; boolean executed;
+        String before; boolean executed;
         Append(StringBuilder target, String text) { this.target = target; this.text = text; }
         void execute() {
             if (executed) throw new IllegalStateException();
-            start = target.length(); target.append(text); executed = true;
+            before = target.toString(); target.append(text); executed = true;
         }
         void undo() {
-            if (!executed || !target.toString().equals(target.substring(0, start) + text))
+            if (!executed || !target.toString().equals(before + text))
                 throw new IllegalStateException("undo requires reverse order");
-            target.setLength(start); executed = false;
+            target.setLength(0); target.append(before); executed = false;
         }
     }
-    // State: enum kichik state machine uchun yetarli.
+    // State: an enum is enough for a small state machine.
     enum OrderState {
         NEW, PAID, SHIPPED;
         OrderState pay() {
@@ -106,20 +106,20 @@ public class DesignExamples {
             return PAID;
         }
     }
-    // Chain: birinchi mos handler javob beradi.
+    // Chain: the first matching handler processes the request.
     record Handler(int limit, Handler next) {
         String handle(int level) {
             if (level <= limit) return "handled:" + limit;
             return next == null ? "unhandled" : next.handle(level);
         }
     }
-    // Flyweight: faqat immutable ichki holat ulashiladi.
+    // Flyweight: share immutable intrinsic state only.
     record Icon(String kind) {}
     static final class Icons {
         final Map<String, Icon> cache = new HashMap<>();
         Icon get(String kind) { return cache.computeIfAbsent(kind, Icon::new); }
     }
-    // Facade: kichik subsystemni soddalashtiradi.
+    // Facade: simplify access to a subsystem.
     record ExportFacade(Exporter exporter, ReceiptStore audit) {
         String run() { String result = exporter.export(); audit.save(result.length()); return result; }
     }

@@ -1,14 +1,16 @@
 # 21. Observer
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/21-observer/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/21-observer/README.md)
 
-## Notes
+## Problem and design
 
-- Publish changes to subscribers without hardcoding their concrete types.
-- Manage unsubscribe and listener lifetime.
-- Define how listener failures affect delivery.
+A temperature update may need to reach a display and an activity log. Hardcoding both calls into the sensor makes every new destination a sensor change. Let consumers register as observers. The publisher sends an update to its current list.
+
+![News -> Display, Log. Publish update. Publish update](../../images/21-observer-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 static final class News {
@@ -18,24 +20,18 @@ static final class News {
     void publish(String text) {
         for (var listener : List.copyOf(listeners)) listener.accept(text);
     }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. `subscribe` adds a listener.
+2. `publish("a")` takes a snapshot of the list and calls each listener.
+3. After `unsubscribe`, that listener is missing from the next snapshot and does not receive `b`.
+4. In this synchronous demo a listener exception reaches the caller and interrupts delivery.
 
 ## Practice task
 
-Notify a display and a log about weather changes. Both receive updates; an unsubscribed listener receives no later updates.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Subscribe a screen and a log. Publish 20 and verify both see it. Unsubscribe the screen, publish 21, and verify the screen still has 20 while the log has both updates. Describe what should happen if a subscriber raises an error.
 
 [Sources](../../SOURCES.md)

@@ -1,34 +1,30 @@
 # 06. Open/Closed Principle
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/06-ocp/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/06-ocp/README.md)
 
-## Notes
+## Problem and design
 
-- Design around a known axis of change.
-- New behavior should extend that boundary without repeatedly editing stable policy.
-- Not every conditional needs polymorphism.
+When each new discount requires editing the checkout, a change for one customer can break another customer's bill. Make the parts that vary, such as discount calculation, replaceable. Start with a concrete reason to expect variation, since every extra extension point has a maintenance cost.
+
+![100 -> Pricing -> 90. Apply student rule. Return total](../../images/06-ocp-en.png)
 
 ## Java example
 
-```java
-interface Pricing { int total(int minorUnits); }```
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+```java
+interface Pricing { int total(int minorUnits); }
+```
+
+1. `Pricing.total` accepts an amount in small currency units and returns the amount to charge.
+2. The runnable example passes `n -> n - n / 10`.
+3. For 100, division gives 10 and subtraction gives 90.
+4. A different rule can implement the same interface while `Checkout.pay` follows its existing steps.
 
 ## Practice task
 
-Implement standard, student, and partner discounts. A 10 percent student discount maps 100 to 90; adding a policy must leave the calculator unchanged.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+For a 100-unit order, return 100 for regular customers, 90 for students, and 85 for partners. Add a 5 percent campaign policy and obtain 95 by registering or supplying a new policy. Show the original calculation code does not need editing.
 
 [Sources](../../SOURCES.md)

@@ -1,37 +1,32 @@
-# 25. Arxitektura uslublari
+# 25. Muammoga mos arxitektura uslubini tanlash
 
-[Bosh sahifa](../../README.md) | [Oldingi](../24-views/README.md) | [Keyingi](../26-quality/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/25-styles/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Layered tizim mas'uliyatni qatlamlarga ajratadi; layer va tier bir xil emas.
-- Repository-based umumiy ma'lumot omboriga tayanadi.
-- Pipes and filters oqimni bosqichlarda o'zgartiradi.
-- Event-based tizim publisher va consumerni ajratadi, yetkazish semantikasini talab qiladi.
-- Interpreter kirish tilini qoidalarga ko'ra bajaradi.
-- Process control qayta aloqa orqali o'lchov va maqsadni solishtiradi.
+Import dasturi qatorni o'qiydi, bo'sh joylarni tozalaydi, maydonlarni tekshiradi va to'g'ri qatorni saqlaydi. Oqim va filtrlar uslubida har qadam oldingi qadam natijasini oladi. Qatlamli uslubda esa kirish, biznes qoidasi va saqlash alohida vazifa sifatida ajratiladi. Qatlam kod tuzilishiga, tier esa joylashtirishga tegishli.
+Boshqa uslublar ishni boshqacha tashkil qiladi. Umumiy omborga tayangan uslubda qismlar bitta saqlash joyidan foydalanadi. Hodisaga tayangan uslubda `EnrollmentAccepted` kabi xabarni qiziqqan qismlar oladi. Interpretator kirish tilida yozilgan qoidani bajaradi. Teskari aloqa usulida tizim o'lchangan qiymatni maqsad bilan solishtirib, chiqishini sozlaydi.
 
-## Java orqali bog'lash
+![Raw row -> Clean -> Validate -> Save. O'qish. Tozalash. To'g'ri qatorni qabul qilish](../../../images/25-styles-uz.png)
+
+## Java misoli
+
+Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.
 
 ```java
 interface Filter { String apply(String input); }
-// Pipes-and-filters: keyingi filter oldingi natijani oladi.
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Filter.apply` bitta satr olib, o'zgartirilgan satrni qaytaradi.
+2. Masalan, tozalovchi filtr `  Ada  ` ni `Ada` ga aylantiradi.
+3. Keyingi tekshiruvchi filtr shu natijani oladi.
+4. Interfeys bitta qadamning shaklini ko'rsatadi.
+5. Rad etilgan qator yoki yozishdagi xato uchun butun oqim darajasida qoida yozish kerak.
 
-## Task: Ma'lumot importi
+## Mustaqil mashq
 
-- **Vazifa:** Import uchun layered va pipes-and-filters variantlarini solishtiring.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Noto'g'ri yozuv, qayta urinish va qisman xato siyosati bor; tanlov ikki sifat talabi bilan asoslangan.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+`  Ada  `, bo'sh qator va `Ali` ni import qiladigan qatlamli hamda filtrli yechim eskizini tuzing. Bittasini yozib, ikki qator saqlanganini va bitta qator rad etilganini tekshiring. Saqlashda xato bo'lsa, qayta urinish qanday ishlashini ayting. Yangi tekshiruv qoidasini ikkala usulda qayerga qo'shishingizni taqqoslang.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: SA course-notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

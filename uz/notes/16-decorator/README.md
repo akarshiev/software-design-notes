@@ -1,14 +1,16 @@
-# 16. Decorator
+# 16. Obyektni o'rab, amalini kengaytirish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../15-proxy/README.md) | [Keyingi](../17-template-method/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/16-decorator/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Umumiy kontraktni saqlab obyektni o'raydi.
-- Qo'shimcha xatti-harakatlar ketma-ket ulanadi.
-- O'rash tartibi natijani o'zgartirishi mumkin.
+Xabar qalin, qiya yoki ikkalasi birga bo'lishi mumkin. Har bir kombinatsiyaga alohida klass yozsak, formatlar ko'payishi bilan klasslar ham ko'payadi. Decorator mavjud obyektni o'raydi va uning natijasiga bitta qo'shimcha ish bajaradi.
 
-## Java orqali bog'lash
+![Plain -> Bold -> Wrapped text. Ichki matnni o'qish. Teglarni qo'shish](../../../images/16-decorator-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 record Bold(Text inner) implements Text {
@@ -16,20 +18,16 @@ record Bold(Text inner) implements Text {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Plain("hi")` `hi` ni qaytaradi.
+2. `Bold` ichidagi `Text` ning `value()` metodini chaqiradi.
+3. Chiqqan matnni `<b>` va `</b>` bilan o'raydi.
+4. `Bold` ham `Text` bo'lgani uchun uni keyin qiya yozuvga o'zgartiradigan obyekt bilan o'rash mumkin.
+5. O'rash tartibi tashqi tegni belgilaydi.
 
-## Task: Matn
+## Mustaqil mashq
 
-- **Vazifa:** Qalin, kursiv va katta harf formatlarini birlashtiring.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Oddiy matn ishlaydi; ikki format birga ishlaydi; tartib ta'siri tushuntiriladi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Oddiy, qalin va qiya matn amallarini yozing. `hi` uchun asl matnni, `<b>hi</b>` va `<i><b>hi</b></i>` natijalarini tekshiring. O'rash tartibini almashtirib, teglar o'rni qanday o'zgarishini ko'rsating.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

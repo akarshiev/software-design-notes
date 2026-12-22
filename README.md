@@ -11,12 +11,14 @@ English notes on OOD, SOLID, design patterns, and software architecture.
 - Choose any programming language for tasks. Examples use Java 17+.
 - Run: `java examples/DesignExamples.java`.
 
+Each lesson starts with a practical problem. Use the diagram and the numbered Java walkthrough to follow the design. Then work through the exercise in a language of your choice and check the stated results.
+
 ## Contents
 
 - [ ] [01. Objects and responsibilities](notes/01-ood/README.md)
 - [ ] [02. Abstraction and encapsulation](notes/02-encapsulation/README.md)
 - [ ] [03. Coupling, cohesion, and composition](notes/03-coupling/README.md)
-- [ ] [04. UML and model checking](notes/04-uml/README.md)
+- [ ] [04. UML and checking a model](notes/04-uml/README.md)
 - [ ] [05. Single Responsibility Principle](notes/05-srp/README.md)
 - [ ] [06. Open/Closed Principle](notes/06-ocp/README.md)
 - [ ] [07. Liskov Substitution Principle](notes/07-lsp/README.md)
@@ -44,3 +46,11 @@ English notes on OOD, SOLID, design patterns, and software architecture.
 - [Code smells lab](tasks/code-smells.md)
 - [Capstone project](tasks/capstone.md)
 - [Sources](SOURCES.md)
+
+## Verification
+
+Run from the repository root with JDK 17+:
+
+- `javac --release 17 -d .build examples/*.java`
+- `java -cp .build DesignExamples`
+- `java -cp .build DesignExamplesChecks`

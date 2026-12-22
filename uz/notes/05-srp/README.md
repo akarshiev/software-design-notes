@@ -1,14 +1,16 @@
-# 05. SRP
+# 05. Bitta aniq vazifa tamoyili
 
-[Bosh sahifa](../../README.md) | [Oldingi](../04-uml/README.md) | [Keyingi](../06-ocp/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/05-srp/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Single Responsibility: modulning o'zgarish sabablari bir mas'uliyat atrofida bo'lsin.
-- Hisoblash, saqlash va chiqarish turli sabablar bilan o'zgaradi.
-- Juda mayda klasslar ham o'qishni qiyinlashtirishi mumkin.
+Savdo hisoboti uch xil sababdan o'zgarishi mumkin. Hisobchilar summani hisoblash qoidasini yangilaydi, faylning turi o'zgaradi yoki ekranda boshqa ko'rinish kerak bo'ladi. Shu uch ish bir klassda aralashsa, ko'rinishni tuzatib turib hisob-kitobni ham buzish mumkin.
 
-## Java orqali bog'lash
+![Checkout -> Pricing, ReceiptStore. Narxni hisoblaydi. Chekni saqlaydi](../../../images/05-srp-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class Checkout {
@@ -26,20 +28,14 @@ static final class Checkout {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. Misolda `Pricing` summani chiqaradi, `ReceiptStore` uni saqlaydi, `Checkout.pay` esa ularni ketma-ket chaqiradi.
+2. Saqlash o'rniga sinovdagi yordamchi obyektga 90 yuborilganini tekshirish mumkin.
+3. Narxni alohida tekshirish uchun esa fayl kerak bo'lmaydi.
 
-## Task: Hisobot
+## Mustaqil mashq
 
-- **Vazifa:** Sotuv hisoboti hisoblash, faylga saqlash va chop etishni bitta modulda bajarmasin.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Format almashtirilganda summa o'zgarmaydi; saqlash xatosi hisoblash testiga ta'sir qilmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+25 va 75 birliklik savdolar hisobotini tuzing. Oddiy matnda ham, jadvalda ham jami 100 chiqsin. Faylga saqlashda xato yuz bergan holatni sinang va jami summani saqlashdan mustaqil tekshirib bo'lishini ko'rsating.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: Mastering the SOLID Principles; solid-smells mashqlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

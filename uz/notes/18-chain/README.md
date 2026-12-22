@@ -1,14 +1,16 @@
-# 18. Chain of Responsibility
+# 18. So'rovni navbatdagi mutaxassisga uzatish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../17-template-method/README.md) | [Keyingi](../19-state/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/18-chain/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- So'rov handlerlar zanjiridan o'tadi.
-- Har handler ishlash yoki uzatishni hal qiladi.
-- Hech kim ishlamagan so'rov natijasi aniq bo'lsin.
+Yordam so'rovi oddiy bo'lsa, operator hal qiladi. Murakkab bo'lsa, mutaxassisga o'tadi. So'rov yuboruvchi kimga borishini oldindan bilishi shart emas. Har bo'g'in o'ziga mosligini tekshiradi, mos kelmasa keyingisiga uzatadi.
 
-## Java orqali bog'lash
+![Level 2 -> Handler 1 -> Handler 3. Birinchi urinish. Keyingisiga uzatish](../../../images/18-chain-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 record Handler(int limit, Handler next) {
@@ -19,20 +21,15 @@ record Handler(int limit, Handler next) {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Handler.handle` so'rov darajasini o'z chegarasi bilan solishtiradi.
+2. 2 darajali so'rov 1 chegarasidan katta, shuning uchun keyingi bo'g'inga o'tadi.
+3. Chegarasi 3 bo'lgan bo'g'in uni olib, `handled:3` qaytaradi.
+4. Mos bo'g'in topilmasa, `unhandled` chiqadi.
 
-## Task: Yordam
+## Mustaqil mashq
 
-- **Vazifa:** So'rovni operator, mutaxassis va rahbarga murakkabligiga qarab uzating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Mos handler bir marta ishlaydi; mos handler yo'qligi aniq natija beradi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Chegaralari 1, 3 va 5 bo'lgan zanjir tuzing. Darajasi 1, 2 va 6 bo'lgan so'rovlarni yuboring. Birinchisini birinchi bo'g'in, ikkinchisini ikkinchi bo'g'in qabul qilsin. Uchinchi so'rovga aniq rad javobi chiqsin.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

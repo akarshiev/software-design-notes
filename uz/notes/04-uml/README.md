@@ -1,36 +1,32 @@
-# 04. UML va model tekshirish
+# 04. UML orqali bron jarayonini tasvirlash
 
-[Bosh sahifa](../../README.md) | [Oldingi](../03-coupling/README.md) | [Keyingi](../05-srp/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/04-uml/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Class diagram statik tuzilishni ko'rsatadi.
-- Association aloqa, composition esa kuchli butun-qism munosabati.
-- Sequence diagram xabarlar tartibini ko'rsatadi.
-- State diagram holat, hodisa va guardni belgilaydi.
-- Model checking mumkin bo'lgan o'tishlarda invariantni tekshiradi; oddiy test bilan teng emas.
+Joy band qilish dasturini yozishdan oldin uchta savol bering. Bron qanday ma'lumot saqlaydi? Tasdiqlashda qaysi qismlar qanday tartibda ishlaydi? Bekor qilingan bronni yana tasdiqlasa bo'ladimi? UML klass chizmasi tuzilmani, ketma-ketlik chizmasi murojaatlar tartibini, holat chizmasi esa mumkin bo'lgan o'tishlarni ko'rsatadi.
+Kichik modelda borish mumkin bo'lgan har bir holatni yozing va har birida amallarni tekshiring. Kattaroq modelda model checking vositasi bu yo'llarni avtomatik tekshirishi mumkin. Holatning nomi qaysi amal bajarilishini o'zi belgilamaydi.
 
-## Java orqali bog'lash
+![NEW -> CONFIRMED -> CANCELLED. Tasdiqlash. Bekor qilish](../../../images/04-uml-uz.png)
+
+## Java misoli
+
+Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.
 
 ```java
 enum Booking { NEW, CONFIRMED, CANCELLED }
-// State diagramdagi har o'tishga guard va domen amali kerak.
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Booking` uchta holatni nomlaydi.
+2. `enum` tufayli maydonga faqat shu qiymatlar yoziladi.
+3. Qaysi amalda qayerga o'tish mumkinligini esa alohida belgilash kerak.
+4. `CANCELLED` holatidan chiqadigan yo'llarni ko'ring.
+5. Talabga zid ravishda `CONFIRMED` ga qaytish mumkin bo'lsa, chizmani tuzating.
 
-## Task: Bron
+## Mustaqil mashq
 
-- **Vazifa:** Bron yaratish, tasdiqlash, bekor qilish uchun class, sequence va state diagram chizing.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Bekor qilingan bron tasdiqlanmaydi; ikki parallel so'rov bitta joyni egallay olmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Bitta joyni band qilish, tasdiqlash va bekor qilish uchun uch turdagi chizma chizing. Muvaffaqiyatli tasdiqni va bekor qilingandan keyingi rad javobini ko'rsating. Ikki kishi oxirgi joyni so'rasa, qaysi tekshiruv va yozuv bo'linmas bitta amal bo'lishini yozing.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: OOD Course-Notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

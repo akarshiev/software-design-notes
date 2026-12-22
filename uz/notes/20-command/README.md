@@ -1,46 +1,44 @@
-# 20. Command
+# 20. Amalni saqlash va orqaga qaytarish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../19-state/README.md) | [Keyingi](../21-observer/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/20-command/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- So'rovni obyekt sifatida saqlaydi.
-- Invoker va receiver ajratiladi.
-- Undo uchun oldingi holat yoki teskari amal kerak; har amal qaytarilmaydi.
+Matn muharririda foydalanuvchi oxirgi amalni bekor qilishi kerak. Matnga so'z qo'shib, eski holatni unutib yuborsak, keyin aynan nimani olib tashlash kerakligini bilmaymiz. Command amali va uni qaytarish uchun kerak bo'lgan ma'lumotni bitta obyektga joylaydi.
 
-## Java orqali bog'lash
+![Before: hi -> After: hi! -> Restored: hi. Bajarish. Bekor qilish](../../../images/20-command-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class Append {
     final StringBuilder target; final String text;
-    int start; boolean executed;
+    String before; boolean executed;
     Append(StringBuilder target, String text) { this.target = target; this.text = text; }
     void execute() {
         if (executed) throw new IllegalStateException();
-        start = target.length(); target.append(text); executed = true;
+        before = target.toString(); target.append(text); executed = true;
     }
     void undo() {
-        if (!executed || !target.toString().equals(target.substring(0, start) + text))
+        if (!executed || !target.toString().equals(before + text))
             throw new IllegalStateException("undo requires reverse order");
-        target.setLength(start); executed = false;
+        target.setLength(0); target.append(before); executed = false;
     }
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Append` matn va qo'shiladigan belgilarni qabul qiladi.
+2. `execute()` eski matnni eslab qoladi va belgilarni qo'shadi.
+3. `undo()` joriy matn aynan shu amal chiqargan natijaga tengligini tekshiradi.
+4. Mos bo'lsa, eski nusxani qaytaradi.
+5. Bir nechta amal bo'lsa, tarixda eng oxirgisini avval qaytaring.
 
-## Task: Muharrir
+## Mustaqil mashq
 
-- **Vazifa:** Matn qo'shish va oxirgi amalni bekor qilishni yarating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Ikki qo'shishdan keyin undo faqat oxirgisini qaytaradi; bo'sh tarix xavfsiz.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+`hi` dan boshlang. Avval `!`, keyin `?` qo'shing va `hi!?` oling. Ikki marta bekor qilib, avval `hi!`, keyin `hi` ga qayting. Uchinchi urinishda matn o'zgarmasin va tarix bo'shligi aytilsin.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

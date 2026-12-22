@@ -1,33 +1,42 @@
-# 07. LSP
+# 07. Bir tur o'rnida boshqa turni ishlatish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../06-ocp/README.md) | [Keyingi](../08-isp/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/07-lsp/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Subtype asosiy tur kontraktini saqlashi kerak.
-- Precondition kuchaymasin, postcondition zaiflashmasin.
-- Qo'llab-quvvatlanmaydigan meros metodlari yomon ierarxiya belgisi.
+Yo'nalish tuzuvchi dastur harakatlana oladigan transportni qabul qiladi. Umumiy tur «ucha oladi» deb ham va'da bersa, velosiped shu va'dani bajara olmaydi. Bir tur o'rniga boshqasini qo'yganda, chaqiruvchi ishongan qoidalar o'z kuchida qolishi kerak.
 
-## Java orqali bog'lash
+![Planner -> Movable -> Bicycle. move() ni chaqiradi. Amalni bajaradi](../../../images/07-lsp-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
-interface Movable { String move(); }
+interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
+
+record Bicycle() implements Movable {
+    public String move() {
+        return "ride";
+    }
+}
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `move()` chaqiruvi `Movable` orqali ketadi.
+2. `Bicycle` bu amalni bajarib, `ride` qaytaradi.
+3. Uchishni talab qiladigan dastur qismi `Flying` orqali `fly()` ni chaqiradi.
+4. Faqat harakat talab qiladigan qism esa velosiped va samolyotni bir xil yo'l bilan qabul qiladi.
 
-## Task: Transport
+## Mustaqil mashq
 
-- **Vazifa:** Harakatlana oladigan va ucha oladigan transport imkoniyatlarini ajrating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Velosiped uchish metodini majburan amalga oshirmaydi; umumiy harakat mijozida barcha turlar ishlaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Velosiped va dronni harakatga keltiradigan bitta rejalagich yozing. Ikkalasi ham umumiy harakat amali orqali ishlasin. Faqat uchadigan transport uchun alohida amal qo'shing. Velosiped shu amalga majburan bog'lanib qolmasin.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: Mastering the SOLID Principles; solid-smells mashqlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

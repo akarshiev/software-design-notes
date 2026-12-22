@@ -1,14 +1,16 @@
-# 21. Observer
+# 21. O'zgarish haqida obunachilarga xabar berish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../20-command/README.md) | [Keyingi](../22-strategy/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/21-observer/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Publisher o'zgarishni subscriberlarga bildiradi.
-- Obunani bekor qilish va listener umri muhim.
-- Bitta listener xatosi qolganlarga qanday ta'sir qilishi aniq bo'lsin.
+Harorat o'zgarganda ekran ham, jurnal ham yangilanishi kerak. Datchik ichiga ularning nomini yozib qo'ysak, yangi qabul qiluvchi uchun datchik kodini ham tahrirlaymiz. Qabul qiluvchilar oldindan obuna bo'lsin. Datchik bilan ishlaydigan nashr qiluvchi qism xabarni obunadagi ro'yxatga tarqatadi.
 
-## Java orqali bog'lash
+![News -> Display, Log. Xabar tarqatish. Xabar tarqatish](../../../images/21-observer-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class News {
@@ -21,20 +23,15 @@ static final class News {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `subscribe` obunachini ro'yxatga qo'shadi.
+2. `publish("a")` ro'yxatdan nusxa olib, barcha obunachilarni chaqiradi.
+3. `unsubscribe` dan keyin o'sha obunachi keyingi nusxada bo'lmaydi va `b` ni olmaydi.
+4. Bu misolda obunachi xato bersa, xato chaqiruvchiga boradi va tarqatish to'xtaydi.
 
-## Task: Ob-havo
+## Mustaqil mashq
 
-- **Vazifa:** Harorat yangiliklarini ekran va jurnalga tarqating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Ikki obunachi xabar oladi; bekor qilgan obunachi keyingi xabarni olmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Ekran va jurnalni obuna qiling. 20 yuboring, ikkalasi ham olsin. Ekran obunasini bekor qilib, 21 yuboring. Ekranda 20 qolsin, jurnal esa ikkala qiymatni yozsin. Obunachi xato qaytarganda nima qilish kerakligini yozing.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

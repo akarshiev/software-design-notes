@@ -1,35 +1,47 @@
-# 11. Factory Method
+# 11. Obyekt yaratish tanlovini vorisga berish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../10-singleton/README.md) | [Keyingi](../12-adapter/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/11-factory-method/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Creator ishlab chiqarish nuqtasini belgilaydi, subclass mahsulot turini tanlaydi.
-- Simple factory bitta tanlov funksiyasi; Factory Method meros orqali yaratishni o'zgartiradi.
+Matn va jadval eksporti bir xil tartibda ishlashi mumkin, ammo natijada turli hujjat yaratiladi. Formatni tekshirish shartlarini jarayon bo'ylab sochib yuborsak, har yangi format umumiy kodga tegadi. Factory Method umumiy jarayonga bitta yaratish metodini beradi, qaysi hujjat yaratilishini voris klass hal qiladi.
 
-## Java orqali bog'lash
+![Exporter.export() -> create() -> Document.render(). Vorisdan hujjat so'rash. Hujjatni matnga aylantirish](../../../images/11-factory-method-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
+interface Document {
+    String render();
+}
+
 static abstract class Exporter {
     abstract Document create();
-    final String export() { return "export:" + create().render(); }
+
+    final String export() {
+        Document document = create();
+        return "export:" + document.render();
+    }
+}
+
+static final class TextExporter extends Exporter {
+    Document create() {
+        return () -> "text";
+    }
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `export()` avval `create()` ni chaqiradi.
+2. Obyekt `TextExporter` bo'lsa, shu klassning metodi `Document` qaytaradi.
+3. Hujjatning `render()` metodi `text` beradi.
+4. Umumiy metod boshiga `export:` ni qo'shadi va `export:text` hosil bo'ladi.
 
-## Task: Eksport
+## Mustaqil mashq
 
-- **Vazifa:** Umumiy eksport jarayonini saqlab, matn va jadval mahsulotini turli creator orqali yarating.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Yangi creator umumiy eksport algoritmini o'zgartirmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Matn va jadval eksportini yozing. Umumiy amal orqali `export:text` va `export:table` oling. Uchinchi tur qo'shing, ikkita eski natijani qayta tekshiring va umumiy eksport tartibini saqlang.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

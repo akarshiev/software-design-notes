@@ -1,13 +1,16 @@
-# 12. Adapter
+# 12. Eski interfeysni yangi dasturga moslash
 
-[Bosh sahifa](../../README.md) | [Oldingi](../11-factory-method/README.md) | [Keyingi](../13-facade/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/12-adapter/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Mos kelmaydigan interfeysni mijoz kutgan kontraktga moslaydi.
-- Birliklar va xatolar semantikasini ham moslash kerak.
+Ekranda harorat Celsiusda ko'rsatiladi, eski datchik esa Fahrenheitda o'lchaydi. Datchik qiymatini bevosita chiqarsak, suv muzlaydigan harorat Celsiusda 32 bo'lib ko'rinadi. Oraga bitta moslovchi qo'yamiz. Ekran undan Celsius so'raydi, moslovchi eski datchik bilan gaplashadi.
 
-## Java orqali bog'lash
+![Celsius.read() -> SensorAdapter -> LegacySensor. Mos interfeysni chaqirish. Fahrenheitni o'qish](../../../images/12-adapter-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 record SensorAdapter(LegacySensor sensor) implements Celsius {
@@ -15,20 +18,15 @@ record SensorAdapter(LegacySensor sensor) implements Celsius {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. Dastur `Celsius` orqali `read()` ni chaqiradi.
+2. `SensorAdapter` eski qiymatni olib, 32 ni ayiradi va 5/9 ga ko'paytiradi.
+3. 212 kiritilganda 100 chiqadi.
+4. Haqiqiy datchik xato qaytarsa, moslovchi yangi kelishuvga muvofiq xabar berishi kerak.
 
-## Task: Harorat
+## Mustaqil mashq
 
-- **Vazifa:** Fahrenheit qaytaradigan eski sensorni Celsius kontraktiga ulang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** 32 F -> 0 C; 212 F -> 100 C; sensor xatosi yashirilmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Fahrenheit o'qiydigan datchikni Celsiusga moslang. 32 dan 0, 212 dan 100 va -40 dan -40 chiqishini tekshiring. Datchik javob bermasa, aniq xato qaytaring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

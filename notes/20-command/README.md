@@ -1,47 +1,43 @@
 # 20. Command
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/20-command/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/20-command/README.md)
 
-## Notes
+## Problem and design
 
-- Represent a request as an object.
-- Separate invoker from receiver.
-- Undo requires saved state or a valid inverse; not every action is reversible.
+An editor needs to remember what the user did so Undo can reverse it later. Calling a method directly changes the document but leaves no record of how to reverse that change. A command object can keep the parameters and earlier state together.
+
+![Before: hi -> After: hi! -> Restored: hi. Execute. Undo](../../images/20-command-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 static final class Append {
     final StringBuilder target; final String text;
-    int start; boolean executed;
+    String before; boolean executed;
     Append(StringBuilder target, String text) { this.target = target; this.text = text; }
     void execute() {
         if (executed) throw new IllegalStateException();
-        start = target.length(); target.append(text); executed = true;
+        before = target.toString(); target.append(text); executed = true;
     }
     void undo() {
-        if (!executed || !target.toString().equals(target.substring(0, start) + text))
+        if (!executed || !target.toString().equals(before + text))
             throw new IllegalStateException("undo requires reverse order");
-        target.setLength(start); executed = false;
+        target.setLength(0); target.append(before); executed = false;
     }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. `Append` receives the target text and characters to add.
+2. `execute()` remembers the old text and appends the new characters.
+3. `undo()` checks whether the buffer still matches the result of its own action, then restores the old snapshot.
+4. With multiple commands, keep a history and undo the newest entry first.
 
 ## Practice task
 
-Implement text append and undo. After two appends, undo reverses only the latest action; an empty history is safe.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Start with `hi`. Append `!` and then `?`. Verify `hi!?`, then undo twice to get `hi!` and `hi`. A third undo on empty history must leave `hi` unchanged and report that there is no command to undo.
 
 [Sources](../../SOURCES.md)

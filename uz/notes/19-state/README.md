@@ -1,14 +1,16 @@
-# 19. State
+# 19. Holatga qarab amal bajarish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../18-chain/README.md) | [Keyingi](../20-command/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/19-state/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Obyekt xatti-harakati joriy holatga bog'liq.
-- O'tishlar ruxsat etilgan hodisalar bilan boshqariladi.
-- State holat bilan, Strategy algoritm tanlovi bilan bog'liq.
+Yangi buyurtmani to'lash mumkin. To'langan buyurtmaga yana to'lov qilsak, mijozdan ikki marta pul yechilishi mumkin. Har holatda qaysi amal bajarilishi va undan keyin qaysi holat kelishini yozib chiqing. Bir nechta oddiy qoida bo'lsa `enum` yetadi. Qoidalar ko'paysa, har holatning ishini alohida obyektga berish mumkin.
 
-## Java orqali bog'lash
+![NEW -> PAID. pay()](../../../images/19-state-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 enum OrderState {
@@ -20,20 +22,16 @@ enum OrderState {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `OrderState.NEW.pay()` ni chaqiring.
+2. Metod `NEW` ni qabul qilib, `PAID` qaytaradi.
+3. Qaytgan qiymatni joriy holat sifatida saqlash kerak.
+4. Endi `PAID` da `pay()` chaqirilsa, holat o'zgarmasdan xato chiqadi.
+5. Misol holat almashishini ko'rsatadi, amalda pul yechmaydi.
 
-## Task: Buyurtma
+## Mustaqil mashq
 
-- **Vazifa:** Yangi, to'langan, jo'natilgan va bekor holatlarni loyihalang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Jo'natilganni bekor qilish rad etiladi; qayta to'lash ikkinchi to'lov yaratmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Yangi, to'langan, jo'natilgan va bekor qilingan holatlarni yozing. Yangi buyurtma to'lansin va jo'natilsin. Ikkinchi to'lov yangi yozuv yaratmasin. Jo'natilgandan keyingi bekor qilish rad etilsin va holat jo'natilganicha qolsin.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

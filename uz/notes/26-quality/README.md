@@ -1,35 +1,29 @@
-# 26. Quality attributes va ATAM
+# 26. Tizim sifatini o'lchash va qarorlarni solishtirish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../25-styles/README.md) | [Keyingi](../27-product-lines/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/26-quality/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Sifat talabi o'lchanadigan ssenariy bo'lsin.
-- Stimulus, muhit, ta'sirlangan qism, javob va mezon yoziladi.
-- ATAM risklar, sensitivity va trade-off nuqtalarini ochadi; avtomatik ball kalkulyatori emas.
-- Availability, performance va modifiability o'zaro murosani talab qiladi.
+«Dastur tez bo'lsin» degan talabni tekshirib bo'lmaydi. Qanday hodisa yuz berishi, qanday sharoitda, tizimning qaysi qismi javob berishi va natija qanday o'lchanishini yozing. ATAM usuli shunday ssenariylar yordamida arxitektura tanlovining foydasi va xavfini ko'rib chiqadi. Masalan, kesh tezlikni oshirishi mumkin, ammo eski ma'lumot qaytishi xavfi bor.
 
-## Java orqali bog'lash
+![100 users -> Booking API -> p95 <= 200 ms. Parallel so'rovlar. Maqsad](../../../images/26-quality-uz.png)
+
+## Java misoli
+
+Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.
 
 ```java
 record LatencyScenario(int concurrentUsers, int p95Millis) {}
-// Mezonga erishilganini kod turi emas, yuklama o'lchovi isbotlaydi.
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `LatencyScenario(100, 200)` bir paytda 100 foydalanuvchi ishlaganda p95 ko'pi bilan 200 millisoniya bo'lishini ifodalaydi. p95 taxminan 95 foiz so'rov ulguradigan vaqt chegarasi.
+2. Yozuv faqat maqsadni saqlaydi.
+3. Uni tekshirish uchun yuklama berib, javob vaqtlarini o'lchash kerak.
 
-## Task: Bron platformasi
+## Mustaqil mashq
 
-- **Vazifa:** Yuklama va servis uzilishi uchun sifat ssenariylari va ikki arxitektura variantini baholang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Javob vaqti uchun percentil hamda yuklama berilgan; har variantning riski va tekshirish usuli yozilgan.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Bo'sh joylarni bazadan o'qish va keshdan o'qish usullarini solishtiring. Yuklama sonini, p95 chegarasini va keshdagi ma'lumot qancha vaqt eskirishi mumkinligini belgilang. Baza ishlamay qoladigan ssenariy qo'shing. Ikkala usulda nimadan muammo chiqishi va qanday o'lchashingizni yozing.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: SA course-notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

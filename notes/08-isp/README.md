@@ -1,33 +1,36 @@
 # 08. Interface Segregation Principle
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/08-isp/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/08-isp/README.md)
 
-## Notes
+## Problem and design
 
-- Clients should depend only on capabilities they use.
-- Split interfaces around client needs rather than mechanically creating one interface per method.
+A printing application needs a print operation. If its device interface also requires scanning, a print-only device has to implement an operation it cannot support. Separate capabilities when different callers need different sets of operations.
+
+![Client -> Movable, Flying. Movement client. Flight client](../../images/08-isp-en.png)
 
 ## Java example
 
-```java
-interface Movable { String move(); }```
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+```java
+interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
+```
+
+1. The route planner can request `Movable` and call `move()`.
+2. The flight planner can request `Flying` and call `fly()`.
+3. A bicycle implements the first capability only.
+4. In a printer example, a multifunction device would implement both the printing and scanning interfaces.
 
 ## Practice task
 
-Model printers, scanners, and multifunction devices. A printer must not implement an empty or failing scan operation.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Model a printer, a scanner, and a multifunction device. The print screen uses the printer and multifunction device. The scan screen uses the scanner and multifunction device. Show how the two screens request only the capability they use.
 
 [Sources](../../SOURCES.md)

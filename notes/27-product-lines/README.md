@@ -1,35 +1,30 @@
 # 27. Product lines and architecture decisions
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/27-product-lines/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/27-product-lines/README.md)
 
-## Notes
+## Problem and design
 
-- Product lines separate common capabilities from planned variation.
-- Reference architectures guide a family of products.
-- Team boundaries affect module communication.
-- ADRs record context, alternatives, decisions, and consequences.
+A school and university may share enrollment, yet only the university offers semesters and scholarships. Copying the entire application makes fixes expensive across variants. A product line identifies shared capabilities and which options vary. An architecture decision record (ADR) explains a decision, the alternatives, and its consequences.
+
+![Shared enrollment -> School, University. Core options. Adds semesters](../../images/27-product-lines-en.png)
 
 ## Java example
 
-```java
-record Features(boolean scholarships, boolean semesters) {}```
+This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+```java
+record Features(boolean scholarships, boolean semesters) {}
+```
+
+1. `Features` records whether scholarships and semesters are on.
+2. `new Features(false, false)` can describe school and `new Features(true, true)` university.
+3. If scholarships require semesters under the product rules, add validation at the configuration boundary.
+4. The record here only stores the flags.
 
 ## Practice task
 
-Design school and university variants. Identify two shared and two variable capabilities, invalid feature combinations, and one ADR.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Create a feature table for school and university with two shared and two varying capabilities. Accept both valid variants and reject scholarships without semesters. Write one ADR comparing a shared implementation with two separate applications.
 
 [Sources](../../SOURCES.md)

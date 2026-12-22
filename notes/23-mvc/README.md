@@ -1,38 +1,34 @@
 # 23. Model-View-Controller
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/23-mvc/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/23-mvc/README.md)
 
-## Notes
+## Problem and design
 
-- The model owns domain state and rules.
-- Views render information; controllers interpret input.
-- The model should not depend on a UI framework.
+A task list might be displayed as a web page and as terminal output. If the rules for task names live inside one screen, the other screen has to repeat them. Keep the data and rules in the model, display in the view, and input handling in the controller.
+
+![User -> Controller -> View. Open course. Pass course to view](../../images/23-mvc-en.png)
 
 ## Java example
+
+This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.
 
 ```java
 record Course(String title) {}
 interface CourseView { void show(Course course); }
 record CourseController(CourseView view) {
     void open(Course course) { view.show(course); }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. The sketch stores a title in `Course`.
+2. The controller's `open(course)` receives a request to display it and calls `view.show(course)`.
+3. Supply a different view to change the output.
+4. A fuller model would validate its title and expose domain operations independently of the view.
 
 ## Practice task
 
-Build a task list with add and complete operations. Test the model without a UI; reject empty names and support two views.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Build a model that adds and completes tasks. Reject a name containing only spaces. Verify add and complete without opening a UI. Then display the same completed task through a console view and a second text format.
 
 [Sources](../../SOURCES.md)

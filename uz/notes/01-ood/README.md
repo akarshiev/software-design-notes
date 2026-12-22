@@ -1,15 +1,17 @@
-# 01. Obyektlar va mas'uliyat
+# 01. Obyekt va uning vazifasi
 
-[Bosh sahifa](../../README.md) | [Keyingi](../02-encapsulation/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/01-ood/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Talabdagi otlarni klassga aylantirishdan oldin ularning vazifasi va hamkorini toping.
-- CRC kartasi: klass, mas'uliyat, hamkorlar.
-- Entity identifikatorga, value object qiymatga asoslanadi.
-- Bir xil ma'lumotni saqlash bir xil mas'uliyat degani emas.
+Kutubxonada bitta kitobdan ikkita nusxa bo'lishi mumkin. Kitob nomiga bitta «berildi» belgisi qo'ysak, birinchi nusxa berilishi bilan ikkinchisi ham band ko'rinadi. Har nusxaga alohida raqam bering. Ijara yozuvida qaysi nusxa kimga berilganini saqlang. CRC kartochkasiga obyektning nomi, vazifasi va qaysi obyektlar bilan ishlashini yozing.
+Nusxa A va nusxa B ning kitob nomi bir xil bo'lsa ham, ular alohida nusxa. Bu yerda nusxa raqami muhim. Kitob tavsifi esa nomi va boshqa qiymatlari bo'yicha solishtirilishi mumkin.
 
-## Java orqali bog'lash
+![Caller -> Stock -> Quantity. Kirim yoki chiqim. Qoldiqni saqlaydi](../../../images/01-ood-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 static final class Stock {
@@ -26,20 +28,17 @@ static final class Stock {
 }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. Java misoli ombor haqida.
+2. Qoldiqni `Stock` saqlaydi.
+3. `receive(5)` beshta mahsulot qo'shadi.
+4. `ship(2)` avval qoldiq yetarliligini tekshiradi, keyin ikkitasini ayiradi.
+5. Uchta mahsulot qoladi.
+6. Qoldiqni to'g'ri yuritish shu obyektning vazifasi.
 
-## Task: Kutubxona
+## Mustaqil mashq
 
-- **Vazifa:** Kitob nusxasi, kitob tavsifi va ijara jarayonini ajrating. Bir tavsifning ikki nusxasi alohida ijaraga berilsin.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Bir nusxa bir vaqtda ikki kishiga berilmaydi; qaytarilgan nusxa yana olinadi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Bitta kitob nomi va A hamda B nusxalari uchun ijara hisobini tuzing. A va B ni ikki o'quvchiga bering. A band paytda uni yana berish rad etilsin. A qaytarilgach, uni qayta berib ko'ring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: OOD Course-Notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

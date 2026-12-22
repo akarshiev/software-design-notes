@@ -1,36 +1,33 @@
 # 16. Decorator
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/16-decorator/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/16-decorator/README.md)
 
-## Notes
+## Problem and design
 
-- Wrap an object while preserving its contract.
-- Combine behaviors at runtime.
-- Wrapper ordering may affect the result.
+A message can be bold, italic, or both. Creating a subclass for every combination quickly becomes cumbersome. A decorator accepts an object with the original interface, calls it, and adds one piece of behavior around the result.
+
+![Plain -> Bold -> Wrapped text. Read inner text. Add markup](../../images/16-decorator-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 record Bold(Text inner) implements Text {
     public String value() { return "<b>" + inner.value() + "</b>"; }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. `Plain("hi")` returns `hi`.
+2. `Bold` receives a `Text` and calls `inner.value()` to obtain that text.
+3. It surrounds the result with `<b>` and `</b>`.
+4. Because `Bold` also implements `Text`, an italic wrapper can wrap it again.
+5. Reversing the wrapping order changes which markup is outside.
 
 ## Practice task
 
-Combine bold, italic, and uppercase formatting. Demonstrate plain text, two wrappers, and an order-sensitive combination.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Build plain, bold, and italic text. For `hi`, verify plain output, bold output `<b>hi</b>`, and nested output `<i><b>hi</b></i>`. Reverse the wrappers and show the different ordering.
 
 [Sources](../../SOURCES.md)

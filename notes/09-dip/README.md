@@ -1,13 +1,16 @@
 # 09. Dependency Inversion Principle
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/09-dip/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/09-dip/README.md)
 
-## Notes
+## Problem and design
 
-- High-level policies depend on abstractions rather than concrete infrastructure.
-- Dependency injection supplies collaborators; it is a technique, not a synonym for DIP.
+If registration opens an email connection directly, even a test for an invalid username may need provider configuration. Let the business rule describe what it needs from a sender. A real sender and a fake sender can both satisfy that agreement.
+
+![Checkout -> ReceiptStore -> Saved list. Uses contract. Test implementation](../../images/09-dip-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 static final class Checkout {
@@ -22,24 +25,19 @@ static final class Checkout {
         store.save(total);
         return total;
     }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. `Checkout` takes a `ReceiptStore` through its constructor.
+2. In the runnable demo, `saved::add` fulfills that interface by adding to a list.
+3. Calling `pay(100)` with the student pricing rule records 90.
+4. Passing the store in is dependency injection.
+5. Relying on the save contract instead of a file or database type is dependency inversion.
 
 ## Practice task
 
-Separate signup rules from an email provider. Verify behavior using a fake sender without network access.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Build signup with a fake sender that records calls. A valid new signup records one message. Invalid input and duplicate signup record none. Replace the fake with a console sender without changing the signup rules.
 
 [Sources](../../SOURCES.md)

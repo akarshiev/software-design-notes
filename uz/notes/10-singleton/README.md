@@ -1,33 +1,30 @@
-# 10. Singleton
+# 10. Bitta nusxadan foydalanish
 
-[Bosh sahifa](../../README.md) | [Oldingi](../09-dip/README.md) | [Keyingi](../11-factory-method/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/10-singleton/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Bitta instansiyaga kirishni boshqaradi.
-- Global mutable state testlarni bog'lab qo'yadi.
-- Java enum oddiy singleton uchun qulay; bu distributed singleton emas.
+Dastur ishlayotganida barcha qismlar bir xil sozlamani o'qishi kerak bo'lishi mumkin. Har qism sozlamani o'zi yuklab, keyin o'zgartirsa, biri sinov rejimida, boshqasi boshqa rejimda ishlab qoladi. Avval bitta nusxa qayerda yetarli ekanini belgilang. Bu misolda bitta Java dasturi doirasidagi sozlama ko'rsatilgan.
 
-## Java orqali bog'lash
+![Callers -> Config.INSTANCE -> demo. Bitta nusxani oladi. Rejimni o'qiydi](../../../images/10-singleton-uz.png)
+
+## Java misoli
+
+Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan `java examples/DesignExamples.java` bilan ishga tushiring.
 
 ```java
 enum Config { INSTANCE; public String mode() { return "demo"; } }
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `Config` ichida bitta qiymat bor: `INSTANCE`.
+2. Ikki joydan `Config.INSTANCE` ni olsak, ikkalasi bitta obyektga murojaat qiladi.
+3. `mode()` metodi `demo` qaytaradi.
+4. Rejimni o'zgartirish amali yo'q, shuning uchun bir chaqiruvchi boshqasining natijasini o'zgartira olmaydi.
 
-## Task: Konfiguratsiya
+## Mustaqil mashq
 
-- **Vazifa:** Bir jarayonda bitta o'zgarmas konfiguratsiya manbasini loyihalang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Ikki murojaat bitta instansiyani beradi; konfiguratsiya tashqaridan o'zgarmaydi.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Rejimi `demo` bo'lgan o'zgarmas sozlama yozing. Dasturdagi ikki joydan uni olib, ikkalasi bitta nusxaga murojaat qilishini tekshiring. Sozlamasi boshqa bo'lgan sinovni qanday yozishingizni tushuntiring.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: DPs Course-Notes, Modules 1-3; pattern practice arxivlari. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

@@ -1,35 +1,31 @@
-# 24. Arxitektura va 4+1
+# 24. Tizimga to'rt tomondan qarash va ularni ssenariyda bog'lash
 
-[Bosh sahifa](../../README.md) | [Oldingi](../23-mvc/README.md) | [Keyingi](../25-styles/README.md)
+[Mundarija](../../README.md) | [English](../../../notes/24-views/README.md)
 
-## Bullet notes
+## Muammo va yechim
 
-- Logical: domen tuzilishi; process: parallel ish va aloqa.
-- Development: kod modullari; physical: joylashtirish.
-- +1 ssenariy qolgan ko'rinishlarni tekshiradi.
-- Component, package, deployment va activity diagram turli savollarga javob beradi.
+Dasturchi kursga yozilish qoidasi qaysi modulda ekanini bilishi kerak. Tizimni ishga tushiradigan mutaxassis qaysi serverda ishlashini so'raydi. Ikki talaba bir paytning o'zida yozilsa, ularning so'rovlari qanday bajarilishi ham alohida savol. 4+1 usuli tuzilish, ishlash jarayoni, kod tuzilishi va joylashtirishni alohida ko'rsatadi. Ssenariy shu to'rttasini birga ishlatib ko'radi.
 
-## Java orqali bog'lash
+![Enrollment -> Logical, Process, Development, Physical. Domen. Jarayon. Kod. Joylashtirish](../../../images/24-views-uz.png)
+
+## Java misoli
+
+Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.
 
 ```java
 interface EnrollmentPort { void enroll(String student, String course); }
-// Port logical chegarani ifodalaydi; deployment alohida qaror.
 ```
 
-[Umumiy ishlaydigan misollar](../../../examples/DesignExamples.java) ichidan shu konseptga mos qismni toping. Misolni ishga tushirgach, qaysi mas'uliyat qaysi turda ekanini tushuntiring. Arxitektura mavzularida bu kod faqat modul chegarasini ko'rsatadi, to'liq tizimni emas.
+1. `EnrollmentPort.enroll` yozilish amalining kirish nuqtasini ko'rsatadi.
+2. Mantiqiy ko'rinishda u talaba va kursni qabul qiladi.
+3. Kod tuzilishida amalga oshirilishi yozilish modulida turishi mumkin.
+4. Ishlash vaqtida ikki so'rov unga bir paytda kelishi mumkin.
+5. Joylashtirish chizmasida API dasturi va baza qaysi serverlarda ishlashi ko'rsatiladi.
 
-## Task: Onlayn ta'lim
+## Mustaqil mashq
 
-- **Vazifa:** Kursga yozilish uchun 4+1 ko'rinish va deployment diagram tayyorlang.
-- **Til:** o'zingiz tanlang; tayyor starter kod talab qilinmaydi.
-- **Qabul mezonlari:** Har ko'rinish bir ssenariyga bog'langan; jarayon va server tushunchalari farqlangan.
-- **Topshirish:** kod, ishga tushirish yo'riqnomasi, kamida uchta tekshiruv holati va tanlovingiz haqida 5-8 jumla. Diagramma talab qilingan joyda diagrammani ham qo'shing.
-- **Qo'shimcha:** yangi talab o'ylab toping va o'zgaradigan modullarni oldindan sanang.
+Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.
 
-## O'zini tekshirish
+Kursga yozilish uchun to'rtta ko'rinish chizing. Bitta muvaffaqiyatli so'rovni va oxirgi joy uchun ikki so'rovni ko'rinishlar bo'ylab kuzating. Mas'ul modul, parallel jarayon yoki oqimlar va serverlarni nomlang. Joy chegarasi qayerda tekshirilishini yozing.
 
-- Bu yechim qaysi o'zgarishni arzonlashtiradi?
-- Qaysi murakkablikni qo'shadi va qachon sodda yechim yetarli?
-- Xato holatida invariant saqlanadimi?
-
-Manba yo'nalishi: SA course-notes, Modules 1-3. Izohlar va vazifa mustaqil qayta yozilgan.
+[Manbalar](../../SOURCES.md)

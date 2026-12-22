@@ -1,14 +1,16 @@
 # 05. Single Responsibility Principle
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/05-srp/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/05-srp/README.md)
 
-## Notes
+## Problem and design
 
-- A module should have one coherent reason to change.
-- Calculation, persistence, and presentation often change independently.
-- Excessive fragmentation can also hurt readability.
+A sales report can change when the finance team adjusts calculations, when a storage format changes, or when the report layout changes. Putting all three in one class makes each edit risk the other two. Give each policy a place where its related rules can change together.
+
+![Checkout -> Pricing, ReceiptStore. Calculates total. Stores receipt](../../images/05-srp-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 static final class Checkout {
@@ -23,24 +25,17 @@ static final class Checkout {
         store.save(total);
         return total;
     }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. In the checkout example, `Pricing` calculates the amount and `ReceiptStore` saves it.
+2. `Checkout.pay` coordinates the operation.
+3. A fake store can record that it received 90, while a pricing test can call the calculation alone.
 
 ## Practice task
 
-Split a sales report's calculation, storage, and rendering. Changing its output format must preserve totals.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Build a report for sales of 25 and 75. Show a total of 100 in plain text and in a table. Simulate a failed save and demonstrate that the same calculation can still be tested independently.
 
 [Sources](../../SOURCES.md)

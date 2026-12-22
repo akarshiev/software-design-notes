@@ -1,14 +1,17 @@
 # 01. Objects and responsibilities
 
-[Home](../../README.md) | [Uzbek](../../uz/notes/01-ood/README.md)
+[Contents](../../README.md) | [O'zbekcha](../../uz/notes/01-ood/README.md)
 
-## Notes
+## Problem and design
 
-- Identify responsibilities before turning domain nouns into classes.
-- CRC cards describe a class, its responsibilities, and collaborators.
-- Entities have identity; value objects are compared by value.
+A library can own two copies of one title. If you store a single borrowed flag on the title, lending the first copy makes the second unavailable as well. Give each physical copy its own identity and let a loan record which copy and reader are involved. On a CRC card, write what the copy is responsible for and name the other objects it needs to work with.
+Use the copy example to distinguish identity from value. Copy A and copy B stay distinct even if all title details match. Two descriptions of the same title can be compared by their values.
+
+![Caller -> Stock -> Quantity. Calls receive or ship. Maintains](../../images/01-ood-en.png)
 
 ## Java example
+
+The excerpt below isolates the part discussed in this lesson. Run the shared examples with `java examples/DesignExamples.java` from the repository root.
 
 ```java
 static final class Stock {
@@ -22,24 +25,19 @@ static final class Stock {
         quantity -= n;
     }
     int quantity() { return quantity; }
-}```
+}
+```
 
-See the [runnable examples](../../examples/DesignExamples.java) for supporting types. Architecture snippets illustrate a boundary, not a complete system.
+1. The Java example moves to a small warehouse.
+2. `Stock` owns the quantity.
+3. `receive(5)` adds five items.
+4. `ship(2)` checks availability, then leaves three.
+5. Keeping the check with the quantity gives one object responsibility for valid stock.
 
 ## Practice task
 
-Model library titles, physical copies, and loans. Two copies of one title can be borrowed independently; one copy cannot have two active loans.
+Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.
 
-- Choose any programming language. No starter code is required.
-- Treat every stated behavior as an acceptance criterion.
-- Submit code, execution instructions, and at least three checks covering success, boundary, and failure cases. Include requested diagrams.
-- Explain your design in 5-8 sentences, including one trade-off.
-- Extension: introduce a new requirement and predict which modules must change.
-
-## Self-check
-
-- Which change becomes easier?
-- What complexity does this design introduce?
-- Are invariants preserved after failure?
+Build a loan register with one title and copies A and B. Lend A to one reader and B to another. Reject a second active loan of A. Return A and show that it can be lent again.
 
 [Sources](../../SOURCES.md)

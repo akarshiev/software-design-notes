@@ -1,105 +1,51 @@
-# Code smells laboratoriyasi
+# Kod tuzilishini yaxshilash mashqlari
 
-Smell - tekshirish signali; avtomatik hukm emas. Refactoring kuzatiladigan xatti-harakatni saqlaydi. Avval characterization tekshiruvlarini yozing.
+Koddagi muammo belgisi har safar qayta yozish kerakligini bildirmaydi. Quyidagi mashqlarda avval natijani yozib oling, keyin ichki tuzilishni yaxshilang va natija saqlanganini tekshiring. Tilni o'zingiz tanlang. Har mashqda muammo belgisi va o'zgargan joyni ikki jumlada tushuntiring.
 
-## 1. Duplicate Code
+## 1. Takrorlangan kod
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Ikki yetkazish usuli bir xil sug'urta haqini hisoblaydi. Hisobni bitta joyga yig'ing. Narx o'zgarsa, ikkala usul ham yangi narxni qo'llasin.
 
-## 2. Long Method
+## 2. Haddan tashqari uzun metod
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Bitta metod buyurtmani tekshiradi, summani hisoblaydi va chiqaradi. Qadamlarni ajrating. Buyurtma xato bo'lsa, natija chiqarilmasin.
 
-## 3. Large Class
+## 3. Vazifasi ko'p klass
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Hisob klassi parolni o'zgartiradi, profilni chiqaradi va xabar yuboradi. Xabar yuborishni ajrating. Profil chiqishi avvalgidek qolsin.
 
-## 4. Divergent Change
+## 4. Bitta modulning turli sabablar bilan o'zgarishi
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Bitta hisobot moduli soliq va fayl ko'rinishi uchun qayta-qayta o'zgaradi. Ularni ajrating. Ustunlar o'rnini almashtirganda soliq o'zgarmasin.
 
-## 5. Shotgun Surgery
+## 5. Bitta sabab bilan ko'p joyni tahrirlash
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Valyuta belgisi ro'yxat, chek va emailda alohida yozilgan. Uchalasiga bitta formatlash amali bering. Belgini faqat bir joydan o'zgartiring.
 
-## 6. Long Parameter List
+## 6. Uzun parametrlar ro'yxati
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Ko'cha, shahar, viloyat, indeks va davlat alohida uzatiladi. Ularni manzil sifatida birlashtiring. Chiqarilgan manzil avvalgi natijaga teng bo'lsin.
 
-## 7. Feature Envy
+## 7. Boshqa obyekt ma'lumotiga ortiqcha tayanish
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Hisob-faktura obunaning boshlanish va tugash sanalarini olib, amal qilishini tekshiradi. Shu qoidani obunaga ko'chiring. Ikki chegara sanasini sinang.
 
-## 8. Data Class
+## 8. Faqat ma'lumot saqlaydigan klass
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Har qanday kod hamyon qoldig'ini yozishi mumkin. Pul qo'shish va olish qoidalarini hamyonga bering. Yetarli mablag' bo'lmasa, chiqimni rad eting.
 
-## 9. Data Clumps
+## 9. Doim birga yuradigan qiymatlar
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Bir nechta amal kenglik va uzunlikni birga oladi. Koordinata turini yarating va mavjud nuqta xaritada o'sha joyda qolishini tekshiring.
 
-## 10. Primitive Obsession
+## 10. Domen tushunchasini oddiy tur bilan ifodalash
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Pul bitta butun son sifatida saqlansa, har xil valyutani qo'shib yuborish mumkin. Miqdor va valyutani birga saqlang, turli valyutalarni qo'shishni rad eting.
 
-## 11. Repeated Switch
+## 11. Tur bo'yicha takroriy tanlov
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
+Narx va mijoz yorlig'i bir xil tur tanlash shartlarini takrorlaydi. Har toifa qoidasini bir joyga yig'ing va yangi toifani bitta joydan ulang.
 
-## 12. Speculative Generality
+## 12. Hozir kerak bo'lmagan kengaytma
 
-- Buyurtma tizimidan shu smellga mos kichik vaziyat yarating yoki mavjud loyihangizdan toping.
-- Belgini, zararini va o'zgarish sababini 2-3 jumlada yozing.
-- Eng kichik refactoringni bajaring; oldingi va keyingi kuzatiladigan natijalarni solishtiring.
-- Qabul mezoni: odatiy, bo'sh va xato kirishlarda xatti-harakat saqlangan; qaysi modulni o'zgartirish osonlashgani ko'rsatilgan.
-- Bu smellni hozircha qoldirish foydali bo'ladigan vaziyatni ayting.
-
-## Farqlar
-
-- Divergent change: bitta modul turli sabablardan o'zgaradi. Shotgun surgery: bitta sabab ko'p modulni o'zgartiradi.
-- Data clumps: birga yuruvchi ma'lumotlar; primitive obsession: domen tushunchasi oddiy turga yashirilgan.
-- Data class har doim xato emas: transport DTOsi mantiqsiz bo'lishi mumkin.
+Bitta formatli eksportda ishlatilmaydigan uchta kengaytma nuqtasi bor. Kim ishlatishini tekshiring, keyin ularni olib tashlang. Eksport natijasini baytma-bayt solishtiring.

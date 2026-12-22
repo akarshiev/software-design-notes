@@ -1,105 +1,51 @@
-# Code smells lab
+# Code smells and refactoring exercises
 
-A smell is a signal to investigate, not proof of a defect. Refactoring preserves observable behavior. Establish characterization checks before editing.
+A code smell is a reason to inspect a design. For each case, capture the current behavior, improve the internal design, and repeat the original checks. Choose any language and describe what you noticed and what changed in two sentences.
 
 ## 1. Duplicate Code
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+Two delivery methods calculate the same insurance fee. Use one rule and verify that a fee change affects both correctly.
 
 ## 2. Long Method
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+One method validates, totals, and renders an order. Extract steps and verify an invalid order stops before rendering.
 
 ## 3. Large Class
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+An account class changes passwords, formats profiles, and sends alerts. Move alert delivery out and show profile output stays the same.
 
 ## 4. Divergent Change
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+The same report module changes for tax rules and export layout. Put those rules in separate places. Show that changing column order does not affect tax.
 
 ## 5. Shotgun Surgery
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+A currency symbol change currently edits the list, receipt, and email. Route all three through one formatting rule and change the symbol once.
 
 ## 6. Long Parameter List
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+Shipping takes street, city, region, postal code, and country separately. Give them an address type. Verify the formatted destination is identical.
 
 ## 7. Feature Envy
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+An invoice reads a subscription start and end date repeatedly to check eligibility. Move that rule to the subscription and check both endpoints.
 
 ## 8. Data Class
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+Any caller can set a wallet balance. Put deposit and withdrawal rules in the wallet and reject an overdraft without changing the balance.
 
 ## 9. Data Clumps
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+Several APIs pass latitude and longitude together. Introduce a coordinate type and verify that an existing location still plots at the same point.
 
 ## 10. Primitive Obsession
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+Money is stored as an integer and callers can add amounts in different currencies. Introduce money with a currency and reject mixed-currency addition.
 
 ## 11. Repeated Switch
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
+Pricing and labels repeat the same customer-tier cases. Give each tier one definition and add a tier with one registration step.
 
 ## 12. Speculative Generality
 
-- Find or create an order-processing example exhibiting this smell.
-- Explain the symptom, its cost, and the reason the affected code changes.
-- Apply the smallest useful refactoring in any language.
-- Acceptance: normal, empty, and invalid input retain their observable behavior. Identify the change that is now easier.
-- Explain one situation where leaving this smell would be reasonable.
-
-## Compare
-
-- Divergent Change: one module changes for different reasons. Shotgun Surgery: one reason forces edits across many modules.
-- Data Clumps: values travel together. Primitive Obsession: a domain concept is hidden in primitive values.
-- Data-only DTOs can be appropriate; a Data Class is not automatically a defect.
+A one-format export ships with three unused hooks. Remove them after checking callers and verify the current export byte for byte.
