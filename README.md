@@ -2478,4 +2478,4 @@ The copy, order and enrollment drawings and worked problems were created for thi
 
 </details>
 
-To rebuild README and both readers after editing the lessons in `notes/`, `uz/notes/` or `tasks/`, install `markdown-it-py` and run `python3 tools/build_handbook.py`.
+To update the handbook, edit the Uzbek and English blocks in `README.md`, install `markdown-it-py` and run `python3 tools/build_handbook.py` to rebuild both reading pages.

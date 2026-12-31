@@ -1,8 +1,7 @@
-"""Build README.md and both Pages readers: python3 tools/build_handbook.py (markdown-it-py)."""
+"""Build both Pages readers from README.md: python3 tools/build_handbook.py (markdown-it-py)."""
 import re
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from markdown_it import MarkdownIt
 
@@ -23,14 +22,6 @@ GROUPS = (
     (24, 27, "Arxitektura qarorlari", "Architecture decisions"),
 )
 TASKS = ("code-smells", "capstone")
-# Keep canonical search terms visible beside the plain-language Uzbek titles.
-TERMS = (
-    "OOD va CRC", "Abstraction va encapsulation", "Coupling va cohesion", "UML",
-    "SRP", "OCP", "LSP", "ISP", "DIP", "Singleton", "Factory Method", "Adapter",
-    "Facade", "Composite", "Proxy", "Decorator", "Template Method", "Chain of Responsibility",
-    "State", "Command", "Observer", "Strategy va Flyweight", "MVC", "4+1 views",
-    "Architectural styles", "ATAM", "Product lines va ADR",
-)
 COMMANDS = """```sh
 javac --release 17 -d .build examples/*.java
 java -cp .build DesignExamples
@@ -39,33 +30,34 @@ java -cp .build EnrollmentLab
 ```"""
 
 
-def read_chapter(path):
-    """Reuse each existing lesson and resolve its relative links from the handbook root."""
-    heading, _, rest = path.read_text().partition("\n")
-    lines = [line for line in rest.splitlines()
-             if not line.startswith(("[Contents](", "[Mundarija](", "[Sources](", "[Manbalar]("))]
-    def resolve(match):
-        url = match[1]
-        if urlsplit(url).scheme or url.startswith("#"):
-            return match[0]
-        return "](" + (path.parent / url).resolve().relative_to(ROOT).as_posix() + ")"
-    body = re.sub(r'\]\(([^)]+)\)', resolve, "\n".join(lines).strip())
-    return heading.removeprefix("# "), body
 
 
 def chapters(lang):
-    base = ROOT / "uz" if lang == "uz" else ROOT
+    """Read each language block from the single handbook source."""
+    source = (ROOT / "README.md").read_text()
+    language = "O'zbekcha" if lang == "uz" else "English"
+    sections = re.findall(
+        r'<a id="([a-z0-9-]+)"></a>\s*## ([^\n]+)\n(.*?)(?=<a id="|\Z)',
+        source,
+        re.S,
+    )
     result = {}
-    for path in sorted((base / "notes").glob("*/README.md")):
-        heading, body = read_chapter(path)
-        if lang == "uz":
-            term = TERMS[int(path.parent.name.split("-")[0]) - 1]
-            if term not in heading:
-                heading += f" ({term})"
-        result[path.parent.name] = heading, body
-    for slug in TASKS:
-        result[slug] = read_chapter(base / "tasks" / (slug + ".md"))
-    result["sources"] = read_chapter(base / "SOURCES.md")
+    for slug, titles, section in sections:
+        uzbek, english = titles.split(" / ", 1)
+        heading = uzbek if lang == "uz" else english
+        if lang == "en" and slug[:2].isdigit():
+            heading = slug[:2] + ". " + heading
+        blocks = re.findall(
+            r"<details><summary>(O'zbekcha|English)</summary>\s*\n(.*?)\n</details>",
+            section,
+            re.S,
+        )
+        editions = dict(blocks)
+        if len(blocks) != 2 or set(editions) != {"O'zbekcha", "English"}:
+            raise ValueError(f"Chapter {slug} must contain both language blocks.")
+        result[slug] = heading, editions[language].strip()
+    if len(result) != 30:
+        raise ValueError("Expected 27 lessons, two labs and a sources section.")
     return result
 
 
@@ -116,28 +108,9 @@ def build_page(lang, data):
 """
 
 
-def build_readme(uz, en):
-    lines = ["# Software design handbook / Dasturiy ta'minot dizayni",
-             f"[O'zbekcha o'qish]({WEB}) · [Read in English]({WEB}en.html)",
-             "**UZ** " + INTRO["uz"], "**EN** " + INTRO["en"], "## Mundarija / Contents"]
-    for key in uz:
-        english = re.sub(r"^\d+\. ", "", en[key][0])
-        lines.append(f"- [{uz[key][0]} / {english}](#{key})")
-    lines += ["## Amaliyot / Run the examples", practice("uz"), "JDK 17+ · Run from the repository root."]
-    for key in uz:
-        english = re.sub(r"^\d+\. ", "", en[key][0])
-        lines.extend([f'<a id="{key}"></a>', "## " + uz[key][0] + " / " + english])
-        for name, body in (("O'zbekcha", uz[key][1]), ("English", en[key][1])):
-            body = re.sub(r'^## ', '### ', body, flags=re.M)
-            lines += [f"<details><summary>{name}</summary>", body, "</details>"]
-    lines.append("To rebuild README and both readers after editing the lessons in `notes/`, `uz/notes/` or `tasks/`, install `markdown-it-py` and run `python3 tools/build_handbook.py`.")
-    return "\n\n".join(lines) + "\n"
-
-
 if __name__ == "__main__":
     uz, en = chapters("uz"), chapters("en")
     if list(uz) != list(en):
         raise ValueError("The Uzbek and English chapter IDs must match.")
-    (ROOT / "README.md").write_text(build_readme(uz, en))
     for lang, file, data in (("uz", "index.html", uz), ("en", "en.html", en)):
         (ROOT / file).write_text(build_page(lang, data))
