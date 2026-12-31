@@ -2313,6 +2313,12 @@ Narx va mijoz yorlig'i bir xil tur tanlash shartlarini takrorlaydi. Har toifa qo
 
 Bitta formatli eksportda ishlatilmaydigan uchta kengaytma nuqtasi bor. Kim ishlatishini tekshiring, keyin ularni olib tashlang. Eksport natijasini baytma-bayt solishtiring.
 
+### Ochiq manbadagi uchta masala
+
+- **Grade School.** Sinf ro'yxatini modellashtiring. Masala shartlarini bajargach, ismlarni alifboga teskari tartibda kiriting va sinf ro'yxati qaysi tartibda qaytishini tekshiring. Saralash qoidasi qaysi obyektga tegishli? [Exercism masalasi va sinovlari](https://github.com/exercism/problem-specifications/tree/main/exercises/grade-school)
+- **Robot Simulator.** Robot holatini uning koordinatasi va yo'nalishi orqali ifodalang. O'tishlar jadvali va alohida Command obyektlari bilan yechimlarni solishtiring. Qo'shimcha sinov: robot to'rt marta o'ngga burilgach, dastlabki joyi va yo'nalishida qolishi kerak. [Exercism masalasi va sinovlari](https://github.com/exercism/problem-specifications/tree/main/exercises/robot-simulator)
+- **Book Store.** Kitoblarni chegirmali to'plamlarga ajratib, eng past narxni toping. To'plam tuzish amalini narx hisoblash qoidasidan ajrating. Besh xil kitobning uchtasidan yana bittadan nusxa olinsa, 5+3 va 4+4 guruhlash qancha turishini solishtiring. [Exercism masalasi va sinovlari](https://github.com/exercism/problem-specifications/tree/main/exercises/book-store)
+
 </details>
 
 <details><summary>English</summary>
@@ -2366,6 +2372,12 @@ Pricing and labels repeat the same customer-tier cases. Give each tier one defin
 ### 12. Speculative Generality
 
 A one-format export ships with three unused hooks. Remove them after checking callers and verify the current export byte for byte.
+
+### Three open practice problems
+
+- **Grade School.** Model a school roster. After solving the specification, add two students in reverse alphabetical order and check the order returned for their grade. Which object owns the sorting rule? [Exercism problem and test cases](https://github.com/exercism/problem-specifications/tree/main/exercises/grade-school)
+- **Robot Simulator.** Treat position and bearing as the robot's state. Compare a table of transitions with separate command objects. As an extra check, turn right four times and verify both the starting position and bearing. [Exercism problem and test cases](https://github.com/exercism/problem-specifications/tree/main/exercises/robot-simulator)
+- **Book Store.** Calculate the lowest total across valid discount bundles. Separate bundle selection from the pricing policy. Compare two groupings when five different titles and three duplicates can form bundles of sizes 5+3 or 4+4. [Exercism problem and test cases](https://github.com/exercism/problem-specifications/tree/main/exercises/book-store)
 
 </details>
 

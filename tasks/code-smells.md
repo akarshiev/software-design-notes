@@ -49,3 +49,9 @@ Pricing and labels repeat the same customer-tier cases. Give each tier one defin
 ## 12. Speculative Generality
 
 A one-format export ships with three unused hooks. Remove them after checking callers and verify the current export byte for byte.
+
+## Three open practice problems
+
+- **Grade School.** Model a school roster. After solving the specification, add two students in reverse alphabetical order and check the order returned for their grade. Which object owns the sorting rule? [Exercism problem and test cases](https://github.com/exercism/problem-specifications/tree/main/exercises/grade-school)
+- **Robot Simulator.** Treat position and bearing as the robot's state. Compare a table of transitions with separate command objects. As an extra check, turn right four times and verify both the starting position and bearing. [Exercism problem and test cases](https://github.com/exercism/problem-specifications/tree/main/exercises/robot-simulator)
+- **Book Store.** Calculate the lowest total across valid discount bundles. Separate bundle selection from the pricing policy. Compare two groupings when five different titles and three duplicates can form bundles of sizes 5+3 or 4+4. [Exercism problem and test cases](https://github.com/exercism/problem-specifications/tree/main/exercises/book-store)

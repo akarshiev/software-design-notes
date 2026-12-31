@@ -49,3 +49,9 @@ Narx va mijoz yorlig'i bir xil tur tanlash shartlarini takrorlaydi. Har toifa qo
 ## 12. Hozir kerak bo'lmagan kengaytma
 
 Bitta formatli eksportda ishlatilmaydigan uchta kengaytma nuqtasi bor. Kim ishlatishini tekshiring, keyin ularni olib tashlang. Eksport natijasini baytma-bayt solishtiring.
+
+## Ochiq manbadagi uchta masala
+
+- **Grade School.** Sinf ro'yxatini modellashtiring. Masala shartlarini bajargach, ismlarni alifboga teskari tartibda kiriting va sinf ro'yxati qaysi tartibda qaytishini tekshiring. Saralash qoidasi qaysi obyektga tegishli? [Exercism masalasi va sinovlari](https://github.com/exercism/problem-specifications/tree/main/exercises/grade-school)
+- **Robot Simulator.** Robot holatini uning koordinatasi va yo'nalishi orqali ifodalang. O'tishlar jadvali va alohida Command obyektlari bilan yechimlarni solishtiring. Qo'shimcha sinov: robot to'rt marta o'ngga burilgach, dastlabki joyi va yo'nalishida qolishi kerak. [Exercism masalasi va sinovlari](https://github.com/exercism/problem-specifications/tree/main/exercises/robot-simulator)
+- **Book Store.** Kitoblarni chegirmali to'plamlarga ajratib, eng past narxni toping. To'plam tuzish amalini narx hisoblash qoidasidan ajrating. Besh xil kitobning uchtasidan yana bittadan nusxa olinsa, 5+3 va 4+4 guruhlash qancha turishini solishtiring. [Exercism masalasi va sinovlari](https://github.com/exercism/problem-specifications/tree/main/exercises/book-store)
