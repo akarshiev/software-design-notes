@@ -34,4 +34,12 @@ Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshi
 
 Ekran va jurnalni obuna qiling. 20 yuboring, ikkalasi ham olsin. Ekran obunasini bekor qilib, 21 yuboring. Ekranda 20 qolsin, jurnal esa ikkala qiymatni yozsin. Obunachi xato qaytarganda nima qilish kerakligini yozing.
 
+## Ikkinchi chizmani o'qish
+
+![Observer pattern rollari ko'rsatilgan UML chizmasi](../../../images/commons/Observer.svg)
+
+Chizmada o'zgarishni e'lon qiluvchi *subject*ni toping. Tinglovchi qayerda ro'yxatga olinadi? Xabar qaysi chaqiruv orqali unga yetadi? Java misolida xabar ketayotgan paytda tinglovchi obunadan chiqishi mumkin. Ro'yxatning nusxasi shu gal kim xabar olishini belgilab turadi. Keyingi xabarda yangilangan ro'yxat ishlaydi. Process qayta ishga tushsa, xabarni qayta yetkazish uchun alohida saqlash mexanizmi kerak.
+
+Rasm: WikiSolved, public domain. [Wikimedia Commons'dagi asl rasm](https://commons.wikimedia.org/wiki/File:Observer.svg) · Kitob: *Design Patterns*, 59-62-betlar.
+
 [Manbalar](../../SOURCES.md)

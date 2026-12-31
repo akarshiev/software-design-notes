@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software design</title><link rel="stylesheet" href="reader/style.css"><script defer src="reader/reader.js"></script></head>
+<body><header><nav><strong>Software design</strong><a class="toc-link" href="#contents">Contents</a><a hreflang="uz" lang="uz" href="index.html">UZ</a> <a hreflang="en" lang="en" href="en.html" aria-current="page">EN</a></nav></header>
+<main><h1>Software design</h1><p>Two readers ask for copy 27 at the same time. Which object owns the decision to lend it? Start with responsibilities, then test SOLID principles, design patterns and architecture decisions with Java, diagrams and worked problems.</p>
+<h2 id="contents">Contents</h2><p><strong>Objects and models</strong></p>
+<ul>
+<li><a href="#01-ood">01. Objects and responsibilities</a></li>
+<li><a href="#02-encapsulation">02. Abstraction and encapsulation</a></li>
+<li><a href="#03-coupling">03. Coupling, cohesion, and composition</a></li>
+<li><a href="#04-uml">04. UML and checking a model</a></li>
+</ul>
+<p><strong>SOLID principles</strong></p>
+<ul>
+<li><a href="#05-srp">05. Single Responsibility Principle</a></li>
+<li><a href="#06-ocp">06. Open/Closed Principle</a></li>
+<li><a href="#07-lsp">07. Liskov Substitution Principle</a></li>
+<li><a href="#08-isp">08. Interface Segregation Principle</a></li>
+<li><a href="#09-dip">09. Dependency Inversion Principle</a></li>
+</ul>
+<p><strong>Creating and composing objects</strong></p>
+<ul>
+<li><a href="#10-singleton">10. Singleton</a></li>
+<li><a href="#11-factory-method">11. Factory Method</a></li>
+<li><a href="#12-adapter">12. Adapter</a></li>
+<li><a href="#13-facade">13. Facade</a></li>
+<li><a href="#14-composite">14. Composite</a></li>
+<li><a href="#15-proxy">15. Proxy</a></li>
+<li><a href="#16-decorator">16. Decorator</a></li>
+</ul>
+<p><strong>Behavior, collaboration and MVC</strong></p>
+<ul>
+<li><a href="#17-template-method">17. Template Method</a></li>
+<li><a href="#18-chain">18. Chain of Responsibility</a></li>
+<li><a href="#19-state">19. State</a></li>
+<li><a href="#20-command">20. Command</a></li>
+<li><a href="#21-observer">21. Observer</a></li>
+<li><a href="#22-strategy">22. Strategy and Flyweight</a></li>
+<li><a href="#23-mvc">23. Model-View-Controller</a></li>
+</ul>
+<p><strong>Architecture decisions</strong></p>
+<ul>
+<li>
+<p><a href="#24-views">24. Architecture and the 4+1 views</a></p>
+</li>
+<li>
+<p><a href="#25-styles">25. Architectural styles</a></p>
+</li>
+<li>
+<p><a href="#26-quality">26. Quality attributes and ATAM</a></p>
+</li>
+<li>
+<p><a href="#27-product-lines">27. Product lines and architecture decisions</a></p>
+</li>
+<li>
+<p><a href="#code-smells">Code smells and refactoring exercises</a></p>
+</li>
+<li>
+<p><a href="#capstone">Capstone project. Course enrollment</a></p>
+</li>
+<li>
+<p><a href="#sources">Sources</a></p>
+</li>
+</ul>
+<p>Run these commands from the repository root with JDK 17 or later. The lesson excerpts isolate individual design decisions. These files contain the runnable examples.</p>
+<pre><code class="language-sh">javac --release 17 -d .build examples/*.java
+java -cp .build DesignExamples
+java -cp .build DesignExamplesChecks
+java -cp .build EnrollmentLab
+</code></pre>
+<p><a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/DesignExamples.java">DesignExamples.java</a> · <a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/DesignExamplesChecks.java">DesignExamplesChecks.java</a> · <a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/EnrollmentLab.java">EnrollmentLab.java</a></p>
+<h2 id="01-ood">01. Objects and responsibilities</h2><h3>Problem and design</h3>
+<p>A library can own two copies of one title. If you store a single borrowed flag on the title, lending the first copy makes the second unavailable as well. Give each physical copy its own identity and let a loan record which copy and reader are involved. On a CRC card, write what the copy is responsible for and name the other objects it needs to work with.
+Use the copy example to distinguish identity from value. Copy A and copy B stay distinct even if all title details match. Two descriptions of the same title can be compared by their values.</p>
+<p><img src="images/01-ood-en.png" alt="Caller -&gt; Stock -&gt; Quantity. Calls receive or ship. Maintains" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class Stock {
+    private int quantity;
+    void receive(int n) {
+        if (n &lt;= 0) throw new IllegalArgumentException(&quot;positive quantity required&quot;);
+        quantity = Math.addExact(quantity, n);
+    }
+    void ship(int n) {
+        if (n &lt;= 0 || n &gt; quantity) throw new IllegalArgumentException(&quot;invalid shipment&quot;);
+        quantity -= n;
+    }
+    int quantity() { return quantity; }
+}
+</code></pre>
+<ol>
+<li>The Java example moves to a small warehouse.</li>
+<li><code>Stock</code> owns the quantity.</li>
+<li><code>receive(5)</code> adds five items.</li>
+<li><code>ship(2)</code> checks availability, then leaves three.</li>
+<li>Keeping the check with the quantity gives one object responsibility for valid stock.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build a loan register with one title and copies A and B. Lend A to one reader and B to another. Reject a second active loan of A. Return A and show that it can be lent again.</p>
+<h3>Worked problem: who owns copy 27?</h3>
+<p>A librarian scans two copies of the same book, 27 and 28. A reader borrows 27. What should the catalog display for 28? Start with a CRC card (Class, Responsibility, Collaborator) for each concept. Walk through the story by handing the request from one card to the next.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Responsibility</th>
+<th>Collaborator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Describe an edition once</td>
+<td>BookCopy</td>
+</tr>
+<tr>
+<td>BookCopy</td>
+<td>Identify one lendable item</td>
+<td>Title, Loan</td>
+</tr>
+<tr>
+<td>Loan</td>
+<td>Track the borrower, due date and return for one checkout</td>
+<td>BookCopy</td>
+</tr>
+</tbody>
+</table></div>
+<p>The availability lookup asks whether this copy has an active loan. A second reader can take 28. Returning 27 closes its loan and keeps the history. To test the design, lend both, return 27, then check that 28 still has its original borrower. If two librarians can lend the same copy concurrently, enforce one active loan per copy in the shared store.</p>
+<p><img src="images/excalidraw/copy-and-loan.png" alt="A title can have several copies. A copy has at most one active loan." /></p>
+<p><a download href="images/excalidraw/copy-and-loan.excalidraw">Editable Excalidraw drawing</a> · Reading: <em>Object-Oriented Design</em>, pp. 17-18 (CRC).</p>
+<h2 id="02-encapsulation">02. Abstraction and encapsulation</h2><h3>Problem and design</h3>
+<p>Suppose an order screen can assign a number directly to the warehouse balance. A typo could leave the balance at -3. The screen only needs to receive and ship items, so expose those operations. The rule that the balance must never be negative is an invariant, meaning a condition that must hold after every operation.</p>
+<p><img src="images/02-encapsulation-en.png" alt="Caller -&gt; Stock -&gt; Quantity. Requests a change. Updates after checks" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class Stock {
+    private int quantity;
+    void receive(int n) {
+        if (n &lt;= 0) throw new IllegalArgumentException(&quot;positive quantity required&quot;);
+        quantity = Math.addExact(quantity, n);
+    }
+    void ship(int n) {
+        if (n &lt;= 0 || n &gt; quantity) throw new IllegalArgumentException(&quot;invalid shipment&quot;);
+        quantity -= n;
+    }
+    int quantity() { return quantity; }
+}
+</code></pre>
+<ol>
+<li><code>private</code> prevents other classes from assigning to <code>quantity</code>.</li>
+<li><code>receive(5)</code> checks the incoming amount and adds it.</li>
+<li><code>ship(2)</code> leaves 3, but <code>ship(4)</code> now fails before subtracting.</li>
+<li><code>quantity()</code> lets callers see the balance without editing it.</li>
+<li>The public-facing choice of operations is the abstraction.</li>
+<li>Combining hidden data and checks is encapsulation.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build an inventory counter. Receive 8 items and ship 3. Report 5. Then try receiving -2 and shipping 6. Reject both operations and show that the balance is still 5.</p>
+<h2 id="03-coupling">03. Coupling, cohesion, and composition</h2><h3>Problem and design</h3>
+<p>Suppose changing the way an address is printed forces you to edit discount rules. The two concerns are coupled through a shared module. Cohesion asks whether the work inside a module belongs together. Put address formatting with other presentation rules and let the checkout coordinate a price calculation and a receipt save.</p>
+<p><img src="images/03-coupling-en.png" alt="Checkout -&gt; Pricing, ReceiptStore. Calculates total. Saves total" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class Checkout {
+    private final Pricing pricing;
+    private final ReceiptStore store;
+    Checkout(Pricing pricing, ReceiptStore store) {
+        this.pricing = pricing; this.store = store;
+    }
+    int pay(int amount) {
+        if (amount &lt; 0) throw new IllegalArgumentException(&quot;negative amount&quot;);
+        int total = pricing.total(amount);
+        store.save(total);
+        return total;
+    }
+}
+</code></pre>
+<ol>
+<li><code>Checkout</code> receives a <code>Pricing</code> object and a <code>ReceiptStore</code>.</li>
+<li>It asks the first for a total, then passes that result to the second.</li>
+<li>For 100 with a ten percent discount, the store receives 90.</li>
+<li>Using collaborators this way is composition.</li>
+<li>The checkout still depends on their contracts.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Create a checkout with local and regional delivery fees. For a 100-unit order, make local delivery total 105 and regional delivery total 112. Change the address display from one line to two and verify both totals stay the same.</p>
+<h2 id="04-uml">04. UML and checking a model</h2><h3>Problem and design</h3>
+<p>A booking application has several kinds of questions. Which data belongs to a booking? What happens when a user confirms one? Can a cancelled booking be confirmed? A class diagram answers the first question, a sequence diagram shows messages in order, and a state diagram shows permitted changes over a booking's lifetime.
+For a tiny state model, list every reachable state and check each possible action in that state. In a larger model, model checking can automate that exploration. A state name alone does not specify an allowed transition.</p>
+<p><img src="images/04-uml-en.png" alt="NEW -&gt; CONFIRMED -&gt; CANCELLED. Confirm. Cancel" /></p>
+<h3>Java example</h3>
+<p>This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.</p>
+<pre><code class="language-java">enum Booking { NEW, CONFIRMED, CANCELLED }
+</code></pre>
+<ol>
+<li><code>Booking</code> names three states.</li>
+<li>An <code>enum</code> restricts the field to these names.</li>
+<li>A separate transition rule must still decide when each action is valid.</li>
+<li>Follow every arrow from <code>CANCELLED</code>.</li>
+<li>If any path leads back to <code>CONFIRMED</code> against the requirements, the model has a problem.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Draw class, sequence, and state diagrams for holding, confirming, and cancelling one seat. Show a successful confirmation and a rejected confirmation after cancellation. Document which operation must be atomic when two people try to claim the last seat.</p>
+<h2 id="05-srp">05. Single Responsibility Principle</h2><h3>Problem and design</h3>
+<p>A sales report can change when the finance team adjusts calculations, when a storage format changes, or when the report layout changes. Putting all three in one class makes each edit risk the other two. Give each policy a place where its related rules can change together.</p>
+<p><img src="images/05-srp-en.png" alt="Checkout -&gt; Pricing, ReceiptStore. Calculates total. Stores receipt" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class Checkout {
+    private final Pricing pricing;
+    private final ReceiptStore store;
+    Checkout(Pricing pricing, ReceiptStore store) {
+        this.pricing = pricing; this.store = store;
+    }
+    int pay(int amount) {
+        if (amount &lt; 0) throw new IllegalArgumentException(&quot;negative amount&quot;);
+        int total = pricing.total(amount);
+        store.save(total);
+        return total;
+    }
+}
+</code></pre>
+<ol>
+<li>In the checkout example, <code>Pricing</code> calculates the amount and <code>ReceiptStore</code> saves it.</li>
+<li><code>Checkout.pay</code> coordinates the operation.</li>
+<li>A fake store can record that it received 90, while a pricing test can call the calculation alone.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build a report for sales of 25 and 75. Show a total of 100 in plain text and in a table. Simulate a failed save and demonstrate that the same calculation can still be tested independently.</p>
+<h2 id="06-ocp">06. Open/Closed Principle</h2><h3>Problem and design</h3>
+<p>When each new discount requires editing the checkout, a change for one customer can break another customer's bill. Make the parts that vary, such as discount calculation, replaceable. Start with a concrete reason to expect variation, since every extra extension point has a maintenance cost.</p>
+<p><img src="images/06-ocp-en.png" alt="100 -&gt; Pricing -&gt; 90. Apply student rule. Return total" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">interface Pricing { int total(int minorUnits); }
+</code></pre>
+<ol>
+<li><code>Pricing.total</code> accepts an amount in small currency units and returns the amount to charge.</li>
+<li>The runnable example passes <code>n -&gt; n - n / 10</code>.</li>
+<li>For 100, division gives 10 and subtraction gives 90.</li>
+<li>A different rule can implement the same interface while <code>Checkout.pay</code> follows its existing steps.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>For a 100-unit order, return 100 for regular customers, 90 for students, and 85 for partners. Add a 5 percent campaign policy and obtain 95 by registering or supplying a new policy. Show the original calculation code does not need editing.</p>
+<h2 id="07-lsp">07. Liskov Substitution Principle</h2><h3>Problem and design</h3>
+<p>A route planner accepts anything that can move. If the base type also promises flight, a bicycle cannot fulfill that promise. A subtype must honor the guarantees callers rely on, including the inputs it accepts and what it returns or changes.</p>
+<p><img src="images/07-lsp-en.png" alt="Planner -&gt; Movable -&gt; Bicycle. Calls move(). Implemented by" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
+
+record Bicycle() implements Movable {
+    public String move() {
+        return &quot;ride&quot;;
+    }
+}
+</code></pre>
+<ol>
+<li>Call <code>move()</code> through <code>Movable</code>.</li>
+<li>A <code>Bicycle</code> can implement that operation and return <code>ride</code>.</li>
+<li><code>Flying</code> adds <code>fly()</code> for clients with a stronger requirement.</li>
+<li>A movement-only client can use a bicycle or a flying vehicle through the same contract.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Write one route planner that starts movement for a bicycle and a drone. Both calls must succeed through the same movement API. Add a flight-only operation that can use the drone without inventing a flight operation for the bicycle.</p>
+<h2 id="08-isp">08. Interface Segregation Principle</h2><h3>Problem and design</h3>
+<p>A printing application needs a print operation. If its device interface also requires scanning, a print-only device has to implement an operation it cannot support. Separate capabilities when different callers need different sets of operations.</p>
+<p><img src="images/08-isp-en.png" alt="Client -&gt; Movable, Flying. Movement client. Flight client" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
+</code></pre>
+<ol>
+<li>The route planner can request <code>Movable</code> and call <code>move()</code>.</li>
+<li>The flight planner can request <code>Flying</code> and call <code>fly()</code>.</li>
+<li>A bicycle implements the first capability only.</li>
+<li>In a printer example, a multifunction device would implement both the printing and scanning interfaces.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Model a printer, a scanner, and a multifunction device. The print screen uses the printer and multifunction device. The scan screen uses the scanner and multifunction device. Show how the two screens request only the capability they use.</p>
+<h2 id="09-dip">09. Dependency Inversion Principle</h2><h3>Problem and design</h3>
+<p>If registration opens an email connection directly, even a test for an invalid username may need provider configuration. Let the business rule describe what it needs from a sender. A real sender and a fake sender can both satisfy that agreement.</p>
+<p><img src="images/09-dip-en.png" alt="Checkout -&gt; ReceiptStore -&gt; Saved list. Uses contract. Test implementation" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class Checkout {
+    private final Pricing pricing;
+    private final ReceiptStore store;
+    Checkout(Pricing pricing, ReceiptStore store) {
+        this.pricing = pricing; this.store = store;
+    }
+    int pay(int amount) {
+        if (amount &lt; 0) throw new IllegalArgumentException(&quot;negative amount&quot;);
+        int total = pricing.total(amount);
+        store.save(total);
+        return total;
+    }
+}
+</code></pre>
+<ol>
+<li><code>Checkout</code> takes a <code>ReceiptStore</code> through its constructor.</li>
+<li>In the runnable demo, <code>saved::add</code> fulfills that interface by adding to a list.</li>
+<li>Calling <code>pay(100)</code> with the student pricing rule records 90.</li>
+<li>Passing the store in is dependency injection.</li>
+<li>Relying on the save contract instead of a file or database type is dependency inversion.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build signup with a fake sender that records calls. A valid new signup records one message. Invalid input and duplicate signup record none. Replace the fake with a console sender without changing the signup rules.</p>
+<h3>Worked problem: testing a failed save</h3>
+<p>A new receipt must be saved before checkout reports success. Give checkout a small storage interface and inject a fake that raises an error in <code>save</code>. Pay 27 units at the regular price. The test expects one attempted save of 27 and an error reported to the caller. Replace that fake with a recorder and expect a total of 27. The two tests describe the contract a future file or SQL adapter must honor. A real payment integration also needs an operation ID so retries can recover a previous outcome.</p>
+<h2 id="10-singleton">10. Singleton</h2><h3>Problem and design</h3>
+<p>A program may need one shared configuration for its entire run. If different objects load separate copies and can change them, they can disagree about the active mode. Decide the scope first. A Java enum constant gives this example a shared object within the loaded class.</p>
+<p><img src="images/10-singleton-en.png" alt="Callers -&gt; Config.INSTANCE -&gt; demo. Share one instance. Read mode" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">enum Config { INSTANCE; public String mode() { return &quot;demo&quot;; } }
+</code></pre>
+<ol>
+<li><code>Config</code> declares <code>INSTANCE</code> as its only enum constant.</li>
+<li>Two callers accessing <code>Config.INSTANCE</code> receive the same object.</li>
+<li><code>mode()</code> returns <code>demo</code>.</li>
+<li>Since there is no operation to edit it, a caller cannot change what the next caller reads.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Provide immutable settings with mode <code>demo</code>. Read them from two parts of the program and verify both references point to the same instance. Explain how you would test a client with a different configuration.</p>
+<h2 id="11-factory-method">11. Factory Method</h2><h3>Problem and design</h3>
+<p>Text and table exports may follow the same workflow while producing different document objects. Putting format tests throughout the workflow makes every new format an edit to shared code. Factory Method gives the workflow a method to call and lets a subclass decide which product to create.</p>
+<p><img src="images/11-factory-method-en.png" alt="Exporter.export() -&gt; create() -&gt; Document.render(). Ask subclass. Render product" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">interface Document {
+    String render();
+}
+
+static abstract class Exporter {
+    abstract Document create();
+
+    final String export() {
+        Document document = create();
+        return &quot;export:&quot; + document.render();
+    }
+}
+
+static final class TextExporter extends Exporter {
+    Document create() {
+        return () -&gt; &quot;text&quot;;
+    }
+}
+</code></pre>
+<ol>
+<li><code>export()</code> calls <code>create()</code> first.</li>
+<li>When the object is <code>TextExporter</code>, its implementation returns a <code>Document</code> whose <code>render()</code> produces <code>text</code>.</li>
+<li>The common workflow adds the prefix, producing <code>export:text</code>.</li>
+<li>A table exporter can change the product without changing that workflow.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Implement text and table exporters. Show <code>export:text</code> and <code>export:table</code> through the common API. Add a third document type and verify the original two outputs while keeping the shared export workflow intact.</p>
+<h2 id="12-adapter">12. Adapter</h2><h3>Problem and design</h3>
+<p>A dashboard displays Celsius, but an old sensor reports Fahrenheit. Passing its number straight to the dashboard would display freezing water as 32 degrees Celsius. Place the conversion at the boundary so the dashboard can keep asking for Celsius.</p>
+<p><img src="images/12-adapter-en.png" alt="Celsius.read() -&gt; SensorAdapter -&gt; LegacySensor. Call target interface. Read Fahrenheit" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">record SensorAdapter(LegacySensor sensor) implements Celsius {
+    public double read() { return (sensor.fahrenheit() - 32) * 5 / 9; }
+}
+</code></pre>
+<ol>
+<li>The client calls <code>read()</code> through <code>Celsius</code>.</li>
+<li><code>SensorAdapter</code> reads the old Fahrenheit value, subtracts 32, and multiplies by 5/9.</li>
+<li>With 212, the result is 100.</li>
+<li>For a sensor that can fail, design the adapter to report the failure according to the new contract.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Adapt a Fahrenheit reader. Check 32 F -&gt; 0 C, 212 F -&gt; 100 C, and -40 F -&gt; -40 C. Simulate unavailable input and surface an explicit error.</p>
+<h2 id="13-facade">13. Facade</h2><h3>Problem and design</h3>
+<p>A caller may need to run an export and then save an audit entry. If every caller repeats both calls, one can forget the audit. A facade offers one operation around the usual sequence. The underlying services remain separate and can have their own failure rules.</p>
+<p><img src="images/13-facade-en.png" alt="Caller -&gt; ExportFacade -&gt; Exporter, Audit. Run one operation. Export. Record length" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">record ExportFacade(Exporter exporter, ReceiptStore audit) {
+    String run() { String result = exporter.export(); audit.save(result.length()); return result; }
+}
+</code></pre>
+<ol>
+<li><code>ExportFacade.run()</code> gets the export result, records its length, and returns the result.</li>
+<li>For <code>export:text</code>, the audit records 11.</li>
+<li>If export throws, the next line has no result to record.</li>
+<li>A real workflow must also decide what to do if the audit step fails after exporting.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Provide one travel booking operation that reserves transport and lodging and sends a notice on success. Verify all three calls on success. If lodging fails after transport is reserved, cancel transport and verify no success notice is sent.</p>
+<h2 id="14-composite">14. Composite</h2><h3>Problem and design</h3>
+<p>A file has a size. A directory has a size derived from its children, some of which may be directories themselves. If files and folders both answer <code>size</code>, callers can ask the root directly and let each node calculate its own part.</p>
+<p><img src="images/14-composite-en.png" alt="Folder (30) -&gt; Leaf (10), Folder (20). Direct child. Nested child" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">record Folder(List&lt;Node&gt; children) implements Node {
+    Folder { children = List.copyOf(children); }
+    public int size() { return children.stream().mapToInt(Node::size).reduce(0, Math::addExact); }
+}
+</code></pre>
+<ol>
+<li><code>Folder</code> copies its child list when constructed.</li>
+<li><code>size()</code> asks each <code>Node</code> for its size.</li>
+<li>The leaf returns its stored value.</li>
+<li>A nested folder repeats the calculation.</li>
+<li>A 10-byte file and a nested directory of 20 bytes total 30.</li>
+<li><code>Math.addExact</code> reports a sum that exceeds the integer range.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build a folder tree with an empty directory and nested files of 10 and 20 bytes. Verify totals of 0 and 30. If folders are editable, reject adding an ancestor as a child. If they are immutable, explain how your construction prevents a cycle.</p>
+<h2 id="15-proxy">15. Proxy</h2><h3>Problem and design</h3>
+<p>Opening a gallery might create hundreds of image objects even though the visitor only opens one. A proxy can look like the object the caller expects while delaying expensive work until the first request. Decide how long the loaded value may be reused.</p>
+<p><img src="images/15-proxy-en.png" alt="Caller -&gt; LazyText -&gt; Plain. Calls value(). Create on first read" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class LazyText implements Text {
+    private Text real;
+    int loads;
+    public String value() {
+        if (real == null) { real = new Plain(&quot;loaded&quot;); loads++; }
+        return real.value();
+    }
+}
+</code></pre>
+<ol>
+<li><code>LazyText</code> implements <code>Text</code>.</li>
+<li>On the first <code>value()</code> call, <code>real</code> is empty, so it creates <code>Plain</code> and increments <code>loads</code>.</li>
+<li>On the second call it reuses <code>real</code>.</li>
+<li>The demo counts 0 loads before any read and 1 after two reads.</li>
+<li>This implementation assumes one thread.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build a gallery image that loads on first display. Count 0 loads at construction and 1 after two displays. Simulate a failed initial load and document whether the next display retries.</p>
+<h2 id="16-decorator">16. Decorator</h2><h3>Problem and design</h3>
+<p>A message can be bold, italic, or both. Creating a subclass for every combination quickly becomes cumbersome. A decorator accepts an object with the original interface, calls it, and adds one piece of behavior around the result.</p>
+<p><img src="images/16-decorator-en.png" alt="Plain -&gt; Bold -&gt; Wrapped text. Read inner text. Add markup" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">record Bold(Text inner) implements Text {
+    public String value() { return &quot;&lt;b&gt;&quot; + inner.value() + &quot;&lt;/b&gt;&quot;; }
+}
+</code></pre>
+<ol>
+<li><code>Plain(&quot;hi&quot;)</code> returns <code>hi</code>.</li>
+<li><code>Bold</code> receives a <code>Text</code> and calls <code>inner.value()</code> to obtain that text.</li>
+<li>It surrounds the result with <code>&lt;b&gt;</code> and <code>&lt;/b&gt;</code>.</li>
+<li>Because <code>Bold</code> also implements <code>Text</code>, an italic wrapper can wrap it again.</li>
+<li>Reversing the wrapping order changes which markup is outside.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build plain, bold, and italic text. For <code>hi</code>, verify plain output, bold output <code>&lt;b&gt;hi&lt;/b&gt;</code>, and nested output <code>&lt;i&gt;&lt;b&gt;hi&lt;/b&gt;&lt;/i&gt;</code>. Reverse the wrappers and show the different ordering.</p>
+<h2 id="17-template-method">17. Template Method</h2><h3>Problem and design</h3>
+<p>An import workflow may always read, validate, then save, even when file formats differ. Copying the entire workflow into each format risks someone accidentally saving before validation. Template Method keeps the order in one place and leaves selected steps to subclasses.</p>
+<p><img src="images/17-template-method-en.png" alt="export() -&gt; create() -&gt; render(). Choose document. Produce text" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static abstract class Exporter {
+    abstract Document create();
+    final String export() { return &quot;export:&quot; + create().render(); }
+}
+</code></pre>
+<ol>
+<li>This demonstration uses an export pipeline.</li>
+<li><code>final export()</code> fixes the order.</li>
+<li>First it asks the subclass to <code>create()</code> a document.</li>
+<li>Then it renders the document and builds the result.</li>
+<li>Focus here on the order of the workflow.</li>
+<li>The creation step itself also illustrates Factory Method.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Implement imports for CSV and line-based text using read, validate, and save in that order. Record the steps for a valid input. With invalid data, record read and validate only and verify that no data is saved.</p>
+<h2 id="18-chain">18. Chain of Responsibility</h2><h3>Problem and design</h3>
+<p>A support request may be simple enough for an operator or need a specialist. Instead of making the caller select a person, let each handler decide if it can help or should pass the request on. Define a result for the end of the chain.</p>
+<p><img src="images/18-chain-en.png" alt="Level 2 -&gt; Handler 1 -&gt; Handler 3. First attempt. Pass on" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">record Handler(int limit, Handler next) {
+    String handle(int level) {
+        if (level &lt;= limit) return &quot;handled:&quot; + limit;
+        return next == null ? &quot;unhandled&quot; : next.handle(level);
+    }
+}
+</code></pre>
+<ol>
+<li><code>Handler.handle</code> compares the request level with its limit.</li>
+<li>A level-2 request exceeds limit 1, so the first handler calls <code>next</code>.</li>
+<li>Limit 3 accepts it, returning <code>handled:3</code>.</li>
+<li>If no handler can help and <code>next</code> is absent, the result is <code>unhandled</code>.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Chain handlers with limits 1, 3, and 5. Send requests of level 1, 2, and 6. Verify that the first handler processes the first request, the second processes the second request, and the last request is rejected explicitly.</p>
+<h2 id="19-state">19. State</h2><h3>Problem and design</h3>
+<p>An order can be paid when it is new, but charging an already paid order can cause a duplicate payment. Write down which events each state accepts and what state follows. A small state machine can store these rules in an enum. When behavior grows across many operations, separate state objects can hold it.</p>
+<p><img src="images/19-state-en.png" alt="NEW -&gt; PAID. pay()" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">enum OrderState {
+    NEW, PAID, SHIPPED;
+    OrderState pay() {
+        if (this != NEW) throw new IllegalStateException();
+        return PAID;
+    }
+}
+</code></pre>
+<ol>
+<li>Call <code>OrderState.NEW.pay()</code>.</li>
+<li>The check accepts <code>NEW</code> and returns <code>PAID</code>.</li>
+<li>Save that returned value as the current state.</li>
+<li>Calling <code>pay()</code> on <code>PAID</code> throws before any change.</li>
+<li>The snippet models one transition and performs no financial transaction.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Model new, paid, shipped, and cancelled orders. Verify new -&gt; paid -&gt; shipped. A second pay on a paid order must not record a second charge. Reject cancellation after shipping and confirm the order stays shipped.</p>
+<h3>Worked problem: two clicks on Pay</h3>
+<p>Order 27 accepts payment in NEW, shipment in PAID and cancellation in NEW. SHIPPED and CANCELLED are terminal in this exercise. Draw the legal transitions first. Then choose how a caller observes rejection.</p>
+<p><img src="images/excalidraw/order-state.png" alt="Permitted transitions for order 27" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Trace</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pay, pay</td>
+<td>First payment moves to PAID. Reject the second with no new payment.</td>
+</tr>
+<tr>
+<td>pay, ship, cancel</td>
+<td>Finish in SHIPPED. Reject cancellation.</td>
+</tr>
+<tr>
+<td>cancel, pay</td>
+<td>Remain in CANCELLED. No charge is attempted.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The state diagram specifies behavior. Use a small enum and a transition table while the actions stay simple. When each transition starts owning different dependencies or substantial logic, give the states their own implementations and run the same traces. Persist an idempotent payment reference when integrating a real provider.</p>
+<p><a download href="images/excalidraw/order-state.excalidraw">Editable Excalidraw drawing</a> · Reading: <em>Design Patterns</em>, pp. 50-51.</p>
+<h2 id="20-command">20. Command</h2><h3>Problem and design</h3>
+<p>An editor needs to remember what the user did so Undo can reverse it later. Calling a method directly changes the document but leaves no record of how to reverse that change. A command object can keep the parameters and earlier state together.</p>
+<p><img src="images/20-command-en.png" alt="Before: hi -&gt; After: hi! -&gt; Restored: hi. Execute. Undo" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class Append {
+    final StringBuilder target; final String text;
+    String before; boolean executed;
+    Append(StringBuilder target, String text) { this.target = target; this.text = text; }
+    void execute() {
+        if (executed) throw new IllegalStateException();
+        before = target.toString(); target.append(text); executed = true;
+    }
+    void undo() {
+        if (!executed || !target.toString().equals(before + text))
+            throw new IllegalStateException(&quot;undo requires reverse order&quot;);
+        target.setLength(0); target.append(before); executed = false;
+    }
+}
+</code></pre>
+<ol>
+<li><code>Append</code> receives the target text and characters to add.</li>
+<li><code>execute()</code> remembers the old text and appends the new characters.</li>
+<li><code>undo()</code> checks whether the buffer still matches the result of its own action, then restores the old snapshot.</li>
+<li>With multiple commands, keep a history and undo the newest entry first.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Start with <code>hi</code>. Append <code>!</code> and then <code>?</code>. Verify <code>hi!?</code>, then undo twice to get <code>hi!</code> and <code>hi</code>. A third undo on empty history must leave <code>hi</code> unchanged and report that there is no command to undo.</p>
+<h2 id="21-observer">21. Observer</h2><h3>Problem and design</h3>
+<p>A temperature update may need to reach a display and an activity log. Hardcoding both calls into the sensor makes every new destination a sensor change. Let consumers register as observers. The publisher sends an update to its current list.</p>
+<p><img src="images/21-observer-en.png" alt="News -&gt; Display, Log. Publish update. Publish update" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class News {
+    final List&lt;Consumer&lt;String&gt;&gt; listeners = new ArrayList&lt;&gt;();
+    void subscribe(Consumer&lt;String&gt; listener) { listeners.add(listener); }
+    void unsubscribe(Consumer&lt;String&gt; listener) { listeners.remove(listener); }
+    void publish(String text) {
+        for (var listener : List.copyOf(listeners)) listener.accept(text);
+    }
+}
+</code></pre>
+<ol>
+<li><code>subscribe</code> adds a listener.</li>
+<li><code>publish(&quot;a&quot;)</code> takes a snapshot of the list and calls each listener.</li>
+<li>After <code>unsubscribe</code>, that listener is missing from the next snapshot and does not receive <code>b</code>.</li>
+<li>In this synchronous demo a listener exception reaches the caller and interrupts delivery.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Subscribe a screen and a log. Publish 20 and verify both see it. Unsubscribe the screen, publish 21, and verify the screen still has 20 while the log has both updates. Describe what should happen if a subscriber raises an error.</p>
+<h3>Read a second diagram</h3>
+<p><img src="images/commons/Observer.svg" alt="UML roles in the Observer pattern" /></p>
+<p>Start from the subject. Find the operation that registers an observer, then trace a change through the notification call. Consider a listener that removes itself while the Java example is publishing. The snapshot fixes the recipient list for this delivery. The next publication uses the new list. This in-process pattern gives no durable delivery guarantee across a restart.</p>
+<p>Image: WikiSolved, public domain. <a href="https://commons.wikimedia.org/wiki/File:Observer.svg">Original on Wikimedia Commons</a> · Reading: <em>Design Patterns</em>, pp. 59-62.</p>
+<h2 id="22-strategy">22. Strategy and Flyweight</h2><h3>Problem and design</h3>
+<p>Consider two different problems. A checkout needs interchangeable discount calculations. A map needs thousands of markers that reuse the same icon data. Strategy lets a caller select a behavior. Flyweight cuts duplication by sharing immutable data while keeping each marker's coordinates separate.</p>
+<p><img src="images/22-strategy-en.png" alt="Markers -&gt; Icons -&gt; Shared pin. Request by kind. Reuse value" /></p>
+<h3>Java example</h3>
+<p>The excerpt below isolates the part discussed in this lesson. Run the shared examples with <code>java examples/DesignExamples.java</code> from the repository root.</p>
+<pre><code class="language-java">static final class Icons {
+    final Map&lt;String, Icon&gt; cache = new HashMap&lt;&gt;();
+    Icon get(String kind) { return cache.computeIfAbsent(kind, Icon::new); }
+}
+
+static int studentTotal() {
+    Pricing student = amount -&gt; amount - amount / 10;
+    return new Checkout(student, total -&gt; {}).pay(100);
+}
+</code></pre>
+<ol>
+<li>For Strategy, <code>Checkout</code> calls its supplied <code>Pricing</code> implementation.</li>
+<li>Swap the function to change the total.</li>
+<li>For Flyweight, <code>Icons.get(&quot;pin&quot;)</code> checks a map through <code>computeIfAbsent</code>.</li>
+<li>The first call makes an icon, the second returns that same icon.</li>
+<li>Keep each marker's coordinates outside the icon.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Use regular and student pricing on the same 100-unit order and verify 100 and 90. On a map, show two <code>pin</code> markers at different coordinates. Check that both refer to one icon and moving one marker leaves the other in place.</p>
+<h2 id="23-mvc">23. Model-View-Controller</h2><h3>Problem and design</h3>
+<p>A task list might be displayed as a web page and as terminal output. If the rules for task names live inside one screen, the other screen has to repeat them. Keep the data and rules in the model, display in the view, and input handling in the controller.</p>
+<p><img src="images/23-mvc-en.png" alt="User -&gt; Controller -&gt; View. Open course. Pass course to view" /></p>
+<h3>Java example</h3>
+<p>This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.</p>
+<pre><code class="language-java">record Course(String title) {}
+interface CourseView { void show(Course course); }
+record CourseController(CourseView view) {
+    void open(Course course) { view.show(course); }
+}
+</code></pre>
+<ol>
+<li>The sketch stores a title in <code>Course</code>.</li>
+<li>The controller's <code>open(course)</code> receives a request to display it and calls <code>view.show(course)</code>.</li>
+<li>Supply a different view to change the output.</li>
+<li>A fuller model would validate its title and expose domain operations independently of the view.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Build a model that adds and completes tasks. Reject a name containing only spaces. Verify add and complete without opening a UI. Then display the same completed task through a console view and a second text format.</p>
+<h3>Trace one click</h3>
+<p><img src="images/commons/ModelViewControllerDiagram.svg" alt="Model, view and controller relationships" /></p>
+<p>A student clicks Enroll. The controller parses the course ID and calls the enrollment operation. The model decides whether a seat remains. The view displays the result, including the sold-out case. To check the boundary, replace the browser view with a console view. Both must get the same decision for course 27.</p>
+<p>Image: Gfbares, SVG tracing by Stannered, public domain. <a href="https://commons.wikimedia.org/wiki/File:ModelViewControllerDiagram.svg">Original on Wikimedia Commons</a></p>
+<h2 id="24-views">24. Architecture and the 4+1 views</h2><h3>Problem and design</h3>
+<p>A developer needs to find the enrollment rule in the code. An operator needs to know where that code runs. A concurrency review asks what happens when two requests reach it together. The logical, process, development, and physical views address these different concerns. The plus one is a set of scenarios that connect them.</p>
+<p><img src="images/24-views-en.png" alt="Enrollment -&gt; Logical, Process, Development, Physical. Domain. Runtime. Code. Deployment" /></p>
+<h3>Java example</h3>
+<p>This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.</p>
+<pre><code class="language-java">interface EnrollmentPort { void enroll(String student, String course); }
+</code></pre>
+<ol>
+<li><code>EnrollmentPort.enroll</code> marks an application boundary.</li>
+<li>Logically it accepts a student and course.</li>
+<li>In development, place its implementation in an enrollment module.</li>
+<li>At runtime, two requests can call it concurrently.</li>
+<li>Physically, its implementation might run in an API process that talks to a database on another host.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Draw a panel for each view for enrollment. Trace one successful request and two requests for the last seat. Label the owning module, concurrent processes or threads, and deployment nodes. Explain where the seat limit is enforced.</p>
+<h2 id="25-styles">25. Architectural styles</h2><h3>Problem and design</h3>
+<p>An import program may read a row, trim spaces, check fields, and save valid rows. Pipes and filters represent this as a series of transformations. A layered design instead groups responsibilities such as input, application policy, and persistence. Layers are code boundaries. Tiers describe where those parts are deployed.
+Other styles organize work differently. A repository style gives components a shared data store. An event-based style publishes facts such as <code>EnrollmentAccepted</code> for interested consumers. An interpreter runs rules expressed in an input language. A feedback control system compares a measurement with a target and adjusts its output.</p>
+<p><img src="images/25-styles-en.png" alt="Raw row -&gt; Clean -&gt; Validate -&gt; Save. Read. Trim. Accept valid row" /></p>
+<h3>Java example</h3>
+<p>This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.</p>
+<pre><code class="language-java">interface Filter { String apply(String input); }
+</code></pre>
+<ol>
+<li><code>Filter.apply</code> receives one string and returns its transformation.</li>
+<li>For example, a trim filter turns <code> Ada </code> into <code>Ada</code>.</li>
+<li>A downstream validator receives that result.</li>
+<li>The tiny interface models the shape of a stage.</li>
+<li>The complete pipeline also needs a decision for rejected rows and write failures.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Sketch layered and filter designs for importing <code> Ada </code>, a blank row, and <code>Ali</code>. Implement one design. Verify two saved rows and one rejected row. Explain what happens on retry after a failed save, and compare how each design would add a new validation rule.</p>
+<h2 id="26-quality">26. Quality attributes and ATAM</h2><h3>Problem and design</h3>
+<p>“Fast” gives a team little guidance. A measurable scenario describes the trigger, the operating conditions, the affected part, the expected response, and how to measure it. ATAM is an architecture evaluation method that uses scenarios to uncover risks and trade-offs. For example, caching may reduce response time while making fresh data harder to guarantee.</p>
+<p><img src="images/26-quality-en.png" alt="100 users -&gt; Booking API -&gt; p95 &lt;= 200 ms. Concurrent requests. Target" /></p>
+<h3>Java example</h3>
+<p>This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.</p>
+<pre><code class="language-java">record LatencyScenario(int concurrentUsers, int p95Millis) {}
+</code></pre>
+<ol>
+<li><code>LatencyScenario(100, 200)</code> records a target of 200 ms for the 95th percentile with 100 concurrent users.</li>
+<li>This percentile describes the time within which about 95 percent of requests finish.</li>
+<li>Run a load test, collect response times, and compare the measured percentile with the target.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Compare direct database reads with cached reads for booking availability. Set a load and a p95 target, plus a maximum tolerated age for cached data. Add a database-outage scenario. Explain the likely failure of each design and how you would measure both results.</p>
+<h3>Worked problem: a seat is confirmed but mail is down</h3>
+<p>Suppose two students request the last seat in course 27. The mail service then goes offline for ten minutes. Split the requirement into a correctness rule and a measurable recovery goal. The numbers below are exercise targets.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part of a quality scenario</th>
+<th>Enrollment example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source and stimulus</td>
+<td>Two students submit requests while the mail provider stops responding.</td>
+</tr>
+<tr>
+<td>Environment and artifact</td>
+<td>Admissions are open. The enrollment service and its database are running.</td>
+</tr>
+<tr>
+<td>Response and measure</td>
+<td>Confirm one seat. For a backlog of 27 notices and no new arrivals, deliver all within 60 seconds of mail recovery.</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="images/excalidraw/enrollment-outbox.png" alt="The transaction commits the seat and outbox event together. The relay delivers later." /></p>
+<p><strong>Decision.</strong> Commit the seat and an outbox row in one database transaction. A relay retries delivery using the event ID. If sending succeeds but recording success fails, a second attempt is possible. The downstream sender must support deduplication for a one-message guarantee. The delay trades prompt mail for a shorter booking transaction. Measure both confirmation latency and the age of the oldest unsent notification.</p>
+<p><strong>Test the boundary.</strong> Two simultaneous enrollments must produce one winner. A retry by that student must consume zero extra seats. Cancellation releases exactly one seat. The Java lab exercises these rules in one process. A multi-instance deployment also needs a shared atomic capacity check and a uniqueness rule for active registrations.</p>
+<p><a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/EnrollmentLab.java">Java lab</a> · <a download href="images/excalidraw/enrollment-outbox.excalidraw">Editable Excalidraw drawing</a> · Reading: <em>Software Architecture</em>, pp. 62-71 (quality scenarios and ATAM).</p>
+<h2 id="27-product-lines">27. Product lines and architecture decisions</h2><h3>Problem and design</h3>
+<p>A school and university may share enrollment, yet only the university offers semesters and scholarships. Copying the entire application makes fixes expensive across variants. A product line identifies shared capabilities and which options vary. An architecture decision record (ADR) explains a decision, the alternatives, and its consequences.</p>
+<p><img src="images/27-product-lines-en.png" alt="Shared enrollment -&gt; School, University. Core options. Adds semesters" /></p>
+<h3>Java example</h3>
+<p>This Java sketch expresses the design idea. Use the diagram and exercise to explore the rest of the system.</p>
+<pre><code class="language-java">record Features(boolean scholarships, boolean semesters) {}
+</code></pre>
+<ol>
+<li><code>Features</code> records whether scholarships and semesters are on.</li>
+<li><code>new Features(false, false)</code> can describe school and <code>new Features(true, true)</code> university.</li>
+<li>If scholarships require semesters under the product rules, add validation at the configuration boundary.</li>
+<li>The record here only stores the flags.</li>
+</ol>
+<h3>Practice task</h3>
+<p>Choose any programming language. Demonstrate the requested cases in your program or in the diagrams where the task asks for design work.</p>
+<p>Create a feature table for school and university with two shared and two varying capabilities. Accept both valid variants and reject scholarships without semesters. Write one ADR comparing a shared implementation with two separate applications.</p>
+<h3>Worked problem: two editions, one enrollment rule</h3>
+<p>A campus sells standard and sponsored editions. Both enforce the same seat limit. Only pricing and the receipt footer vary. Make an explicit configuration with a pricing policy and a footer formatter. Keep capacity checks in the shared enrollment module. Write an architecture decision record (ADR) with context, decision, alternatives and consequences.</p>
+<p><strong>Acceptance check.</strong> For a price of 27 units the standard edition charges 27 and a full scholarship charges 0. Both must reject the second claim on an occupied seat. An unsupported policy name must fail at startup. If a later edition introduces a waiting list, revisit the shared enrollment contract before adding another configuration switch.</p>
+<p>Reading: <em>Software Architecture</em>, pp. 73-77 (product lines and reference architecture).</p>
+<h2 id="code-smells">Code smells and refactoring exercises</h2><p>A code smell is a reason to inspect a design. For each case, capture the current behavior, improve the internal design, and repeat the original checks. Choose any language and describe what you noticed and what changed in two sentences.</p>
+<h3>1. Duplicate Code</h3>
+<p>Two delivery methods calculate the same insurance fee. Use one rule and verify that a fee change affects both correctly.</p>
+<h3>2. Long Method</h3>
+<p>One method validates, totals, and renders an order. Extract steps and verify an invalid order stops before rendering.</p>
+<h3>3. Large Class</h3>
+<p>An account class changes passwords, formats profiles, and sends alerts. Move alert delivery out and show profile output stays the same.</p>
+<h3>4. Divergent Change</h3>
+<p>The same report module changes for tax rules and export layout. Put those rules in separate places. Show that changing column order does not affect tax.</p>
+<h3>5. Shotgun Surgery</h3>
+<p>A currency symbol change currently edits the list, receipt, and email. Route all three through one formatting rule and change the symbol once.</p>
+<h3>6. Long Parameter List</h3>
+<p>Shipping takes street, city, region, postal code, and country separately. Give them an address type. Verify the formatted destination is identical.</p>
+<h3>7. Feature Envy</h3>
+<p>An invoice reads a subscription start and end date repeatedly to check eligibility. Move that rule to the subscription and check both endpoints.</p>
+<h3>8. Data Class</h3>
+<p>Any caller can set a wallet balance. Put deposit and withdrawal rules in the wallet and reject an overdraft without changing the balance.</p>
+<h3>9. Data Clumps</h3>
+<p>Several APIs pass latitude and longitude together. Introduce a coordinate type and verify that an existing location still plots at the same point.</p>
+<h3>10. Primitive Obsession</h3>
+<p>Money is stored as an integer and callers can add amounts in different currencies. Introduce money with a currency and reject mixed-currency addition.</p>
+<h3>11. Repeated Switch</h3>
+<p>Pricing and labels repeat the same customer-tier cases. Give each tier one definition and add a tier with one registration step.</p>
+<h3>12. Speculative Generality</h3>
+<p>A one-format export ships with three unused hooks. Remove them after checking callers and verify the current export byte for byte.</p>
+<h2 id="capstone">Capstone project. Course enrollment</h2><p>A training center offers courses with limited seats. Students can choose a course, enroll, and cancel later. Build the workflow in a language of your choice. Use one course with two seats as your first test case.</p>
+<h3>Expected behavior</h3>
+<ol>
+<li>Ali enrolls and one seat remains. A second attempt by Ali leaves the seat count unchanged and creates no additional active enrollment.</li>
+<li>Dilorom and Madina request the last seat concurrently. Only one succeeds. Explain which persistence operation prevents both requests from claiming it.</li>
+<li>A confirmed student cancels and a seat becomes available. Define whether and how that student can re-enroll, then check your rule.</li>
+<li>A notification failure leaves a confirmed enrollment in place. Define when to retry and how to avoid sending the same message twice.</li>
+<li>Support regular and scholarship pricing with integer minor currency units. Demonstrate both prices and your cancellation refund policy with concrete amounts.</li>
+</ol>
+<h3>Deliverables</h3>
+<ul>
+<li>Code, execution instructions, and tests covering the cases above.</li>
+<li>CRC cards, a class diagram, an enrollment sequence diagram, and a 4+1 sketch.</li>
+<li>Two architecture decision records and three measurable quality scenarios. For example, specify how to measure latency with 100 concurrent requests.</li>
+<li>Justify two design patterns through the problems they solve. Explain one pattern you chose to omit.</li>
+<li>Review the design and record ten findings ordered by risk.</li>
+</ul>
+<h2 id="sources">Sources</h2><ul>
+<li>University of Alberta, Object-Oriented Design Course Notes (2017), Modules 1-3: OOD, CRC, UML, design principles, and model checking.</li>
+<li>University of Alberta, Design Patterns Course Notes (2018), Modules 1-3: patterns, MVC, principles, and smells.</li>
+<li>University of Alberta, Software Architecture Course Notes (2017), Modules 1-3: views, styles, quality attributes, ATAM, and product lines.</li>
+<li>Mastering the SOLID Principles slides: SOLID concepts.</li>
+<li>Supplied SOLID, smells, and pattern practice archives and exercise documents: practice topics, including Strategy and Flyweight.</li>
+</ul>
+<p>These are independently written study notes and exercises, not a complete translation or republication. Original source files and solution keys are excluded. Source rights remain with their owners.</p>
+<h3>Reading guide for the worked problems</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Reading in the University of Alberta course notes</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Object-Oriented Design (2017), pp. 17-18</td>
+<td>Assign a responsibility and name the collaborator that supplies missing information.</td>
+</tr>
+<tr>
+<td>19 and 21</td>
+<td>Design Patterns (2018), pp. 50-51 and 59-62</td>
+<td>Compare legal transitions with state-specific behavior. Trace a notification to a subscriber.</td>
+</tr>
+<tr>
+<td>26 and 27</td>
+<td>Software Architecture (2017), pp. 62-71 and 73-77</td>
+<td>Specify a measurable scenario, evaluate a trade-off, and distinguish shared features from variation points.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The copy, order and enrollment drawings and worked problems were created for this handbook. The two additional UML images are public-domain works: <a href="https://commons.wikimedia.org/wiki/File:Observer.svg">Observer by WikiSolved</a> and <a href="https://commons.wikimedia.org/wiki/File:ModelViewControllerDiagram.svg">MVC by Gfbares, traced by Stannered</a>.</p>
+</main></body></html>

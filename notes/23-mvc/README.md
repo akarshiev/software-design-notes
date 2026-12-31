@@ -31,4 +31,12 @@ Choose any programming language. Demonstrate the requested cases in your program
 
 Build a model that adds and completes tasks. Reject a name containing only spaces. Verify add and complete without opening a UI. Then display the same completed task through a console view and a second text format.
 
+## Trace one click
+
+![Model, view and controller relationships](../../images/commons/ModelViewControllerDiagram.svg)
+
+A student clicks Enroll. The controller parses the course ID and calls the enrollment operation. The model decides whether a seat remains. The view displays the result, including the sold-out case. To check the boundary, replace the browser view with a console view. Both must get the same decision for course 27.
+
+Image: Gfbares, SVG tracing by Stannered, public domain. [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ModelViewControllerDiagram.svg)
+
 [Sources](../../SOURCES.md)

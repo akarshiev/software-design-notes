@@ -40,4 +40,8 @@ Choose any programming language. Demonstrate the requested cases in your program
 
 Build signup with a fake sender that records calls. A valid new signup records one message. Invalid input and duplicate signup record none. Replace the fake with a console sender without changing the signup rules.
 
+## Worked problem: testing a failed save
+
+A new receipt must be saved before checkout reports success. Give checkout a small storage interface and inject a fake that raises an error in `save`. Pay 27 units at the regular price. The test expects one attempted save of 27 and an error reported to the caller. Replace that fake with a recorder and expect a total of 27. The two tests describe the contract a future file or SQL adapter must honor. A real payment integration also needs an operation ID so retries can recover a previous outcome.
+
 [Sources](../../SOURCES.md)

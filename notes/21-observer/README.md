@@ -34,4 +34,12 @@ Choose any programming language. Demonstrate the requested cases in your program
 
 Subscribe a screen and a log. Publish 20 and verify both see it. Unsubscribe the screen, publish 21, and verify the screen still has 20 while the log has both updates. Describe what should happen if a subscriber raises an error.
 
+## Read a second diagram
+
+![UML roles in the Observer pattern](../../images/commons/Observer.svg)
+
+Start from the subject. Find the operation that registers an observer, then trace a change through the notification call. Consider a listener that removes itself while the Java example is publishing. The snapshot fixes the recipient list for this delivery. The next publication uses the new list. This in-process pattern gives no durable delivery guarantee across a restart.
+
+Image: WikiSolved, public domain. [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Observer.svg) · Reading: *Design Patterns*, pp. 59-62.
+
 [Sources](../../SOURCES.md)

@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dasturiy ta'minot dizayni</title><link rel="stylesheet" href="reader/style.css"><script defer src="reader/reader.js"></script></head>
+<body><header><nav><strong>Dasturiy ta'minot dizayni</strong><a class="toc-link" href="#contents">Mundarija</a><a hreflang="uz" lang="uz" href="index.html" aria-current="page">UZ</a> <a hreflang="en" lang="en" href="en.html">EN</a></nav></header>
+<main><h1>Dasturiy ta'minot dizayni</h1><p>27-raqamli kitobni ikki o'quvchi bir vaqtda so'radi. Kimga berishni qaysi obyekt hal qiladi? Shu savol bilan obyekt vazifalaridan boshlaymiz. Keyin SOLID, design pattern va architecture qarorlarini kod, chizma va masalalar bilan tekshiramiz.</p>
+<h2 id="contents">Mundarija</h2><p><strong>Obyekt va model</strong></p>
+<ul>
+<li><a href="#01-ood">01. Obyekt va uning vazifasi (OOD va CRC)</a></li>
+<li><a href="#02-encapsulation">02. Kerakli amallarni ko'rsatish va ichki holatni himoyalash (Abstraction va encapsulation)</a></li>
+<li><a href="#03-coupling">03. Modul vazifalari va modullar orasidagi bog'liqlik (Coupling va cohesion)</a></li>
+<li><a href="#04-uml">04. UML orqali bron jarayonini tasvirlash</a></li>
+</ul>
+<p><strong>SOLID tamoyillari</strong></p>
+<ul>
+<li><a href="#05-srp">05. Bitta aniq vazifa tamoyili (SRP)</a></li>
+<li><a href="#06-ocp">06. Yangi qoidani kengaytma sifatida qo'shish (OCP)</a></li>
+<li><a href="#07-lsp">07. Bir tur o'rnida boshqa turni ishlatish (LSP)</a></li>
+<li><a href="#08-isp">08. Interfeysni mijozga kerakli amallar bo'yicha ajratish (ISP)</a></li>
+<li><a href="#09-dip">09. Biznes qoidalarini texnik vositadan ajratish (DIP)</a></li>
+</ul>
+<p><strong>Obyekt yaratish va tuzilishi</strong></p>
+<ul>
+<li><a href="#10-singleton">10. Bitta nusxadan foydalanish (Singleton)</a></li>
+<li><a href="#11-factory-method">11. Obyekt yaratish tanlovini vorisga berish (Factory Method)</a></li>
+<li><a href="#12-adapter">12. Eski interfeysni yangi dasturga moslash (Adapter)</a></li>
+<li><a href="#13-facade">13. Bir nechta xizmat uchun bitta kirish amali (Facade)</a></li>
+<li><a href="#14-composite">14. Bitta element va guruh bilan bir xil ishlash (Composite)</a></li>
+<li><a href="#15-proxy">15. Obyektga murojaatni vositachi orqali boshqarish (Proxy)</a></li>
+<li><a href="#16-decorator">16. Obyektni o'rab, amalini kengaytirish (Decorator)</a></li>
+</ul>
+<p><strong>Xulq, hamkorlik va MVC</strong></p>
+<ul>
+<li><a href="#17-template-method">17. Umumiy ish tartibini asosiy klassda saqlash (Template Method)</a></li>
+<li><a href="#18-chain">18. So'rovni navbatdagi mutaxassisga uzatish (Chain of Responsibility)</a></li>
+<li><a href="#19-state">19. Holatga qarab amal bajarish (State)</a></li>
+<li><a href="#20-command">20. Amalni saqlash va orqaga qaytarish (Command)</a></li>
+<li><a href="#21-observer">21. O'zgarish haqida obunachilarga xabar berish (Observer)</a></li>
+<li><a href="#22-strategy">22. Algoritm tanlash va umumiy ma'lumotni bo'lishish (Strategy va Flyweight)</a></li>
+<li><a href="#23-mvc">23. Ma'lumot, ko'rinish va boshqaruvni ajratish (MVC)</a></li>
+</ul>
+<p><strong>Arxitektura qarorlari</strong></p>
+<ul>
+<li>
+<p><a href="#24-views">24. Tizimga to'rt tomondan qarash va ularni ssenariyda bog'lash (4+1 views)</a></p>
+</li>
+<li>
+<p><a href="#25-styles">25. Muammoga mos arxitektura uslubini tanlash (Architectural styles)</a></p>
+</li>
+<li>
+<p><a href="#26-quality">26. Tizim sifatini o'lchash va qarorlarni solishtirish (ATAM)</a></p>
+</li>
+<li>
+<p><a href="#27-product-lines">27. Bir oiladagi mahsulotlar va arxitektura qarorlari (Product lines va ADR)</a></p>
+</li>
+<li>
+<p><a href="#code-smells">Kod tuzilishini yaxshilash mashqlari</a></p>
+</li>
+<li>
+<p><a href="#capstone">Yakuniy loyiha. Kursga yozilish</a></p>
+</li>
+<li>
+<p><a href="#sources">Manbalar va qamrov</a></p>
+</li>
+</ul>
+<p>JDK 17 yoki yangiroq versiyada repo papkasidan bajaring. Darslardagi qisqa kod parchalari muayyan qoidani ko'rsatadi. Quyidagi fayllar to'liq ishlaydigan misollar.</p>
+<pre><code class="language-sh">javac --release 17 -d .build examples/*.java
+java -cp .build DesignExamples
+java -cp .build DesignExamplesChecks
+java -cp .build EnrollmentLab
+</code></pre>
+<p><a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/DesignExamples.java">DesignExamples.java</a> · <a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/DesignExamplesChecks.java">DesignExamplesChecks.java</a> · <a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/EnrollmentLab.java">EnrollmentLab.java</a></p>
+<h2 id="01-ood">01. Obyekt va uning vazifasi (OOD va CRC)</h2><h3>Muammo va yechim</h3>
+<p>Kutubxonada bitta kitobdan ikkita nusxa bo'lishi mumkin. Kitob nomiga bitta «berildi» belgisi qo'ysak, birinchi nusxa berilishi bilan ikkinchisi ham band ko'rinadi. Har nusxaga alohida raqam bering. Ijara yozuvida qaysi nusxa kimga berilganini saqlang. CRC kartochkasiga obyektning nomi, vazifasi va qaysi obyektlar bilan ishlashini yozing.
+Nusxa A va nusxa B ning kitob nomi bir xil bo'lsa ham, ular alohida nusxa. Bu yerda nusxa raqami muhim. Kitob tavsifi esa nomi va boshqa qiymatlari bo'yicha solishtirilishi mumkin.</p>
+<p><img src="images/01-ood-uz.png" alt="Caller -&gt; Stock -&gt; Quantity. Kirim yoki chiqim. Qoldiqni saqlaydi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class Stock {
+    private int quantity;
+    void receive(int n) {
+        if (n &lt;= 0) throw new IllegalArgumentException(&quot;positive quantity required&quot;);
+        quantity = Math.addExact(quantity, n);
+    }
+    void ship(int n) {
+        if (n &lt;= 0 || n &gt; quantity) throw new IllegalArgumentException(&quot;invalid shipment&quot;);
+        quantity -= n;
+    }
+    int quantity() { return quantity; }
+}
+</code></pre>
+<ol>
+<li>Java misoli ombor haqida.</li>
+<li>Qoldiqni <code>Stock</code> saqlaydi.</li>
+<li><code>receive(5)</code> beshta mahsulot qo'shadi.</li>
+<li><code>ship(2)</code> avval qoldiq yetarliligini tekshiradi, keyin ikkitasini ayiradi.</li>
+<li>Uchta mahsulot qoladi.</li>
+<li>Qoldiqni to'g'ri yuritish shu obyektning vazifasi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Bitta kitob nomi va A hamda B nusxalari uchun ijara hisobini tuzing. A va B ni ikki o'quvchiga bering. A band paytda uni yana berish rad etilsin. A qaytarilgach, uni qayta berib ko'ring.</p>
+<h3>Yechimli masala: 27-nusxa kimda?</h3>
+<p>Kutubxonachi bitta kitobning 27 va 28-raqamli nusxalarini qabul qildi. O'quvchi 27-ni oldi. Katalogda 28-nusxa qanday ko'rinishi kerak? Har tushuncha uchun CRC karta tuzing. <em>Class</em> - obyekt turi, <em>responsibility</em> - u javob beradigan savol, <em>collaborator</em> - javob uchun kerak bo'ladigan boshqa obyekt.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Vazifasi</th>
+<th>Hamkori</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Nashr haqidagi nom va ISBN'ni bir marta saqlaydi</td>
+<td>BookCopy</td>
+</tr>
+<tr>
+<td>BookCopy</td>
+<td>Beriladigan aniq nusxani taniydi</td>
+<td>Title, Loan</td>
+</tr>
+<tr>
+<td>Loan</td>
+<td>Nusxani kim olgani, muddati va qaytganini saqlaydi</td>
+<td>BookCopy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bandlikni tekshirish uchun aynan shu nusxaning faol loan yozuvini qidiring. Ikkinchi o'quvchi 28-ni olishi mumkin. 27 qaytsa, uning loan yozuvi yopiladi va tarixda qoladi. Sinovda ikkala nusxani bering, 27-ni qaytaring. 28 hamon ikkinchi o'quvchida qolishi kerak. Ikki kutubxonachi bir vaqtda ishlasa, bitta nusxaga ko'pi bilan bitta faol loan ochilishini umumiy bazada ham tekshiring.</p>
+<p><img src="images/excalidraw/copy-and-loan.png" alt="Bitta nashrning bir necha nusxasi bor. Har bir nusxada ko'pi bilan bitta faol loan bo'ladi." /></p>
+<p><a download href="images/excalidraw/copy-and-loan.excalidraw">Excalidraw'da tahrirlash uchun fayl</a> · Kitob: <em>Object-Oriented Design</em>, 17-18-betlar (CRC).</p>
+<h2 id="02-encapsulation">02. Kerakli amallarni ko&#x27;rsatish va ichki holatni himoyalash (Abstraction va encapsulation)</h2><h3>Muammo va yechim</h3>
+<p>Buyurtma oynasi ombordagi qoldiqqa istalgan sonni yozishi mumkin deylik. Bitta xato tufayli qoldiq -3 bo'lib qoladi. Oynaga ikkita amal yetadi: mahsulotni kirim qilish va ombordan chiqarish. Qoldiq har bir amaldan keyin manfiy bo'lmasligi shart. Doimo bajarilishi kerak bo'lgan bunday qoida invariant deyiladi.</p>
+<p><img src="images/02-encapsulation-uz.png" alt="Caller -&gt; Stock -&gt; Quantity. O'zgarish so'raydi. Tekshiruvdan keyin yangilaydi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class Stock {
+    private int quantity;
+    void receive(int n) {
+        if (n &lt;= 0) throw new IllegalArgumentException(&quot;positive quantity required&quot;);
+        quantity = Math.addExact(quantity, n);
+    }
+    void ship(int n) {
+        if (n &lt;= 0 || n &gt; quantity) throw new IllegalArgumentException(&quot;invalid shipment&quot;);
+        quantity -= n;
+    }
+    int quantity() { return quantity; }
+}
+</code></pre>
+<ol>
+<li><code>private</code> boshqa klasslarning <code>quantity</code> qiymatini bevosita almashtirishiga yo'l qo'ymaydi.</li>
+<li><code>receive(5)</code> kirim sonini tekshirib, qoldiqqa qo'shadi.</li>
+<li><code>ship(2)</code> dan keyin uchta qoladi.</li>
+<li>Endi <code>ship(4)</code> ayirishdan oldin to'xtaydi.</li>
+<li><code>quantity()</code> qoldiqni ko'rsatadi.</li>
+<li>Tashqi kodga kerakli amallarni taqdim etish abstraksiya, ma'lumotni tekshiruvlar ortida saqlash inkapsulyatsiya deyiladi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Qoldiq hisoblagichini tuzing. Sakkizta mahsulot kirim qiling va uchtasini chiqaring. Natija 5 bo'lsin. Keyin -2 ta kirim va 6 ta chiqimni sinang. Ikkalasi ham rad etilsin, qoldiq 5 bo'lib qolsin.</p>
+<h2 id="03-coupling">03. Modul vazifalari va modullar orasidagi bog&#x27;liqlik (Coupling va cohesion)</h2><h3>Muammo va yechim</h3>
+<p>Manzil yozilishi o'zgarganda chegirma kodini ham tahrirlashga to'g'ri kelsa, ikki ish bir-biriga ortiqcha bog'langan. Modul ichidagi vazifalar bir maqsadga xizmat qiladimi, deb so'rang. Manzilni yozish qoidasi ko'rsatish qismida, chegirma esa narx hisobida tursin.</p>
+<p><img src="images/03-coupling-uz.png" alt="Checkout -&gt; Pricing, ReceiptStore. Narxni hisoblaydi. Natijani saqlaydi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class Checkout {
+    private final Pricing pricing;
+    private final ReceiptStore store;
+    Checkout(Pricing pricing, ReceiptStore store) {
+        this.pricing = pricing; this.store = store;
+    }
+    int pay(int amount) {
+        if (amount &lt; 0) throw new IllegalArgumentException(&quot;negative amount&quot;);
+        int total = pricing.total(amount);
+        store.save(total);
+        return total;
+    }
+}
+</code></pre>
+<ol>
+<li><code>Checkout</code> narx hisoblaydigan <code>Pricing</code> va chekni saqlaydigan <code>ReceiptStore</code> ni qabul qiladi.</li>
+<li>Avval yakuniy narxni so'raydi, keyin shu qiymatni saqlashga beradi.</li>
+<li>100 birlikdan 10 foiz chegirma ayirilsa, saqlashga 90 boradi.</li>
+<li>Ishning bir qismini hamkor obyektga topshirish kompozitsiya deyiladi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Mahalliy va viloyatga yetkazish narxini hisoblang. 100 birliklik buyurtma mahalliy yetkazishda 105, viloyatga yetkazishda 112 bo'lsin. Manzilni bir qator o'rniga ikki qatorda chiqaring va ikkala narxni qayta tekshiring.</p>
+<h2 id="04-uml">04. UML orqali bron jarayonini tasvirlash</h2><h3>Muammo va yechim</h3>
+<p>Joy band qilish dasturini yozishdan oldin uchta savol bering. Bron qanday ma'lumot saqlaydi? Tasdiqlashda qaysi qismlar qanday tartibda ishlaydi? Bekor qilingan bronni yana tasdiqlasa bo'ladimi? UML klass chizmasi tuzilmani, ketma-ketlik chizmasi murojaatlar tartibini, holat chizmasi esa mumkin bo'lgan o'tishlarni ko'rsatadi.
+Kichik modelda borish mumkin bo'lgan har bir holatni yozing va har birida amallarni tekshiring. Kattaroq modelda model checking vositasi bu yo'llarni avtomatik tekshirishi mumkin. Holatning nomi qaysi amal bajarilishini o'zi belgilamaydi.</p>
+<p><img src="images/04-uml-uz.png" alt="NEW -&gt; CONFIRMED -&gt; CANCELLED. Tasdiqlash. Bekor qilish" /></p>
+<h3>Java misoli</h3>
+<p>Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.</p>
+<pre><code class="language-java">enum Booking { NEW, CONFIRMED, CANCELLED }
+</code></pre>
+<ol>
+<li><code>Booking</code> uchta holatni nomlaydi.</li>
+<li><code>enum</code> tufayli maydonga faqat shu qiymatlar yoziladi.</li>
+<li>Qaysi amalda qayerga o'tish mumkinligini esa alohida belgilash kerak.</li>
+<li><code>CANCELLED</code> holatidan chiqadigan yo'llarni ko'ring.</li>
+<li>Talabga zid ravishda <code>CONFIRMED</code> ga qaytish mumkin bo'lsa, chizmani tuzating.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Bitta joyni band qilish, tasdiqlash va bekor qilish uchun uch turdagi chizma chizing. Muvaffaqiyatli tasdiqni va bekor qilingandan keyingi rad javobini ko'rsating. Ikki kishi oxirgi joyni so'rasa, qaysi tekshiruv va yozuv bo'linmas bitta amal bo'lishini yozing.</p>
+<h2 id="05-srp">05. Bitta aniq vazifa tamoyili (SRP)</h2><h3>Muammo va yechim</h3>
+<p>Savdo hisoboti uch xil sababdan o'zgarishi mumkin. Hisobchilar summani hisoblash qoidasini yangilaydi, faylning turi o'zgaradi yoki ekranda boshqa ko'rinish kerak bo'ladi. Shu uch ish bir klassda aralashsa, ko'rinishni tuzatib turib hisob-kitobni ham buzish mumkin.</p>
+<p><img src="images/05-srp-uz.png" alt="Checkout -&gt; Pricing, ReceiptStore. Narxni hisoblaydi. Chekni saqlaydi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class Checkout {
+    private final Pricing pricing;
+    private final ReceiptStore store;
+    Checkout(Pricing pricing, ReceiptStore store) {
+        this.pricing = pricing; this.store = store;
+    }
+    int pay(int amount) {
+        if (amount &lt; 0) throw new IllegalArgumentException(&quot;negative amount&quot;);
+        int total = pricing.total(amount);
+        store.save(total);
+        return total;
+    }
+}
+</code></pre>
+<ol>
+<li>Misolda <code>Pricing</code> summani chiqaradi, <code>ReceiptStore</code> uni saqlaydi, <code>Checkout.pay</code> esa ularni ketma-ket chaqiradi.</li>
+<li>Saqlash o'rniga sinovdagi yordamchi obyektga 90 yuborilganini tekshirish mumkin.</li>
+<li>Narxni alohida tekshirish uchun esa fayl kerak bo'lmaydi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>25 va 75 birliklik savdolar hisobotini tuzing. Oddiy matnda ham, jadvalda ham jami 100 chiqsin. Faylga saqlashda xato yuz bergan holatni sinang va jami summani saqlashdan mustaqil tekshirib bo'lishini ko'rsating.</p>
+<h2 id="06-ocp">06. Yangi qoidani kengaytma sifatida qo&#x27;shish (OCP)</h2><h3>Muammo va yechim</h3>
+<p>Har yangi chegirma uchun to'lov kodini ochib, yana bitta shart yozsak, talaba uchun kiritilgan o'zgarish boshqa mijozning hisobini buzishi mumkin. O'zgaradigan ishni, ya'ni chegirmani hisoblashni, alohida qoidaga bering. Bunday ajratish yangi qoidalar haqiqatan qo'shiladigan joyda foydali.</p>
+<p><img src="images/06-ocp-uz.png" alt="100 -&gt; Pricing -&gt; 90. Talaba chegirmasini qo'llash. Natijani qaytarish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">interface Pricing { int total(int minorUnits); }
+</code></pre>
+<ol>
+<li><code>Pricing.total</code> summani pulning eng kichik birligida olib, to'lanadigan miqdorni qaytaradi.</li>
+<li><code>n -&gt; n - n / 10</code> qoidasi 100 ni 10 ga bo'lib, chiqqan 10 ni ayiradi.</li>
+<li>Natija 90.</li>
+<li>Boshqa chegirmani ham shu interfeysga mos yozish mumkin, <code>Checkout.pay</code> ning chaqirish tartibi o'sha-o'sha.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>100 birliklik buyurtma uchun oddiy mijozga 100, talabaga 90, hamkorga 85 chiqaring. Keyin 5 foizli aksiya qoidasini alohida qo'shib, 95 oling. Eski hisoblagich kodini tahrirlamasdan yangi qoidani qanday ulaganingizni ko'rsating.</p>
+<h2 id="07-lsp">07. Bir tur o&#x27;rnida boshqa turni ishlatish (LSP)</h2><h3>Muammo va yechim</h3>
+<p>Yo'nalish tuzuvchi dastur harakatlana oladigan transportni qabul qiladi. Umumiy tur «ucha oladi» deb ham va'da bersa, velosiped shu va'dani bajara olmaydi. Bir tur o'rniga boshqasini qo'yganda, chaqiruvchi ishongan qoidalar o'z kuchida qolishi kerak.</p>
+<p><img src="images/07-lsp-uz.png" alt="Planner -&gt; Movable -&gt; Bicycle. move() ni chaqiradi. Amalni bajaradi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
+
+record Bicycle() implements Movable {
+    public String move() {
+        return &quot;ride&quot;;
+    }
+}
+</code></pre>
+<ol>
+<li><code>move()</code> chaqiruvi <code>Movable</code> orqali ketadi.</li>
+<li><code>Bicycle</code> bu amalni bajarib, <code>ride</code> qaytaradi.</li>
+<li>Uchishni talab qiladigan dastur qismi <code>Flying</code> orqali <code>fly()</code> ni chaqiradi.</li>
+<li>Faqat harakat talab qiladigan qism esa velosiped va samolyotni bir xil yo'l bilan qabul qiladi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Velosiped va dronni harakatga keltiradigan bitta rejalagich yozing. Ikkalasi ham umumiy harakat amali orqali ishlasin. Faqat uchadigan transport uchun alohida amal qo'shing. Velosiped shu amalga majburan bog'lanib qolmasin.</p>
+<h2 id="08-isp">08. Interfeysni mijozga kerakli amallar bo&#x27;yicha ajratish (ISP)</h2><h3>Muammo va yechim</h3>
+<p>Hujjat chop etadigan dasturga faqat chop etish amali kerak. Qurilma interfeysi skanerlashni ham talab qilsa, oddiy printer qo'llamaydigan amalni yozishga majbur bo'ladi. Turli dastur qismlariga turli amallar kerak bo'lsa, interfeyslarni shu ehtiyojga qarab ajrating.</p>
+<p><img src="images/08-isp-uz.png" alt="Client -&gt; Movable, Flying. Harakat uchun. Uchish uchun" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">interface Movable {
+    String move();
+}
+
+interface Flying extends Movable {
+    String fly();
+}
+</code></pre>
+<ol>
+<li>Yo'nalish tuzuvchi qism <code>Movable</code> ni so'raydi va <code>move()</code> ni chaqiradi.</li>
+<li>Parvoz rejalagichi esa <code>Flying</code> ni so'raydi.</li>
+<li>Velosiped faqat harakatni ta'minlaydi.</li>
+<li>Printer misolida ko'p vazifali qurilma chop etish va skanerlash interfeyslarining ikkalasini ham bajarishi mumkin.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Printer, skaner va ikkala ishni bajaradigan qurilmani modellashtiring. Chop etish oynasi printer va ko'p vazifali qurilma bilan ishlasin. Skanerlash oynasi skaner va ko'p vazifali qurilma bilan ishlasin. Har oyna faqat o'ziga kerakli amalni so'rasin.</p>
+<h2 id="09-dip">09. Biznes qoidalarini texnik vositadan ajratish (DIP)</h2><h3>Muammo va yechim</h3>
+<p>Ro'yxatdan o'tish kodi email xizmatiga o'zi ulansa, hatto noto'g'ri ismni sinash uchun ham xizmatni sozlash kerak bo'lib qolishi mumkin. Ro'yxat qoidasi yuboruvchidan qaysi amalni kutishini belgilasin. Haqiqiy va sinovdagi yuboruvchi bir xil kelishuvga amal qilsin.</p>
+<p><img src="images/09-dip-uz.png" alt="Checkout -&gt; ReceiptStore -&gt; Saved list. Kelishuvga tayanadi. Sinovda ro'yxatga yozadi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class Checkout {
+    private final Pricing pricing;
+    private final ReceiptStore store;
+    Checkout(Pricing pricing, ReceiptStore store) {
+        this.pricing = pricing; this.store = store;
+    }
+    int pay(int amount) {
+        if (amount &lt; 0) throw new IllegalArgumentException(&quot;negative amount&quot;);
+        int total = pricing.total(amount);
+        store.save(total);
+        return total;
+    }
+}
+</code></pre>
+<ol>
+<li><code>Checkout</code> tuzilayotganda unga <code>ReceiptStore</code> uzatiladi.</li>
+<li>Ishlaydigan misolda <code>saved::add</code> qiymatni ro'yxatga yozib, saqlash kelishuvini bajaradi.</li>
+<li>Talaba chegirmasi bilan <code>pay(100)</code> chaqirilsa, ro'yxatga 90 tushadi.</li>
+<li>Hamkorni tashqaridan berish dependency injection deyiladi.</li>
+<li>Biznes qoidaning fayl turiga emas, saqlash kelishuviga tayanishi dependency inversion deyiladi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Sinovdagi yuboruvchi murojaatlarni yozib boradigan ro'yxatdan o'tish xizmatini yozing. Yangi, to'g'ri ariza bitta xabar yozsin. Noto'g'ri yoki takroriy ariza xabar yozmasin. Xizmat qoidalariga tegmasdan yuboruvchini konsolga chiqaradigan turga almashtiring.</p>
+<h3>Yechimli masala: saqlashda xato</h3>
+<p>Checkout muvaffaqiyat qaytarishidan oldin chek saqlanishi kerak. Saqlash uchun kichik interface bering. Sinovda uning o'rniga <code>save</code> chaqirilganda xato qaytaradigan <em>fake</em>, ya'ni sinov uchun sodda obyekt qo'ying. Oddiy tarifda 27 birlik to'lang. 27 ni saqlashga bir marta urinish bo'lishi va xato chaqiruvchiga yetishi kerak. Keyin ishlaydigan fake bilan ayni sinovni bajaring: natija 27. Ertaga fayl yoki SQL adapter yozsangiz, shu ikkala sinov uning shartnomasini tekshiradi. Haqiqiy pul o'tkazishda qayta urinishni tanish uchun amal ID'si ham kerak.</p>
+<h2 id="10-singleton">10. Bitta nusxadan foydalanish (Singleton)</h2><h3>Muammo va yechim</h3>
+<p>Dastur ishlayotganida barcha qismlar bir xil sozlamani o'qishi kerak bo'lishi mumkin. Har qism sozlamani o'zi yuklab, keyin o'zgartirsa, biri sinov rejimida, boshqasi boshqa rejimda ishlab qoladi. Avval bitta nusxa qayerda yetarli ekanini belgilang. Bu misolda bitta Java dasturi doirasidagi sozlama ko'rsatilgan.</p>
+<p><img src="images/10-singleton-uz.png" alt="Callers -&gt; Config.INSTANCE -&gt; demo. Bitta nusxani oladi. Rejimni o'qiydi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">enum Config { INSTANCE; public String mode() { return &quot;demo&quot;; } }
+</code></pre>
+<ol>
+<li><code>Config</code> ichida bitta qiymat bor: <code>INSTANCE</code>.</li>
+<li>Ikki joydan <code>Config.INSTANCE</code> ni olsak, ikkalasi bitta obyektga murojaat qiladi.</li>
+<li><code>mode()</code> metodi <code>demo</code> qaytaradi.</li>
+<li>Rejimni o'zgartirish amali yo'q, shuning uchun bir chaqiruvchi boshqasining natijasini o'zgartira olmaydi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Rejimi <code>demo</code> bo'lgan o'zgarmas sozlama yozing. Dasturdagi ikki joydan uni olib, ikkalasi bitta nusxaga murojaat qilishini tekshiring. Sozlamasi boshqa bo'lgan sinovni qanday yozishingizni tushuntiring.</p>
+<h2 id="11-factory-method">11. Obyekt yaratish tanlovini vorisga berish (Factory Method)</h2><h3>Muammo va yechim</h3>
+<p>Matn va jadval eksporti bir xil tartibda ishlashi mumkin, ammo natijada turli hujjat yaratiladi. Formatni tekshirish shartlarini jarayon bo'ylab sochib yuborsak, har yangi format umumiy kodga tegadi. Factory Method umumiy jarayonga bitta yaratish metodini beradi, qaysi hujjat yaratilishini voris klass hal qiladi.</p>
+<p><img src="images/11-factory-method-uz.png" alt="Exporter.export() -&gt; create() -&gt; Document.render(). Vorisdan hujjat so'rash. Hujjatni matnga aylantirish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">interface Document {
+    String render();
+}
+
+static abstract class Exporter {
+    abstract Document create();
+
+    final String export() {
+        Document document = create();
+        return &quot;export:&quot; + document.render();
+    }
+}
+
+static final class TextExporter extends Exporter {
+    Document create() {
+        return () -&gt; &quot;text&quot;;
+    }
+}
+</code></pre>
+<ol>
+<li><code>export()</code> avval <code>create()</code> ni chaqiradi.</li>
+<li>Obyekt <code>TextExporter</code> bo'lsa, shu klassning metodi <code>Document</code> qaytaradi.</li>
+<li>Hujjatning <code>render()</code> metodi <code>text</code> beradi.</li>
+<li>Umumiy metod boshiga <code>export:</code> ni qo'shadi va <code>export:text</code> hosil bo'ladi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Matn va jadval eksportini yozing. Umumiy amal orqali <code>export:text</code> va <code>export:table</code> oling. Uchinchi tur qo'shing, ikkita eski natijani qayta tekshiring va umumiy eksport tartibini saqlang.</p>
+<h2 id="12-adapter">12. Eski interfeysni yangi dasturga moslash (Adapter)</h2><h3>Muammo va yechim</h3>
+<p>Ekranda harorat Celsiusda ko'rsatiladi, eski datchik esa Fahrenheitda o'lchaydi. Datchik qiymatini bevosita chiqarsak, suv muzlaydigan harorat Celsiusda 32 bo'lib ko'rinadi. Oraga bitta moslovchi qo'yamiz. Ekran undan Celsius so'raydi, moslovchi eski datchik bilan gaplashadi.</p>
+<p><img src="images/12-adapter-uz.png" alt="Celsius.read() -&gt; SensorAdapter -&gt; LegacySensor. Mos interfeysni chaqirish. Fahrenheitni o'qish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">record SensorAdapter(LegacySensor sensor) implements Celsius {
+    public double read() { return (sensor.fahrenheit() - 32) * 5 / 9; }
+}
+</code></pre>
+<ol>
+<li>Dastur <code>Celsius</code> orqali <code>read()</code> ni chaqiradi.</li>
+<li><code>SensorAdapter</code> eski qiymatni olib, 32 ni ayiradi va 5/9 ga ko'paytiradi.</li>
+<li>212 kiritilganda 100 chiqadi.</li>
+<li>Haqiqiy datchik xato qaytarsa, moslovchi yangi kelishuvga muvofiq xabar berishi kerak.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Fahrenheit o'qiydigan datchikni Celsiusga moslang. 32 dan 0, 212 dan 100 va -40 dan -40 chiqishini tekshiring. Datchik javob bermasa, aniq xato qaytaring.</p>
+<h2 id="13-facade">13. Bir nechta xizmat uchun bitta kirish amali (Facade)</h2><h3>Muammo va yechim</h3>
+<p>Eksportdan keyin bajarilgan ishni jurnalga yozish kerak. Har chaqiruvchi ikkala amalni o'zi yozsa, ayrim joyda jurnal unutilishi mumkin. Facade odatdagi ketma-ketlikni bitta amalga yig'adi. Eksportchi va jurnal alohida vazifalarini bajarishda davom etadi.</p>
+<p><img src="images/13-facade-uz.png" alt="Caller -&gt; ExportFacade -&gt; Exporter, Audit. Bitta amalni chaqirish. Eksport qilish. Uzunlikni yozish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">record ExportFacade(Exporter exporter, ReceiptStore audit) {
+    String run() { String result = exporter.export(); audit.save(result.length()); return result; }
+}
+</code></pre>
+<ol>
+<li><code>ExportFacade.run()</code> eksport natijasini oladi, uzunligini jurnalga yozadi va natijani qaytaradi.</li>
+<li><code>export:text</code> uzunligi 11.</li>
+<li>Eksport xato bersa, navbatdagi yozuv bajarilmaydi.</li>
+<li>Asl dasturda eksport o'tib, jurnal yozilmay qolgan holat uchun ham qoida kerak.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Transport va mehmonxona band qiladigan, hammasi o'tgach xabar yuboradigan bitta amal yozing. Muvaffaqiyatda uchala ish ham bajarilsin. Transportdan keyin mehmonxona xato bersa, transportni bekor qiling va muvaffaqiyat xabari yuborilmaganini tekshiring.</p>
+<h2 id="14-composite">14. Bitta element va guruh bilan bir xil ishlash (Composite)</h2><h3>Muammo va yechim</h3>
+<p>Faylning hajmi bor. Papkaning hajmi esa ichidagi fayl va papkalar hajmiga bog'liq. Fayl ham, papka ham «hajming qancha?» degan savolga javob bersa, dastur faqat eng yuqoridagi papkadan so'rashi kifoya.</p>
+<p><img src="images/14-composite-uz.png" alt="Folder (30) -&gt; Leaf (10), Folder (20). Bevosita element. Ichki papka" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">record Folder(List&lt;Node&gt; children) implements Node {
+    Folder { children = List.copyOf(children); }
+    public int size() { return children.stream().mapToInt(Node::size).reduce(0, Math::addExact); }
+}
+</code></pre>
+<ol>
+<li><code>Folder</code> yaratilganda bolalar ro'yxatidan nusxa oladi.</li>
+<li><code>size()</code> har bir <code>Node</code> dan hajmini so'raydi.</li>
+<li>Fayl o'z qiymatini beradi, ichki papka esa o'z tarkibiga yana shu savolni beradi.</li>
+<li>10 va 20 bayt qo'shilsa 30 bo'ladi.</li>
+<li>Yig'indi <code>int</code> chegarasiga sig'masa, <code>Math.addExact</code> xato chiqaradi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Bo'sh papka hamda ichki papkada 10 va 20 baytlik fayllari bor daraxt tuzing. Hajmlar 0 va 30 chiqsin. Papkalar tahrirlansa, yuqoridagi papkani o'z avlodiga qo'shishni rad eting. O'zgarmas daraxt tuzsangiz, aylana qanday oldi olinishini yozing.</p>
+<h2 id="15-proxy">15. Obyektga murojaatni vositachi orqali boshqarish (Proxy)</h2><h3>Muammo va yechim</h3>
+<p>Galereyada yuzlab rasm bor, lekin foydalanuvchi bittasini ochishi mumkin. Hammasini boshida yuklasak, vaqt va xotira sarflanadi. Proxy asl obyekt bilan bir xil amalni taklif qiladi va og'ir ishni birinchi murojaatgacha kechiktiradi.</p>
+<p><img src="images/15-proxy-uz.png" alt="Caller -&gt; LazyText -&gt; Plain. value() ni chaqiradi. Birinchi o'qishda yaratiladi" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class LazyText implements Text {
+    private Text real;
+    int loads;
+    public String value() {
+        if (real == null) { real = new Plain(&quot;loaded&quot;); loads++; }
+        return real.value();
+    }
+}
+</code></pre>
+<ol>
+<li><code>LazyText</code> ham <code>Text</code> interfeysiga mos.</li>
+<li>Birinchi <code>value()</code> chaqiruvida <code>real</code> hali bo'sh, shuning uchun <code>Plain</code> yaratiladi va <code>loads</code> bittaga oshadi.</li>
+<li>Ikkinchi safar mavjud obyekt ishlatiladi.</li>
+<li>O'qishdan avval hisob 0, ikki o'qishdan keyin 1.</li>
+<li>Misol ketma-ket murojaatlar uchun yozilgan.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Rasmni birinchi ko'rsatishda yuklaydigan galereya elementi yozing. Yaratilganda hisob 0, ikki namoyishdan keyin 1 bo'lsin. Birinchi yuklash muvaffaqiyatsiz bo'lsa, keyingi namoyishda qayta urinish bo'ladimi, yozing va tekshiring.</p>
+<h2 id="16-decorator">16. Obyektni o&#x27;rab, amalini kengaytirish (Decorator)</h2><h3>Muammo va yechim</h3>
+<p>Xabar qalin, qiya yoki ikkalasi birga bo'lishi mumkin. Har bir kombinatsiyaga alohida klass yozsak, formatlar ko'payishi bilan klasslar ham ko'payadi. Decorator mavjud obyektni o'raydi va uning natijasiga bitta qo'shimcha ish bajaradi.</p>
+<p><img src="images/16-decorator-uz.png" alt="Plain -&gt; Bold -&gt; Wrapped text. Ichki matnni o'qish. Teglarni qo'shish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">record Bold(Text inner) implements Text {
+    public String value() { return &quot;&lt;b&gt;&quot; + inner.value() + &quot;&lt;/b&gt;&quot;; }
+}
+</code></pre>
+<ol>
+<li><code>Plain(&quot;hi&quot;)</code> <code>hi</code> ni qaytaradi.</li>
+<li><code>Bold</code> ichidagi <code>Text</code> ning <code>value()</code> metodini chaqiradi.</li>
+<li>Chiqqan matnni <code>&lt;b&gt;</code> va <code>&lt;/b&gt;</code> bilan o'raydi.</li>
+<li><code>Bold</code> ham <code>Text</code> bo'lgani uchun uni keyin qiya yozuvga o'zgartiradigan obyekt bilan o'rash mumkin.</li>
+<li>O'rash tartibi tashqi tegni belgilaydi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Oddiy, qalin va qiya matn amallarini yozing. <code>hi</code> uchun asl matnni, <code>&lt;b&gt;hi&lt;/b&gt;</code> va <code>&lt;i&gt;&lt;b&gt;hi&lt;/b&gt;&lt;/i&gt;</code> natijalarini tekshiring. O'rash tartibini almashtirib, teglar o'rni qanday o'zgarishini ko'rsating.</p>
+<h2 id="17-template-method">17. Umumiy ish tartibini asosiy klassda saqlash (Template Method)</h2><h3>Muammo va yechim</h3>
+<p>Importda fayl turi o'zgarsa ham, avval o'qish, keyin tekshirish, so'ng saqlash zarur. Har formatga butun jarayonni ko'chirsak, birida tekshirmasdan saqlab yuborish mumkin. Template Method umumiy tartibni bitta joyda yozadi va o'zgaradigan qadamlarni vorisga topshiradi.</p>
+<p><img src="images/17-template-method-uz.png" alt="export() -&gt; create() -&gt; render(). Hujjatni tanlash. Matn olish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static abstract class Exporter {
+    abstract Document create();
+    final String export() { return &quot;export:&quot; + create().render(); }
+}
+</code></pre>
+<ol>
+<li>Misolda eksport ko'rsatilgan.</li>
+<li><code>final export()</code> tartibni belgilaydi.</li>
+<li>Avval vorisning <code>create()</code> metodidan hujjat olinadi.</li>
+<li>Keyin hujjat matnga aylantiriladi va natija yig'iladi.</li>
+<li>Bu mavzuda qadamlarning tartibiga e'tibor bering.</li>
+<li>Hujjat yaratishning o'zi Factory Method bo'limida tushuntiriladi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>CSV va qatorli matn importini yozing. Tartib o'qish, tekshirish va saqlash bo'lsin. To'g'ri faylda uchala qadamni qayd qiling. Xato faylda faqat o'qish va tekshirish bajarilsin, ma'lumot saqlanmasin.</p>
+<h2 id="18-chain">18. So&#x27;rovni navbatdagi mutaxassisga uzatish (Chain of Responsibility)</h2><h3>Muammo va yechim</h3>
+<p>Yordam so'rovi oddiy bo'lsa, operator hal qiladi. Murakkab bo'lsa, mutaxassisga o'tadi. So'rov yuboruvchi kimga borishini oldindan bilishi shart emas. Har bo'g'in o'ziga mosligini tekshiradi, mos kelmasa keyingisiga uzatadi.</p>
+<p><img src="images/18-chain-uz.png" alt="Level 2 -&gt; Handler 1 -&gt; Handler 3. Birinchi urinish. Keyingisiga uzatish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">record Handler(int limit, Handler next) {
+    String handle(int level) {
+        if (level &lt;= limit) return &quot;handled:&quot; + limit;
+        return next == null ? &quot;unhandled&quot; : next.handle(level);
+    }
+}
+</code></pre>
+<ol>
+<li><code>Handler.handle</code> so'rov darajasini o'z chegarasi bilan solishtiradi.</li>
+<li>2 darajali so'rov 1 chegarasidan katta, shuning uchun keyingi bo'g'inga o'tadi.</li>
+<li>Chegarasi 3 bo'lgan bo'g'in uni olib, <code>handled:3</code> qaytaradi.</li>
+<li>Mos bo'g'in topilmasa, <code>unhandled</code> chiqadi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Chegaralari 1, 3 va 5 bo'lgan zanjir tuzing. Darajasi 1, 2 va 6 bo'lgan so'rovlarni yuboring. Birinchisini birinchi bo'g'in, ikkinchisini ikkinchi bo'g'in qabul qilsin. Uchinchi so'rovga aniq rad javobi chiqsin.</p>
+<h2 id="19-state">19. Holatga qarab amal bajarish (State)</h2><h3>Muammo va yechim</h3>
+<p>Yangi buyurtmani to'lash mumkin. To'langan buyurtmaga yana to'lov qilsak, mijozdan ikki marta pul yechilishi mumkin. Har holatda qaysi amal bajarilishi va undan keyin qaysi holat kelishini yozib chiqing. Bir nechta oddiy qoida bo'lsa <code>enum</code> yetadi. Qoidalar ko'paysa, har holatning ishini alohida obyektga berish mumkin.</p>
+<p><img src="images/19-state-uz.png" alt="NEW -&gt; PAID. pay()" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">enum OrderState {
+    NEW, PAID, SHIPPED;
+    OrderState pay() {
+        if (this != NEW) throw new IllegalStateException();
+        return PAID;
+    }
+}
+</code></pre>
+<ol>
+<li><code>OrderState.NEW.pay()</code> ni chaqiring.</li>
+<li>Metod <code>NEW</code> ni qabul qilib, <code>PAID</code> qaytaradi.</li>
+<li>Qaytgan qiymatni joriy holat sifatida saqlash kerak.</li>
+<li>Endi <code>PAID</code> da <code>pay()</code> chaqirilsa, holat o'zgarmasdan xato chiqadi.</li>
+<li>Misol holat almashishini ko'rsatadi, amalda pul yechmaydi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Yangi, to'langan, jo'natilgan va bekor qilingan holatlarni yozing. Yangi buyurtma to'lansin va jo'natilsin. Ikkinchi to'lov yangi yozuv yaratmasin. Jo'natilgandan keyingi bekor qilish rad etilsin va holat jo'natilganicha qolsin.</p>
+<h3>Yechimli masala: Pay tugmasi ikki marta bosildi</h3>
+<p>27-buyurtma NEW holatida to'lanadi yoki bekor qilinadi. PAID holatida uni jo'natish mumkin. Mashqda SHIPPED va CANCELLED yakuniy holatlar. Avval ruxsat etilgan o'tishlarni chizing. Keyin taqiqlangan amal kelganda chaqiruvchi nima ko'rishini belgilang.</p>
+<p><img src="images/excalidraw/order-state.png" alt="27-buyurtma uchun ruxsat etilgan o'tishlar" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Amallar</th>
+<th>Kutiladigan natija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pay, pay</td>
+<td>Birinchisida holat PAID bo'ladi. Ikkinchisida yangi to'lov yozilmaydi.</td>
+</tr>
+<tr>
+<td>pay, ship, cancel</td>
+<td>Holat SHIPPED bo'lib qoladi. Bekor qilish rad etiladi.</td>
+</tr>
+<tr>
+<td>cancel, pay</td>
+<td>Holat CANCELLED bo'lib qoladi. Pul yechishga urinish bo'lmaydi.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chizma tashqaridan ko'rinadigan qoidani belgilaydi. Amallar oddiy bo'lsa, enum va o'tishlar jadvali yetadi. Har bir holatga boshqa xizmatlar yoki katta hajmdagi mantiq kerak bo'la boshlasa, ularni alohida class'larga ajrating. Yuqoridagi uchta sinov o'tishda davom etishi kerak. Haqiqiy to'lov xizmatiga ulanganda, takroriy urinishni tanish uchun to'lov kalitini ham saqlang.</p>
+<p><a download href="images/excalidraw/order-state.excalidraw">Excalidraw fayli</a> · Kitob: <em>Design Patterns</em>, 50-51-betlar.</p>
+<h2 id="20-command">20. Amalni saqlash va orqaga qaytarish (Command)</h2><h3>Muammo va yechim</h3>
+<p>Matn muharririda foydalanuvchi oxirgi amalni bekor qilishi kerak. Matnga so'z qo'shib, eski holatni unutib yuborsak, keyin aynan nimani olib tashlash kerakligini bilmaymiz. Command amali va uni qaytarish uchun kerak bo'lgan ma'lumotni bitta obyektga joylaydi.</p>
+<p><img src="images/20-command-uz.png" alt="Before: hi -&gt; After: hi! -&gt; Restored: hi. Bajarish. Bekor qilish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class Append {
+    final StringBuilder target; final String text;
+    String before; boolean executed;
+    Append(StringBuilder target, String text) { this.target = target; this.text = text; }
+    void execute() {
+        if (executed) throw new IllegalStateException();
+        before = target.toString(); target.append(text); executed = true;
+    }
+    void undo() {
+        if (!executed || !target.toString().equals(before + text))
+            throw new IllegalStateException(&quot;undo requires reverse order&quot;);
+        target.setLength(0); target.append(before); executed = false;
+    }
+}
+</code></pre>
+<ol>
+<li><code>Append</code> matn va qo'shiladigan belgilarni qabul qiladi.</li>
+<li><code>execute()</code> eski matnni eslab qoladi va belgilarni qo'shadi.</li>
+<li><code>undo()</code> joriy matn aynan shu amal chiqargan natijaga tengligini tekshiradi.</li>
+<li>Mos bo'lsa, eski nusxani qaytaradi.</li>
+<li>Bir nechta amal bo'lsa, tarixda eng oxirgisini avval qaytaring.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p><code>hi</code> dan boshlang. Avval <code>!</code>, keyin <code>?</code> qo'shing va <code>hi!?</code> oling. Ikki marta bekor qilib, avval <code>hi!</code>, keyin <code>hi</code> ga qayting. Uchinchi urinishda matn o'zgarmasin va tarix bo'shligi aytilsin.</p>
+<h2 id="21-observer">21. O&#x27;zgarish haqida obunachilarga xabar berish (Observer)</h2><h3>Muammo va yechim</h3>
+<p>Harorat o'zgarganda ekran ham, jurnal ham yangilanishi kerak. Datchik ichiga ularning nomini yozib qo'ysak, yangi qabul qiluvchi uchun datchik kodini ham tahrirlaymiz. Qabul qiluvchilar oldindan obuna bo'lsin. Datchik bilan ishlaydigan nashr qiluvchi qism xabarni obunadagi ro'yxatga tarqatadi.</p>
+<p><img src="images/21-observer-uz.png" alt="News -&gt; Display, Log. Xabar tarqatish. Xabar tarqatish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class News {
+    final List&lt;Consumer&lt;String&gt;&gt; listeners = new ArrayList&lt;&gt;();
+    void subscribe(Consumer&lt;String&gt; listener) { listeners.add(listener); }
+    void unsubscribe(Consumer&lt;String&gt; listener) { listeners.remove(listener); }
+    void publish(String text) {
+        for (var listener : List.copyOf(listeners)) listener.accept(text);
+    }
+}
+</code></pre>
+<ol>
+<li><code>subscribe</code> obunachini ro'yxatga qo'shadi.</li>
+<li><code>publish(&quot;a&quot;)</code> ro'yxatdan nusxa olib, barcha obunachilarni chaqiradi.</li>
+<li><code>unsubscribe</code> dan keyin o'sha obunachi keyingi nusxada bo'lmaydi va <code>b</code> ni olmaydi.</li>
+<li>Bu misolda obunachi xato bersa, xato chaqiruvchiga boradi va tarqatish to'xtaydi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Ekran va jurnalni obuna qiling. 20 yuboring, ikkalasi ham olsin. Ekran obunasini bekor qilib, 21 yuboring. Ekranda 20 qolsin, jurnal esa ikkala qiymatni yozsin. Obunachi xato qaytarganda nima qilish kerakligini yozing.</p>
+<h3>Ikkinchi chizmani o'qish</h3>
+<p><img src="images/commons/Observer.svg" alt="Observer pattern rollari ko'rsatilgan UML chizmasi" /></p>
+<p>Chizmada o'zgarishni e'lon qiluvchi <em>subject</em>ni toping. Tinglovchi qayerda ro'yxatga olinadi? Xabar qaysi chaqiruv orqali unga yetadi? Java misolida xabar ketayotgan paytda tinglovchi obunadan chiqishi mumkin. Ro'yxatning nusxasi shu gal kim xabar olishini belgilab turadi. Keyingi xabarda yangilangan ro'yxat ishlaydi. Process qayta ishga tushsa, xabarni qayta yetkazish uchun alohida saqlash mexanizmi kerak.</p>
+<p>Rasm: WikiSolved, public domain. <a href="https://commons.wikimedia.org/wiki/File:Observer.svg">Wikimedia Commons'dagi asl rasm</a> · Kitob: <em>Design Patterns</em>, 59-62-betlar.</p>
+<h2 id="22-strategy">22. Algoritm tanlash va umumiy ma&#x27;lumotni bo&#x27;lishish (Strategy va Flyweight)</h2><h3>Muammo va yechim</h3>
+<p>Ikki holatni tasavvur qiling. Buyurtmada chegirma qoidasi mijozga qarab almashadi. Xaritada esa mingta belgi bir xil ikonka ishlatishi mumkin. Strategy kerakli hisoblash usulini tanlashga yordam beradi. Flyweight takrorlanadigan o'zgarmas ma'lumotni bo'lishadi, har belgining koordinatasi esa alohida turadi.</p>
+<p><img src="images/22-strategy-uz.png" alt="Markers -&gt; Icons -&gt; Shared pin. Tur bo'yicha so'rash. Bitta ikonkani ishlatish" /></p>
+<h3>Java misoli</h3>
+<p>Koddan asosiy parcha quyida keltirilgan. Umumiy misolni repository ildizidan <code>java examples/DesignExamples.java</code> bilan ishga tushiring.</p>
+<pre><code class="language-java">static final class Icons {
+    final Map&lt;String, Icon&gt; cache = new HashMap&lt;&gt;();
+    Icon get(String kind) { return cache.computeIfAbsent(kind, Icon::new); }
+}
+
+static int studentTotal() {
+    Pricing student = amount -&gt; amount - amount / 10;
+    return new Checkout(student, total -&gt; {}).pay(100);
+}
+</code></pre>
+<ol>
+<li>Strategy misolida <code>Checkout</code> unga berilgan <code>Pricing</code> ni chaqiradi.</li>
+<li>Boshqa funksiya bersangiz, summa boshqa qoida bilan chiqadi.</li>
+<li>Flyweight misolida <code>Icons.get(&quot;pin&quot;)</code> xaritadan qiymat qidiradi.</li>
+<li><code>computeIfAbsent</code> birinchi safar ikonka yaratadi, ikkinchisida shu obyektni beradi.</li>
+<li>Koordinatani ikonka ichida saqlamang.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>100 birliklik buyurtmaga oddiy va talaba narxini qo'llab, 100 va 90 oling. Xaritada koordinatasi turlicha ikkita <code>pin</code> belgi yarating. Ular bitta ikonkaga murojaat qilsin. Birini ko'chirganda ikkinchisi o'rnida qolsin.</p>
+<h2 id="23-mvc">23. Ma&#x27;lumot, ko&#x27;rinish va boshqaruvni ajratish (MVC)</h2><h3>Muammo va yechim</h3>
+<p>Vazifalar ro'yxatini veb-sahifada ham, terminalda ham ko'rsatish mumkin. Vazifa nomini tekshirish qoidasi oynaning ichida bo'lsa, boshqa oyna shu qoidani qayta yozadi. Qoidalarni modelga, chiqarishni ko'rinishga, foydalanuvchi amalini qabul qilishni boshqaruvchiga bering.</p>
+<p><img src="images/23-mvc-uz.png" alt="User -&gt; Controller -&gt; View. Kursni ochish. Kursni ko'rinishga uzatish" /></p>
+<h3>Java misoli</h3>
+<p>Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.</p>
+<pre><code class="language-java">record Course(String title) {}
+interface CourseView { void show(Course course); }
+record CourseController(CourseView view) {
+    void open(Course course) { view.show(course); }
+}
+</code></pre>
+<ol>
+<li>Eskizda <code>Course</code> kurs nomini saqlaydi.</li>
+<li>Boshqaruvchining <code>open(course)</code> metodi kursni ko'rsatish so'rovini qabul qilib, <code>view.show(course)</code> ni chaqiradi.</li>
+<li>Ko'rinish obyektini almashtirsak, chiqarish shakli o'zgaradi.</li>
+<li>Kengroq misolda nomni tekshirish va boshqa qoidalarni model bajaradi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Vazifa qo'shadigan va bajarilganini belgilaydigan model yozing. Faqat bo'sh joydan iborat nom rad etilsin. Oynani ochmasdan qo'shish va bajarishni sinang. Keyin bitta bajarilgan vazifani konsolda va boshqa matn ko'rinishida chiqaring.</p>
+<h3>Bitta tugma bosilganda</h3>
+<p><img src="images/commons/ModelViewControllerDiagram.svg" alt="Model, view va controller o'rtasidagi aloqalar" /></p>
+<p>Talaba Enroll tugmasini bosdi. <em>Controller</em> kelgan so'rovdan kurs ID'sini oladi va yozilish amalini chaqiradi. <em>Model</em> joy qolganini tekshiradi. <em>View</em> javobni ekranda ko'rsatadi. Joy qolmaganda ham ekranga tushunarli javob chiqishi kerak. Brauzer o'rniga terminaldan 27-kursga yozilib ko'ring. Ikkala interfeys ham bir xil qarorni olishi kerak.</p>
+<p>Rasm: Gfbares, SVG nusxasi Stannered, public domain. <a href="https://commons.wikimedia.org/wiki/File:ModelViewControllerDiagram.svg">Wikimedia Commons'dagi asl rasm</a></p>
+<h2 id="24-views">24. Tizimga to&#x27;rt tomondan qarash va ularni ssenariyda bog&#x27;lash (4+1 views)</h2><h3>Muammo va yechim</h3>
+<p>Dasturchi kursga yozilish qoidasi qaysi modulda ekanini bilishi kerak. Tizimni ishga tushiradigan mutaxassis qaysi serverda ishlashini so'raydi. Ikki talaba bir paytning o'zida yozilsa, ularning so'rovlari qanday bajarilishi ham alohida savol. 4+1 usuli tuzilish, ishlash jarayoni, kod tuzilishi va joylashtirishni alohida ko'rsatadi. Ssenariy shu to'rttasini birga ishlatib ko'radi.</p>
+<p><img src="images/24-views-uz.png" alt="Enrollment -&gt; Logical, Process, Development, Physical. Domen. Jarayon. Kod. Joylashtirish" /></p>
+<h3>Java misoli</h3>
+<p>Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.</p>
+<pre><code class="language-java">interface EnrollmentPort { void enroll(String student, String course); }
+</code></pre>
+<ol>
+<li><code>EnrollmentPort.enroll</code> yozilish amalining kirish nuqtasini ko'rsatadi.</li>
+<li>Mantiqiy ko'rinishda u talaba va kursni qabul qiladi.</li>
+<li>Kod tuzilishida amalga oshirilishi yozilish modulida turishi mumkin.</li>
+<li>Ishlash vaqtida ikki so'rov unga bir paytda kelishi mumkin.</li>
+<li>Joylashtirish chizmasida API dasturi va baza qaysi serverlarda ishlashi ko'rsatiladi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Kursga yozilish uchun to'rtta ko'rinish chizing. Bitta muvaffaqiyatli so'rovni va oxirgi joy uchun ikki so'rovni ko'rinishlar bo'ylab kuzating. Mas'ul modul, parallel jarayon yoki oqimlar va serverlarni nomlang. Joy chegarasi qayerda tekshirilishini yozing.</p>
+<h2 id="25-styles">25. Muammoga mos arxitektura uslubini tanlash (Architectural styles)</h2><h3>Muammo va yechim</h3>
+<p>Import dasturi qatorni o'qiydi, bo'sh joylarni tozalaydi, maydonlarni tekshiradi va to'g'ri qatorni saqlaydi. Oqim va filtrlar uslubida har qadam oldingi qadam natijasini oladi. Qatlamli uslubda esa kirish, biznes qoidasi va saqlash alohida vazifa sifatida ajratiladi. Qatlam kod tuzilishiga, tier esa joylashtirishga tegishli.
+Boshqa uslublar ishni boshqacha tashkil qiladi. Umumiy omborga tayangan uslubda qismlar bitta saqlash joyidan foydalanadi. Hodisaga tayangan uslubda <code>EnrollmentAccepted</code> kabi xabarni qiziqqan qismlar oladi. Interpretator kirish tilida yozilgan qoidani bajaradi. Teskari aloqa usulida tizim o'lchangan qiymatni maqsad bilan solishtirib, chiqishini sozlaydi.</p>
+<p><img src="images/25-styles-uz.png" alt="Raw row -&gt; Clean -&gt; Validate -&gt; Save. O'qish. Tozalash. To'g'ri qatorni qabul qilish" /></p>
+<h3>Java misoli</h3>
+<p>Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.</p>
+<pre><code class="language-java">interface Filter { String apply(String input); }
+</code></pre>
+<ol>
+<li><code>Filter.apply</code> bitta satr olib, o'zgartirilgan satrni qaytaradi.</li>
+<li>Masalan, tozalovchi filtr <code> Ada </code> ni <code>Ada</code> ga aylantiradi.</li>
+<li>Keyingi tekshiruvchi filtr shu natijani oladi.</li>
+<li>Interfeys bitta qadamning shaklini ko'rsatadi.</li>
+<li>Rad etilgan qator yoki yozishdagi xato uchun butun oqim darajasida qoida yozish kerak.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p><code> Ada </code>, bo'sh qator va <code>Ali</code> ni import qiladigan qatlamli hamda filtrli yechim eskizini tuzing. Bittasini yozib, ikki qator saqlanganini va bitta qator rad etilganini tekshiring. Saqlashda xato bo'lsa, qayta urinish qanday ishlashini ayting. Yangi tekshiruv qoidasini ikkala usulda qayerga qo'shishingizni taqqoslang.</p>
+<h2 id="26-quality">26. Tizim sifatini o&#x27;lchash va qarorlarni solishtirish (ATAM)</h2><h3>Muammo va yechim</h3>
+<p>«Dastur tez bo'lsin» degan talabni tekshirib bo'lmaydi. Qanday hodisa yuz berishi, qanday sharoitda, tizimning qaysi qismi javob berishi va natija qanday o'lchanishini yozing. ATAM usuli shunday ssenariylar yordamida arxitektura tanlovining foydasi va xavfini ko'rib chiqadi. Masalan, kesh tezlikni oshirishi mumkin, ammo eski ma'lumot qaytishi xavfi bor.</p>
+<p><img src="images/26-quality-uz.png" alt="100 users -&gt; Booking API -&gt; p95 &lt;= 200 ms. Parallel so'rovlar. Maqsad" /></p>
+<h3>Java misoli</h3>
+<p>Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.</p>
+<pre><code class="language-java">record LatencyScenario(int concurrentUsers, int p95Millis) {}
+</code></pre>
+<ol>
+<li><code>LatencyScenario(100, 200)</code> bir paytda 100 foydalanuvchi ishlaganda p95 ko'pi bilan 200 millisoniya bo'lishini ifodalaydi. p95 taxminan 95 foiz so'rov ulguradigan vaqt chegarasi.</li>
+<li>Yozuv faqat maqsadni saqlaydi.</li>
+<li>Uni tekshirish uchun yuklama berib, javob vaqtlarini o'lchash kerak.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Bo'sh joylarni bazadan o'qish va keshdan o'qish usullarini solishtiring. Yuklama sonini, p95 chegarasini va keshdagi ma'lumot qancha vaqt eskirishi mumkinligini belgilang. Baza ishlamay qoladigan ssenariy qo'shing. Ikkala usulda nimadan muammo chiqishi va qanday o'lchashingizni yozing.</p>
+<h3>Yechimli masala: joy band qilindi, xat xizmati esa ishlamayapti</h3>
+<p>27-kursda bitta joy qoldi. Ikki talaba bir vaqtda ariza yubordi. Shu payt xat yuborish xizmati o'n daqiqaga uzildi. Endi ikkita savol bor: nechta talaba qabul qilinadi va xat qachon yetib borishi kerak? Jadvaldagi sonlar mashq uchun tanlangan maqsadlar.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sifat ssenariysining qismi</th>
+<th>Kursga yozilish misoli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manba va turtki</td>
+<td>Ikki talaba ariza beradi. Xat xizmati javob bermay qoladi.</td>
+</tr>
+<tr>
+<td>Muhit va tekshiriladigan qism</td>
+<td>Qabul ochiq. Yozilish xizmati va uning bazasi ishlayapti.</td>
+</tr>
+<tr>
+<td>Javob va o'lchov</td>
+<td>Bitta joy tasdiqlanadi. Navbatda 27 xat bo'lsa va yangisi kelmasa, xizmat qaytgach hammasi 60 soniyada yuboriladi.</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="images/excalidraw/enrollment-outbox.png" alt="Bitta transaction joy va outbox yozuvini saqlaydi. Xat keyin yuboriladi." /></p>
+<p><strong>Qaror.</strong> Joy va yuboriladigan hodisa bitta database transaction ichida saqlanadi. Yuborishni kutayotgan yozuvlar jadvali <em>outbox</em> deyiladi. Alohida worker xatni event ID bilan yuboradi. Xat ketib, yuborilgani bazaga yozilmay qolsa, qayta urinish mumkin. Bitta xat kafolati uchun qabul qiluvchi xizmat ham shu ID'ni tanib, takrorni o'tkazib yuborishi kerak. Band qilish vaqti va navbatdagi eng eski xat yoshini alohida o'lchang.</p>
+<p><strong>Chegarani sinang.</strong> Ikki parallel arizadan bittasi joy oladi. G'olib qayta so'rasa, yana joy sarflanmaydi. Bekor qilish bitta joy bo'shatadi. Java mashqi buni bitta process ichida tekshiradi. Xizmat bir nechta nusxada ishlasa, bazada joyni atomar band qilish va bir talabaning faol arizasi takrorlanishini to'sish ham kerak.</p>
+<p><a href="https://github.com/akarshiev/software-design-notes/blob/main/examples/EnrollmentLab.java">Java mashqi</a> · <a download href="images/excalidraw/enrollment-outbox.excalidraw">Excalidraw fayli</a> · Kitob: <em>Software Architecture</em>, 62-71-betlar (sifat ssenariylari va ATAM).</p>
+<h2 id="27-product-lines">27. Bir oiladagi mahsulotlar va arxitektura qarorlari (Product lines va ADR)</h2><h3>Muammo va yechim</h3>
+<p>Maktab va universitetda kursga yozilish bir xil bo'lishi mumkin, lekin semestr va stipendiya faqat universitetga kerak. Dasturdan ikki nusxa olib rivojlantirsak, bitta xatoni ikki joyda tuzatishga to'g'ri keladi. Mahsulot oilasida umumiy qism va variantga xos imkoniyatlar ajratiladi. ADR esa qaror nima uchun tanlanganini, boshqa variantlarni va oqibatini yozib qoldiradi.</p>
+<p><img src="images/27-product-lines-uz.png" alt="Shared enrollment -&gt; School, University. Umumiy imkoniyatlar. Semestr qo'shiladi" /></p>
+<h3>Java misoli</h3>
+<p>Bu Java eskizi quyidagi fikrni kod shaklida ko'rsatadi. Chizma va mashq uni tizim darajasida davom ettiradi.</p>
+<pre><code class="language-java">record Features(boolean scholarships, boolean semesters) {}
+</code></pre>
+<ol>
+<li><code>Features</code> stipendiya va semestr yoqilganini saqlaydi.</li>
+<li><code>new Features(false, false)</code> maktabni, <code>new Features(true, true)</code> universitetni ifodalashi mumkin.</li>
+<li>Stipendiya uchun semestr shart bo'lsa, konfiguratsiyani qabul qilish paytida shu shartni tekshiring.</li>
+<li>Bu qisqa yozuv hozircha faqat ikkita belgini saqlaydi.</li>
+</ol>
+<h3>Mustaqil mashq</h3>
+<p>Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshiring yoki chizmada ko'rsating.</p>
+<p>Maktab va universitet uchun ikki umumiy va ikki farqli imkoniyatni jadvalga yozing. Ikkala to'g'ri variant qabul qilinsin. Semestrsiz stipendiya varianti rad etilsin. Umumiy dastur va ikkita alohida dastur tanlovini bitta ADRda taqqoslang.</p>
+<h3>Yechimli masala: ikki nashr, bitta yozilish qoidasi</h3>
+<p>Universitetda oddiy va grantli kurslar bor. Ikkalasida ham joy chegarasi bir xil. Narx qoidasi va chek oxiridagi yozuv farq qiladi. Sozlamada tarif va chek matnini tanlang. Joyni tekshiradigan kod umumiy yozilish modulida tursin. <em>Architecture decision record</em> (ADR) - jamoa nima sababdan qaror qabul qilganini yozadigan qisqa hujjat. Unda muammo, tanlangan yo'l, ko'rilgan variantlar va oqibatlarini ko'rsating.</p>
+<p><strong>Tekshiruv.</strong> 27 birliklik kurs oddiy tarifda 27, to'liq grantda 0 turadi. Band joyga ikkinchi talabani olish ikkala nashrda ham rad etilsin. Noma'lum tarif bilan dastur ishga tushishda xato bersin. Keyin kutish ro'yxati kerak bo'lsa, yangi sozlama qo'shishdan avval yozilish modulining shartnomasini qayta ko'ring.</p>
+<p>Kitob: <em>Software Architecture</em>, 73-77-betlar (product lines va reference architecture).</p>
+<h2 id="code-smells">Kod tuzilishini yaxshilash mashqlari</h2><p>Koddagi muammo belgisi har safar qayta yozish kerakligini bildirmaydi. Quyidagi mashqlarda avval natijani yozib oling, keyin ichki tuzilishni yaxshilang va natija saqlanganini tekshiring. Tilni o'zingiz tanlang. Har mashqda muammo belgisi va o'zgargan joyni ikki jumlada tushuntiring.</p>
+<h3>1. Takrorlangan kod</h3>
+<p>Ikki yetkazish usuli bir xil sug'urta haqini hisoblaydi. Hisobni bitta joyga yig'ing. Narx o'zgarsa, ikkala usul ham yangi narxni qo'llasin.</p>
+<h3>2. Haddan tashqari uzun metod</h3>
+<p>Bitta metod buyurtmani tekshiradi, summani hisoblaydi va chiqaradi. Qadamlarni ajrating. Buyurtma xato bo'lsa, natija chiqarilmasin.</p>
+<h3>3. Vazifasi ko'p klass</h3>
+<p>Hisob klassi parolni o'zgartiradi, profilni chiqaradi va xabar yuboradi. Xabar yuborishni ajrating. Profil chiqishi avvalgidek qolsin.</p>
+<h3>4. Bitta modulning turli sabablar bilan o'zgarishi</h3>
+<p>Bitta hisobot moduli soliq va fayl ko'rinishi uchun qayta-qayta o'zgaradi. Ularni ajrating. Ustunlar o'rnini almashtirganda soliq o'zgarmasin.</p>
+<h3>5. Bitta sabab bilan ko'p joyni tahrirlash</h3>
+<p>Valyuta belgisi ro'yxat, chek va emailda alohida yozilgan. Uchalasiga bitta formatlash amali bering. Belgini faqat bir joydan o'zgartiring.</p>
+<h3>6. Uzun parametrlar ro'yxati</h3>
+<p>Ko'cha, shahar, viloyat, indeks va davlat alohida uzatiladi. Ularni manzil sifatida birlashtiring. Chiqarilgan manzil avvalgi natijaga teng bo'lsin.</p>
+<h3>7. Boshqa obyekt ma'lumotiga ortiqcha tayanish</h3>
+<p>Hisob-faktura obunaning boshlanish va tugash sanalarini olib, amal qilishini tekshiradi. Shu qoidani obunaga ko'chiring. Ikki chegara sanasini sinang.</p>
+<h3>8. Faqat ma'lumot saqlaydigan klass</h3>
+<p>Har qanday kod hamyon qoldig'ini yozishi mumkin. Pul qo'shish va olish qoidalarini hamyonga bering. Yetarli mablag' bo'lmasa, chiqimni rad eting.</p>
+<h3>9. Doim birga yuradigan qiymatlar</h3>
+<p>Bir nechta amal kenglik va uzunlikni birga oladi. Koordinata turini yarating va mavjud nuqta xaritada o'sha joyda qolishini tekshiring.</p>
+<h3>10. Domen tushunchasini oddiy tur bilan ifodalash</h3>
+<p>Pul bitta butun son sifatida saqlansa, har xil valyutani qo'shib yuborish mumkin. Miqdor va valyutani birga saqlang, turli valyutalarni qo'shishni rad eting.</p>
+<h3>11. Tur bo'yicha takroriy tanlov</h3>
+<p>Narx va mijoz yorlig'i bir xil tur tanlash shartlarini takrorlaydi. Har toifa qoidasini bir joyga yig'ing va yangi toifani bitta joydan ulang.</p>
+<h3>12. Hozir kerak bo'lmagan kengaytma</h3>
+<p>Bitta formatli eksportda ishlatilmaydigan uchta kengaytma nuqtasi bor. Kim ishlatishini tekshiring, keyin ularni olib tashlang. Eksport natijasini baytma-bayt solishtiring.</p>
+<h2 id="capstone">Yakuniy loyiha. Kursga yozilish</h2><p>O'quv markazida har bir kursning o'rinlar soni cheklangan. Talaba kurs tanlashi, yozilishi va keyin yozuvni bekor qilishi mumkin. Istalgan dasturlash tilida shu jarayonni ishlaydigan dasturga aylantiring. Avval ikki o'rinli bitta kurs bilan boshlang.</p>
+<h3>Dastur qanday ishlashi kerak</h3>
+<ol>
+<li>Ali kursga yozilsa, bitta joy qoladi. U yana yozilishga urinsa, yangi yozuv yaratilmaydi va joy soni o'zgarmaydi.</li>
+<li>Oxirgi joyga Dilorom va Madina bir vaqtda so'rov yuborsa, faqat bittasi qabul qilinadi. Saqlashdagi qaysi qoida ikkala so'rovning ham o'tib ketishiga yo'l qo'ymasligini tushuntiring.</li>
+<li>Qabul qilingan talaba yozuvni bekor qilsa, joy bo'shaydi. Bekor qilishni qaytarish yoki qayta yozilish mumkinmi, qoidani yozing va sinang.</li>
+<li>Xabar yuborish xato bersa ham, muvaffaqiyatli yozilish saqlanadi. Qachon qayta urinish va bir xabar ikki marta ketishining oldini olish tartibini belgilang.</li>
+<li>Oddiy va stipendiyali narx belgilang. Pulingizni eng kichik birlikda butun son sifatida saqlang. Ikkala narx va bekor qilishda qaytariladigan pulni misolda tekshiring.</li>
+</ol>
+<h3>Topshiriladigan ish</h3>
+<ul>
+<li>Kod, ishga tushirish yo'riqnomasi va yuqoridagi holatlarning testlari.</li>
+<li>Obyektlarning vazifalari yozilgan CRC kartochkalari, klass chizmasi, yozilish ketma-ketligi va 4+1 ko'rinishlarining eskizi.</li>
+<li>Ikkita arxitektura qarori yozuvi (ADR) va uchta o'lchanadigan sifat ssenariysi. Masalan, bir paytda 100 ta so'rov kelganda javob vaqti qanday o'lchanishini yozing.</li>
+<li>Ikki dizayn andozasini qaysi muammoni hal qilishiga qarab asoslang. Bitta andozani nega ishlatmaganingizni tushuntiring.</li>
+<li>Kodni qayta ko'rib chiqib, o'nta topilmani xavf darajasi bo'yicha tartiblang.</li>
+</ul>
+<h2 id="sources">Manbalar va qamrov</h2><ul>
+<li>University of Alberta, Object-Oriented Design Course Notes (2017), Modules 1-3: OOD, CRC, Java/UML, coupling, cohesion va model checking.</li>
+<li>University of Alberta, Design Patterns Course Notes (2018), Modules 1-3: creational, structural, behavioural patternlar, MVC va design principles.</li>
+<li>University of Alberta, Software Architecture Course Notes (2017), Modules 1-3: 4+1, uslublar, sifat, ATAM va product lines.</li>
+<li>Mastering the SOLID Principles slaydlari: SOLID izohlari.</li>
+<li>solid-smells-exercises va solid-smells-python: refactoring va review mavzulari.</li>
+<li>design-patterns-practice-students, pattern-exercises wo, practice-04/05/06-student va files arxivlari; Exercise DOCX materiallari: pattern mashqlari yo'nalishlari.</li>
+</ul>
+<p>Bu repository manbalarning tarjimasi yoki to'liq qayta nashri emas. Mustaqil qisqa konspekt va yangi vazifalar to'plami. Strategy va Flyweight amaliy arxivlardan qo'shimcha mavzu sifatida kiritilgan. Takroriy nusxalar alohida mavzu hisoblanmagan. Original PDF, DOCX, PPTX, arxiv, rasmlar va yechim kalitlari kiritilmagan. Manbalardagi mualliflik huquqlari egalarida qoladi.</p>
+<h3>Yechimli masalalar uchun o'qish yo'li</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Dars</th>
+<th>University of Alberta kitobidan</th>
+<th>O'qishda e'tibor bering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Object-Oriented Design (2017), 17-18-betlar</td>
+<td>Vazifani qaysi obyekt bajaradi va buning uchun kim bilan ishlaydi?</td>
+</tr>
+<tr>
+<td>19 va 21</td>
+<td>Design Patterns (2018), 50-51 va 59-62-betlar</td>
+<td>Qaysi o'tishga ruxsat bor? Xabar tinglovchiga qanday yetadi?</td>
+</tr>
+<tr>
+<td>26 va 27</td>
+<td>Software Architecture (2017), 62-71 va 73-77-betlar</td>
+<td>Talabni qanday o'lchaysiz? Mahsulot nashrlari orasida qaysi qoidalar umumiy?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kitob nusxasi, buyurtma va kursga yozilish chizmalari shu qo'llanma uchun tayyorlandi. Qo'shimcha ikki UML rasmi public domain sifatida e'lon qilingan: <a href="https://commons.wikimedia.org/wiki/File:Observer.svg">Observer, WikiSolved</a> va <a href="https://commons.wikimedia.org/wiki/File:ModelViewControllerDiagram.svg">MVC, Gfbares, SVG nusxasi Stannered</a>.</p>
+</main></body></html>

@@ -27,4 +27,12 @@ Choose any programming language. Demonstrate the requested cases in your program
 
 Create a feature table for school and university with two shared and two varying capabilities. Accept both valid variants and reject scholarships without semesters. Write one ADR comparing a shared implementation with two separate applications.
 
+## Worked problem: two editions, one enrollment rule
+
+A campus sells standard and sponsored editions. Both enforce the same seat limit. Only pricing and the receipt footer vary. Make an explicit configuration with a pricing policy and a footer formatter. Keep capacity checks in the shared enrollment module. Write an architecture decision record (ADR) with context, decision, alternatives and consequences.
+
+**Acceptance check.** For a price of 27 units the standard edition charges 27 and a full scholarship charges 0. Both must reject the second claim on an occupied seat. An unsupported policy name must fail at startup. If a later edition introduces a waiting list, revisit the shared enrollment contract before adding another configuration switch.
+
+Reading: *Software Architecture*, pp. 73-77 (product lines and reference architecture).
+
 [Sources](../../SOURCES.md)

@@ -40,4 +40,8 @@ Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshi
 
 Sinovdagi yuboruvchi murojaatlarni yozib boradigan ro'yxatdan o'tish xizmatini yozing. Yangi, to'g'ri ariza bitta xabar yozsin. Noto'g'ri yoki takroriy ariza xabar yozmasin. Xizmat qoidalariga tegmasdan yuboruvchini konsolga chiqaradigan turga almashtiring.
 
+## Yechimli masala: saqlashda xato
+
+Checkout muvaffaqiyat qaytarishidan oldin chek saqlanishi kerak. Saqlash uchun kichik interface bering. Sinovda uning o'rniga `save` chaqirilganda xato qaytaradigan *fake*, ya'ni sinov uchun sodda obyekt qo'ying. Oddiy tarifda 27 birlik to'lang. 27 ni saqlashga bir marta urinish bo'lishi va xato chaqiruvchiga yetishi kerak. Keyin ishlaydigan fake bilan ayni sinovni bajaring: natija 27. Ertaga fayl yoki SQL adapter yozsangiz, shu ikkala sinov uning shartnomasini tekshiradi. Haqiqiy pul o'tkazishda qayta urinishni tanish uchun amal ID'si ham kerak.
+
 [Manbalar](../../SOURCES.md)

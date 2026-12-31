@@ -41,4 +41,20 @@ Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshi
 
 Bitta kitob nomi va A hamda B nusxalari uchun ijara hisobini tuzing. A va B ni ikki o'quvchiga bering. A band paytda uni yana berish rad etilsin. A qaytarilgach, uni qayta berib ko'ring.
 
+## Yechimli masala: 27-nusxa kimda?
+
+Kutubxonachi bitta kitobning 27 va 28-raqamli nusxalarini qabul qildi. O'quvchi 27-ni oldi. Katalogda 28-nusxa qanday ko'rinishi kerak? Har tushuncha uchun CRC karta tuzing. *Class* - obyekt turi, *responsibility* - u javob beradigan savol, *collaborator* - javob uchun kerak bo'ladigan boshqa obyekt.
+
+| Class | Vazifasi | Hamkori |
+|---|---|---|
+| Title | Nashr haqidagi nom va ISBN'ni bir marta saqlaydi | BookCopy |
+| BookCopy | Beriladigan aniq nusxani taniydi | Title, Loan |
+| Loan | Nusxani kim olgani, muddati va qaytganini saqlaydi | BookCopy |
+
+Bandlikni tekshirish uchun aynan shu nusxaning faol loan yozuvini qidiring. Ikkinchi o'quvchi 28-ni olishi mumkin. 27 qaytsa, uning loan yozuvi yopiladi va tarixda qoladi. Sinovda ikkala nusxani bering, 27-ni qaytaring. 28 hamon ikkinchi o'quvchida qolishi kerak. Ikki kutubxonachi bir vaqtda ishlasa, bitta nusxaga ko'pi bilan bitta faol loan ochilishini umumiy bazada ham tekshiring.
+
+![Bitta nashrning bir necha nusxasi bor. Har bir nusxada ko'pi bilan bitta faol loan bo'ladi.](../../../images/excalidraw/copy-and-loan.png)
+
+[Excalidraw'da tahrirlash uchun fayl](../../../images/excalidraw/copy-and-loan.excalidraw) · Kitob: *Object-Oriented Design*, 17-18-betlar (CRC).
+
 [Manbalar](../../SOURCES.md)

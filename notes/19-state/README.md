@@ -34,4 +34,20 @@ Choose any programming language. Demonstrate the requested cases in your program
 
 Model new, paid, shipped, and cancelled orders. Verify new -> paid -> shipped. A second pay on a paid order must not record a second charge. Reject cancellation after shipping and confirm the order stays shipped.
 
+## Worked problem: two clicks on Pay
+
+Order 27 accepts payment in NEW, shipment in PAID and cancellation in NEW. SHIPPED and CANCELLED are terminal in this exercise. Draw the legal transitions first. Then choose how a caller observes rejection.
+
+![Permitted transitions for order 27](../../images/excalidraw/order-state.png)
+
+| Trace | Expected result |
+|---|---|
+| pay, pay | First payment moves to PAID. Reject the second with no new payment. |
+| pay, ship, cancel | Finish in SHIPPED. Reject cancellation. |
+| cancel, pay | Remain in CANCELLED. No charge is attempted. |
+
+The state diagram specifies behavior. Use a small enum and a transition table while the actions stay simple. When each transition starts owning different dependencies or substantial logic, give the states their own implementations and run the same traces. Persist an idempotent payment reference when integrating a real provider.
+
+[Editable Excalidraw drawing](../../images/excalidraw/order-state.excalidraw) · Reading: *Design Patterns*, pp. 50-51.
+
 [Sources](../../SOURCES.md)

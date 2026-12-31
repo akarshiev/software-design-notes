@@ -1,6 +1,6 @@
 # Software Design Notes
 
-[English](../README.md) | Uzbek
+[Bitta README](../README.md) · [O'zbekcha sayt](https://akarshiev.github.io/software-design-notes/) · [English site](https://akarshiev.github.io/software-design-notes/en.html)
 
 O'zbekcha OOD, SOLID, design patterns va software architecture konspektlari. Qisqa bullet notes -> Java misol -> mustaqil task -> tahlil.
 
@@ -9,7 +9,7 @@ O'zbekcha OOD, SOLID, design patterns va software architecture konspektlari. Qis
 - Dastlab klass, interfeys, exception va kolleksiyalarni biling.
 - Mavzularni quyidagi tartibda o'qing. Har taskni o'zingiz tanlagan tilda bajaring.
 - Java misollar uchun JDK 17+. Repository ildizidan ishga tushiring: `java examples/DesignExamples.java`.
-- Tasklarning tayyor yechimlari berilmagan; Java misollar konseptni ko'rsatadi.
+- Yechimli masalalar uchun 1, 9, 19, 26 va 27-darslarni ko'ring.
 
 Har bir dars avval muammoni misolda ko'rsatadi. Keyin chizma va Java parchasidan foydalanib, bajariladigan ishni qadamlar bilan tushuntiradi. Oxiridagi mashqni o'zingiz tanlagan tilda bajaring va berilgan natijalarni tekshiring.
 

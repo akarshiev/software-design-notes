@@ -31,4 +31,12 @@ Dasturlash tilini o'zingiz tanlang. Quyidagi holatlarni dasturingiz bilan tekshi
 
 Vazifa qo'shadigan va bajarilganini belgilaydigan model yozing. Faqat bo'sh joydan iborat nom rad etilsin. Oynani ochmasdan qo'shish va bajarishni sinang. Keyin bitta bajarilgan vazifani konsolda va boshqa matn ko'rinishida chiqaring.
 
+## Bitta tugma bosilganda
+
+![Model, view va controller o'rtasidagi aloqalar](../../../images/commons/ModelViewControllerDiagram.svg)
+
+Talaba Enroll tugmasini bosdi. *Controller* kelgan so'rovdan kurs ID'sini oladi va yozilish amalini chaqiradi. *Model* joy qolganini tekshiradi. *View* javobni ekranda ko'rsatadi. Joy qolmaganda ham ekranga tushunarli javob chiqishi kerak. Brauzer o'rniga terminaldan 27-kursga yozilib ko'ring. Ikkala interfeys ham bir xil qarorni olishi kerak.
+
+Rasm: Gfbares, SVG nusxasi Stannered, public domain. [Wikimedia Commons'dagi asl rasm](https://commons.wikimedia.org/wiki/File:ModelViewControllerDiagram.svg)
+
 [Manbalar](../../SOURCES.md)

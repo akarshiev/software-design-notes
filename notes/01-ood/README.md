@@ -40,4 +40,20 @@ Choose any programming language. Demonstrate the requested cases in your program
 
 Build a loan register with one title and copies A and B. Lend A to one reader and B to another. Reject a second active loan of A. Return A and show that it can be lent again.
 
+## Worked problem: who owns copy 27?
+
+A librarian scans two copies of the same book, 27 and 28. A reader borrows 27. What should the catalog display for 28? Start with a CRC card (Class, Responsibility, Collaborator) for each concept. Walk through the story by handing the request from one card to the next.
+
+| Class | Responsibility | Collaborator |
+|---|---|---|
+| Title | Describe an edition once | BookCopy |
+| BookCopy | Identify one lendable item | Title, Loan |
+| Loan | Track the borrower, due date and return for one checkout | BookCopy |
+
+The availability lookup asks whether this copy has an active loan. A second reader can take 28. Returning 27 closes its loan and keeps the history. To test the design, lend both, return 27, then check that 28 still has its original borrower. If two librarians can lend the same copy concurrently, enforce one active loan per copy in the shared store.
+
+![A title can have several copies. A copy has at most one active loan.](../../images/excalidraw/copy-and-loan.png)
+
+[Editable Excalidraw drawing](../../images/excalidraw/copy-and-loan.excalidraw) · Reading: *Object-Oriented Design*, pp. 17-18 (CRC).
+
 [Sources](../../SOURCES.md)
